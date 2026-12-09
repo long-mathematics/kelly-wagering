@@ -2,6 +2,8 @@
 
 Research register, 9 December 2026. Kelly wagering maximizes expected log wealth. A floor on the bankroll, a deadline, uncertainty about probabilities, or a stake large enough to move the odds can each change the optimal bet.
 
+**Status after the December research pass.** This register preserves the questions as posed. The [item-by-item results](../research/2026-12-open-problems/README.md) record proofs, counterexamples, partial answers and remaining cases. Q9 and the general positive-cash version of Q14 now have counterexamples.
+
 ## Major questions in betting, risk, and related fields
 
 **Author-posed** identifies a question or expectation stated by the cited authors. **Research target** identifies a specific extension proposed here. The sources for a target establish its starting point. The selection emphasizes questions that can be stated for an explicit betting or allocation model.
@@ -58,7 +60,7 @@ These concern an existing book of bets treated as a state-dependent endowment. T
 
 **Exact floor risk versus the CRRA support rule.** The risk preprint obtains support results under the Busseti–Ryu–Boyd moment constraint. In a repeated three-outcome, strict-overround market with a constant portfolio and cash, does the same set of bets remain funded when the bettor imposes the actual floor-crossing probability at the corresponding floor and risk budget? Start with a finite horizon and strict margins, and either prove transfer for a stated class or certify the smallest example where the supports differ. Then compare attainable growth at the same risk budget. This project extends the numbered master queue. [Risk preprint](https://arxiv.org/abs/2604.11577) · [Original risk formulation](https://web.stanford.edu/~boyd/papers/kelly.html)
 
-## Where to start
+## Initial priorities before the December pass
 
 1. **Q9, cross-event price response.** The derivative identity supplies an exact yes-or-no test. An interval-certified negative example or an inverse-matrix inequality on the active set would close the question.
 2. **Q14, positive-cash place betting.** The archived underround fixture and rational checker give a test harness. Require strict inequalities at each restricted optimum and record the first entry that forces an earlier stake to zero. A positive result needs an invariant that survives reoptimization.
