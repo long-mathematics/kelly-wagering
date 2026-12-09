@@ -37,7 +37,7 @@ Take two identical independent events, each with probabilities $(2/3,1/3)$ and p
 
 ### A December comparison with unequal odds
 
-In the December 7 example the two independent win probabilities are $3/4$ and $3/5$, with decimal odds $3/2$ and $2$ on wins. The isolated stakes are $1/4$ and $1/5$. With only these two win tickets and cash, let $a,b$ be the stakes. The four wealths are $1+a/2+b$, $1+a/2-b$, $1-a+b$ and $1-a-b$, with probabilities $9/20$, $3/10$, $3/20$ and $1/10$. Setting the two derivatives of expected log wealth to zero gives approximately $a=0.23902804$, $b=0.19321318$. The negative Hessian is a positive weighted sum of outer products of the payoff vectors, which span the plane. Thus the interior solution is the unique optimum.
+In the December 6 example the two independent win probabilities are $3/4$ and $3/5$, with decimal odds $3/2$ and $2$ on wins. The isolated stakes are $1/4$ and $1/5$. With only these two win tickets and cash, let $a,b$ be the stakes. The four wealths are $1+a/2+b$, $1+a/2-b$, $1-a+b$ and $1-a-b$, with probabilities $9/20$, $3/10$, $3/20$ and $1/10$. Setting the two derivatives of expected log wealth to zero gives approximately $a=0.23902804$, $b=0.19321318$. The negative Hessian is a positive weighted sum of outer products of the payoff vectors, which span the plane. Thus the interior solution is the unique optimum.
 
 With the two-leg parlay at multiplicative odds, allocate $3/5$ to cash, $1/5$ to A alone, $3/20$ to B alone and $1/20$ to the parlay. The expected log growth is approximately 0.03655227 against 0.03584070 for singles. The difference of 0.00071157 per round is specific to these inputs.
 
