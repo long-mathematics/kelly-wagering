@@ -8,6 +8,8 @@ The [research index](research/README.md) covers the working master, follow-up pr
 
 ## Questions raised in the literature
 
+The [open-problem register](docs/OPEN_PROBLEMS.md) lists questions from the betting and risk literature alongside our unresolved conjectures, with links to the evidence and a concrete test for each priority problem.
+
 [Whitrow, *Algorithms for Optimal Allocation of Bets on Many Simultaneous Events* (2007), p. 622](https://doi.org/10.1111/j.1467-9876.2007.00594.x) observed that optimal simultaneous bets appear nearly proportional to isolated Kelly stakes and proposed proving this phenomenon.
 
 - **Whitrow's near-proportionality observation** — [Optimal Parlay Wagering and Whitrow Asymptotics](output/pdf/2603.26620-parlays-whitrow.pdf). For independent events with small edges and fixed active support, simultaneous singles-only stakes agree with isolated stakes through second order, with a cubic, event-specific shrinkage. This provides an **asymptotic explanation**. A later [working derivation](research/independent-singles.md) gives an exact contraction identity and records boundary corrections to Proposition 2.1.

@@ -2,6 +2,8 @@
 
 This is a **research ledger**, not an additional submitted manuscript. Claims developed after the five arXiv submissions have heterogeneous proof and verification status; no unimported manuscript is represented as reviewed, published, or included in this repository.
 
+The [open-problem register](OPEN_PROBLEMS.md) tracks which conjectures survive the later audits, along with new questions about bankroll risk and betting markets.
+
 ## Submitted papers
 
 | arXiv | Topic | State |
