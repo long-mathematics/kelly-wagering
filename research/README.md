@@ -1,5 +1,7 @@
 # Kelly research beyond the arXiv papers
 
+The [December conjecture register](2026-12-open-problems/pass-2/README.md) gives the current results and remaining questions across both passes.
+
 The [working reference](master-reference.md) organizes the research by problem, with assumptions, corrections, open questions and references. The [October 16 master v1.5](master-v1.5/kelly_master_research_2026-10-16_v1_5.md) preserves the dated mathematical record and its original status labels. The reference incorporates later clarifications on cheapest-baseline support and laminar computation. The October 22 and 24 results below postdate both documents. The singles note also includes a worked comparison from December 6.
 
 | Research question | Where to read or reproduce it |

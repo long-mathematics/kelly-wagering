@@ -1,0 +1,352 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "archive_member_sha256": "3fc33fec480b3e8bcdaa592456e728a477b180b89d62de0c24428280cdd430aa",
+  "stake_grid": 1000000000000000,
+  "runs": [
+    {
+      "case": "known",
+      "method": "two-scalar",
+      "categories": 3,
+      "attempts": [
+        {
+          "fixed_exposure_solves": 15,
+          "stake_vector_evaluations": 128,
+          "gap_upper_nats": 8.852884183190402e-30
+        }
+      ],
+      "gap_upper_nats": 8.852884183190402e-30,
+      "passed_1e-8": true,
+      "cash": 0.900000000000001,
+      "growth_nats_approx": 0.01572404311209733,
+      "stake_grid_numerators": [
+        99999999999999,
+        0,
+        0
+      ],
+      "certificate_numerator_bits": 239,
+      "certificate_denominator_bits": 336,
+      "solve_ms": 3.493,
+      "certify_ms": 0.29,
+      "elapsed_ms": 3.826
+    },
+    {
+      "case": "known",
+      "method": "SLSQP",
+      "categories": 3,
+      "attempts": [
+        {
+          "iterations": 6,
+          "value_gradient_calls": 7,
+          "boundary_extension_calls": 0,
+          "optimizer_status": "Optimization terminated successfully",
+          "gap_upper_nats": 1.738449330278325e-14
+        }
+      ],
+      "gap_upper_nats": 1.738449330278325e-14,
+      "passed_1e-8": true,
+      "cash": 0.899999955686239,
+      "growth_nats_approx": 0.015724043112094938,
+      "stake_grid_numerators": [
+        100000044313761,
+        0,
+        0
+      ],
+      "certificate_numerator_bits": 290,
+      "certificate_denominator_bits": 336,
+      "solve_ms": 1.118,
+      "certify_ms": 0.266,
+      "elapsed_ms": 1.403
+    },
+    {
+      "case": "near-entry",
+      "method": "two-scalar",
+      "categories": 3,
+      "attempts": [
+        {
+          "fixed_exposure_solves": 15,
+          "stake_vector_evaluations": 159,
+          "gap_upper_nats": 5.11417919147154e-16
+        }
+      ],
+      "gap_upper_nats": 5.11417919147154e-16,
+      "passed_1e-8": true,
+      "cash": 0.899999820052776,
+      "growth_nats_approx": 0.01572404311211222,
+      "stake_grid_numerators": [
+        100000089223499,
+        90723725,
+        0
+      ],
+      "certificate_numerator_bits": 365,
+      "certificate_denominator_bits": 415,
+      "solve_ms": 4.071,
+      "certify_ms": 0.297,
+      "elapsed_ms": 4.378
+    },
+    {
+      "case": "near-entry",
+      "method": "SLSQP",
+      "categories": 3,
+      "attempts": [
+        {
+          "iterations": 7,
+          "value_gradient_calls": 8,
+          "boundary_extension_calls": 0,
+          "optimizer_status": "Optimization terminated successfully",
+          "gap_upper_nats": 1.4828664628857558e-08
+        },
+        {
+          "iterations": 3,
+          "value_gradient_calls": 5,
+          "boundary_extension_calls": 0,
+          "optimizer_status": "Optimization terminated successfully",
+          "gap_upper_nats": 9.801434568936176e-11
+        }
+      ],
+      "gap_upper_nats": 9.801434568936176e-11,
+      "passed_1e-8": true,
+      "cash": 0.899999819964181,
+      "growth_nats_approx": 0.015724043112112056,
+      "stake_grid_numerators": [
+        100000089351826,
+        90683993,
+        0
+      ],
+      "certificate_numerator_bits": 390,
+      "certificate_denominator_bits": 423,
+      "solve_ms": 1.923,
+      "certify_ms": 0.523,
+      "elapsed_ms": 2.455
+    },
+    {
+      "case": "near-exit",
+      "method": "two-scalar",
+      "categories": 3,
+      "attempts": [
+        {
+          "fixed_exposure_solves": 19,
+          "stake_vector_evaluations": 171,
+          "gap_upper_nats": 1.5483870967741936e-40
+        }
+      ],
+      "gap_upper_nats": 1.5483870967741936e-40,
+      "passed_1e-8": true,
+      "cash": 0.9,
+      "growth_nats_approx": 0.0157240431120974,
+      "stake_grid_numerators": [
+        100000000000000,
+        0,
+        0
+      ],
+      "certificate_numerator_bits": 2,
+      "certificate_denominator_bits": 134,
+      "solve_ms": 4.424,
+      "certify_ms": 0.227,
+      "elapsed_ms": 4.662
+    },
+    {
+      "case": "near-exit",
+      "method": "SLSQP",
+      "categories": 3,
+      "attempts": [
+        {
+          "iterations": 7,
+          "value_gradient_calls": 8,
+          "boundary_extension_calls": 0,
+          "optimizer_status": "Optimization terminated successfully",
+          "gap_upper_nats": 1.0587745813268419e-14
+        }
+      ],
+      "gap_upper_nats": 1.0587745813268419e-14,
+      "passed_1e-8": true,
+      "cash": 0.900000034582738,
+      "growth_nats_approx": 0.015724043112095906,
+      "stake_grid_numerators": [
+        99999965417262,
+        0,
+        0
+      ],
+      "certificate_numerator_bits": 284,
+      "certificate_denominator_bits": 331,
+      "solve_ms": 1.172,
+      "certify_ms": 0.255,
+      "elapsed_ms": 1.421
+    },
+    {
+      "case": "small-cash",
+      "method": "two-scalar",
+      "categories": 3,
+      "attempts": [
+        {
+          "fixed_exposure_solves": 12,
+          "stake_vector_evaluations": 75,
+          "gap_upper_nats": 4.04810093713178e-18
+        }
+      ],
+      "gap_upper_nats": 4.04810093713178e-18,
+      "passed_1e-8": true,
+      "cash": 0.001391957126655,
+      "growth_nats_approx": 1.2690868446053707,
+      "stake_grid_numerators": [
+        998608042873345,
+        0,
+        0
+      ],
+      "certificate_numerator_bits": 275,
+      "certificate_denominator_bits": 332,
+      "solve_ms": 2.138,
+      "certify_ms": 0.263,
+      "elapsed_ms": 2.392
+    },
+    {
+      "case": "small-cash",
+      "method": "SLSQP",
+      "categories": 3,
+      "attempts": [
+        {
+          "iterations": 18,
+          "value_gradient_calls": 28,
+          "boundary_extension_calls": 1,
+          "optimizer_status": "Optimization terminated successfully",
+          "gap_upper_nats": 6.313628628788266e-12
+        }
+      ],
+      "gap_upper_nats": 6.313628628788266e-12,
+      "passed_1e-8": true,
+      "cash": 0.0013919570295,
+      "growth_nats_approx": 1.269086844605371,
+      "stake_grid_numerators": [
+        998608042970500,
+        0,
+        0
+      ],
+      "certificate_numerator_bits": 261,
+      "certificate_denominator_bits": 299,
+      "solve_ms": 2.819,
+      "certify_ms": 0.271,
+      "elapsed_ms": 3.103
+    },
+    {
+      "case": "32-way",
+      "method": "two-scalar",
+      "categories": 32,
+      "attempts": [
+        {
+          "fixed_exposure_solves": 11,
+          "stake_vector_evaluations": 147,
+          "gap_upper_nats": 1.559274716867567e-14
+        }
+      ],
+      "gap_upper_nats": 1.559274716867567e-14,
+      "passed_1e-8": true,
+      "cash": 0.391038080012968,
+      "growth_nats_approx": 0.10014058939643661,
+      "stake_grid_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        213651609770,
+        2105021569356,
+        3991873744043,
+        5874240353962,
+        7752153238073,
+        9625643860450,
+        11494743316430,
+        13359482338635,
+        15219891302869,
+        17076000233890,
+        18927838811065,
+        20775436373906,
+        22618821927491,
+        24458024147783,
+        26293071386829,
+        28123991677860,
+        29950812740292,
+        31773561984617,
+        33592266517204,
+        35406953145002,
+        37217648380150,
+        39024378444495,
+        40827169274027,
+        42626046523216,
+        44421035569276,
+        46212161516341
+      ],
+      "certificate_numerator_bits": 2780,
+      "certificate_denominator_bits": 2825,
+      "solve_ms": 3.772,
+      "certify_ms": 2.224,
+      "elapsed_ms": 6.011
+    },
+    {
+      "case": "32-way",
+      "method": "SLSQP",
+      "categories": 32,
+      "attempts": [
+        {
+          "iterations": 37,
+          "value_gradient_calls": 76,
+          "boundary_extension_calls": 10,
+          "optimizer_status": "Optimization terminated successfully",
+          "gap_upper_nats": 1.4525493939927625e-07
+        },
+        {
+          "iterations": 2,
+          "value_gradient_calls": 7,
+          "boundary_extension_calls": 0,
+          "optimizer_status": "Optimization terminated successfully",
+          "gap_upper_nats": 9.902374084486707e-09
+        }
+      ],
+      "gap_upper_nats": 9.902374084486707e-09,
+      "passed_1e-8": true,
+      "cash": 0.391038071051498,
+      "growth_nats_approx": 0.10014058939643655,
+      "stake_grid_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        213651710787,
+        2105021943578,
+        3991874173909,
+        5874240543225,
+        7752153500543,
+        9625644200811,
+        11494743359381,
+        13359482998327,
+        15219891680260,
+        17076000131156,
+        18927838770367,
+        20775436505885,
+        22618822133614,
+        24458024920976,
+        26293072364131,
+        28123992337249,
+        29950813145980,
+        31773562354937,
+        33592267229305,
+        35406954147917,
+        37217649497873,
+        39024379189188,
+        40827169221904,
+        42626046045374,
+        44421035591627,
+        46212161250198
+      ],
+      "certificate_numerator_bits": 2778,
+      "certificate_denominator_bits": 2805,
+      "solve_ms": 12.075,
+      "certify_ms": 4.497,
+      "elapsed_ms": 16.611
+    }
+  ],
+  "timing_repetitions": 7
+}

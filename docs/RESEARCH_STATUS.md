@@ -4,6 +4,8 @@ This is a **research ledger**, not an additional submitted manuscript. Claims de
 
 The [open-problem register](OPEN_PROBLEMS.md) tracks which conjectures survive the later audits, along with new questions about bankroll risk and betting markets.
 
+The [second-pass register](../research/2026-12-open-problems/pass-2/README.md) gives the current result for each question, including exact target time, risk, and rank-one place betting. The [first December conjecture pass](../research/2026-12-open-problems/README.md) updates the status of the questions below. It includes exact sign and pruning counterexamples, quantile optimization with cash, signed-set geometry, and separate analyses of actual floor risk and endogenous pool payouts.
+
 ## Submitted papers
 
 | arXiv | Topic | State |
