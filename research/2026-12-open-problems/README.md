@@ -2,6 +2,8 @@
 
 This is a working mathematical record for every entry in the [December 9 register](../../docs/OPEN_PROBLEMS.md). The five original arXiv submissions retain their original statements. The results here include deductions from published theorems, mathematical arguments prepared for this project, exact finite counterexamples, and measured algorithm runs. A certificate checks its particular instance. Sources and assumptions for each general conclusion appear in the linked proof.
 
+The [second pass through all 30 entries](pass-2/README.md) gives the current dispositions, including proofs that supersede several open cases below. This page records the first pass.
+
 ## Nine questions in the literature
 
 | Register entry | Outcome of this pass | Evidence |

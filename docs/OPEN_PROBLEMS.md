@@ -2,7 +2,7 @@
 
 Research register, 9 December 2026. Kelly wagering maximizes expected log wealth. A floor on the bankroll, a deadline, uncertainty about probabilities, or a stake large enough to move the odds can each change the optimal bet.
 
-**Status after the December research pass.** This register preserves the questions as posed. The [item-by-item results](../research/2026-12-open-problems/README.md) record proofs, counterexamples, partial answers and remaining cases. Q9 and the general positive-cash version of Q14 now have counterexamples.
+**Current status.** The [second pass through all 30 entries](../research/2026-12-open-problems/pass-2/README.md) records the latest proofs, counterexamples and outstanding cases. The [first pass](../research/2026-12-open-problems/README.md) preserves the earlier results. The questions below retain their original formulations.
 
 ## Major questions in betting, risk, and related fields
 
