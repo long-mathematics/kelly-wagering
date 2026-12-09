@@ -110,3 +110,5 @@ The [PDF build workflow](.github/workflows/build-pdfs.yml) compiles the frozen s
 **GitHub Markdown mathematics:** use `$...$` inline and isolated `$$` display blocks separated from prose by blank lines. Never place `=` alone on a line inside an equation: GitHub may parse it as Markdown syntax rather than mathematics. Keep it on the same line as an operand. Write starred superscripts as `^{\ast}` and positive-part subscripts as `_{+}` to prevent Markdown from interpreting asterisks as emphasis. Avoid custom macros, `\operatorname`, `\,`, `\!`, and brace escapes. The [validator](scripts/validate.py) checks these conventions.
 
 [Paper catalog](papers.json) · [Research status](docs/RESEARCH_STATUS.md) · [PDF builds](output/pdf/) · [LaTeX sources](papers/)
+
+[October 2026 research sources and verification code](research/2026-10/README.md).
