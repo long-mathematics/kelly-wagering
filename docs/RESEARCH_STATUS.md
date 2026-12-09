@@ -37,7 +37,7 @@ The October 16, 2026 Kelly master research record, version 1.5, is the more comp
 
 - CRRA, Rényi, CARA/DARA completion, bid–ask projection, proportional fairness and majorization, robust no-trade thresholds, model uncertainty, and new-claim reservation prices.
 - Cash-aware first-order finite-IID quantile asymptotics are developed; the **finite-horizon simultaneous-event chamber extension** is not established.
-- An older wealth-profile/hedging research draft covers endowments, convex trading costs, and dynamic rehedging; its [LaTeX source](../research/manuscripts/hedging_framework_manuscript_revised.tex) and [compiled working draft](../research/manuscripts/hedging_framework_manuscript_revised.pdf) are available.
+- An older wealth-profile/hedging research draft covers endowments, convex trading costs, and dynamic rehedging; its [LaTeX source](../research/manuscripts/hedging_framework_manuscript_revised.tex) and [compiled working draft](../research/manuscripts/hedging_framework_manuscript_revised.pdf) are available. A [counterexample and repair](../research/manuscripts/README.md) qualify the static existence proposition in §2.3.
 - **Status:** overlapping result packages with different assumptions; avoid treating them as one universal utility theorem.
 
 ### Parimutuel self-impact
