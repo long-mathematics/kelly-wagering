@@ -2,6 +2,8 @@
 
 The [December conjecture register](2026-12-open-problems/pass-2/README.md) gives the current results and remaining questions across both passes.
 
+The later [sharp Whitrow and restricted-parlay draft](2026-12-whitrow/README.md) adds an optimal exposure-only ratio-spread theorem, sharper finite harmonic bounds, and uniform restricted-menu loss certificates. It includes source, a compiled PDF, exact rational checks, and counterexamples delimiting the probability and price assumptions.
+
 The [working reference](master-reference.md) organizes the research by problem, with assumptions, corrections, open questions and references. The [October 16 master v1.5](master-v1.5/kelly_master_research_2026-10-16_v1_5.md) preserves the dated mathematical record and its original status labels. The reference incorporates later clarifications on cheapest-baseline support and laminar computation. The October 22 and 24 results below postdate both documents. The singles note also includes a worked comparison from December 6.
 
 | Research question | Where to read or reproduce it |

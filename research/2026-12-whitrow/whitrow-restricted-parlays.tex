@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\title{Sharp Exposure Bounds for Whitrow's Near-Proportionality\protect\\
+and Uniform Loss Bounds for Restricted Parlays}
+\author{Christopher D. Long}
+\date{Working research draft, 9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent finite events with strict overround, we prove that every
+simultaneous-singles Kelly stake retains at least the simultaneous cash fraction
+of its isolated stake. Consequently the spread of all retention ratios is at
+most the total fraction wagered. This is the best possible bound from exposure
+alone, even for two funded outcomes of a single event in a six-state market.
+A second harmonic-mean representation gives a sharper finite-edge spread
+bound and an optimal pointwise envelope from a background range and harmonic
+mean. These statements are uniform through support thresholds.
+
+For independent events with multiplicative ticket prices and any downward-closed
+parlay menu, we derive an explicit lower growth-loss bound from omitted
+orthogonal interactions and an upper bound from a normalized truncation of
+the optimal product portfolio. Together they give a sharp, dimension-uniform
+small-risk hierarchy without fixed-support or minimum-atom assumptions. A cap
+of $r$ legs loses one half of the missing interaction energy to leading order,
+and in a regular small-edge family the first loss has order $2r+2$.
+Exact counterexamples show why independence and product pricing are essential
+to a theorem based only on isolated opportunities.
+\end{abstract}
+
+\paragraph{Status and provenance.}
+This is an unsubmitted working derivation with exact rational checks and internal
+proof review. It does not replace the frozen arXiv sources in the repository.
+Exact support/contraction identities and fixed-market small-edge parlay expansions
+already appear in the repository's October and earlier December notes. The
+additions here are the sharp exposure theorem, refined harmonic envelopes,
+normalized-truncation and interaction-dual bounds, a uniform hierarchy, and
+explicit boundary counterexamples. An internal audit is not independent refereeing
+or an exhaustive determination of priority.
+
+\section{The questions and the model}
+
+Whitrow observed near-proportionality between simultaneous and isolated stakes
+when relatively little of the bankroll was committed, and proposed explaining
+that empirical regularity \cite[pp.~616, 622]{Whitrow}. His paper does not pose a
+restricted-parlay conjecture; maximum parlay length is the related extension
+considered here. Complete multiplicative-parlay replication has the antecedent
+\cite{Grant}. Optimization with parlay-length and other combinatorial caps is
+also studied in \cite{Decary}. Our purpose is quantitative structure and sharp
+loss bounds, rather than a claim that finite-menu convex optimization is new.
+
+There are $m$ independent events. Outcome $i$ of event $j$ has probability
+$p_{ji}>0$ and price $\pi_{ji}>0$ for a unit payout. Assume
+\begin{equation}\label{eq:overround}
+ \sum_i\pi_{ji}>1 \qquad (j=1,\ldots,m).
+\end{equation}
+A dollar stake $s_{ji}$ pays $s_{ji}/\pi_{ji}$ on that outcome.
+Cash has unit price and unit payout. The budget is one and all positions are
+nonnegative. The singles objective is
+\begin{equation}\label{eq:singles}
+ G_{\rm s}=\max\E_P\log W,\qquad
+ W=c+\sum_j s_{j,I_j}/\pi_{j,I_j},\qquad
+ c+\sum_{ji}s_{ji}=1.
+\end{equation}
+Write $\theta_j$ and $s^0_{ji}$ for isolated optimal cash and stakes.
+Define the isolated payout increments, optimal factors, and shadow laws by
+\begin{equation}\label{eq:isolated}
+ d_{ji}=\left(p_{ji}/\pi_{ji}-\theta_j\right)_+,
+ \quad s^0_{ji}=\pi_{ji}d_{ji},\quad
+ F_j(i)=\theta_j+d_{ji},\quad q_j(i)=p_{ji}/F_j(i).
+\end{equation}
+Then $q_j$ is a probability law, $q_j(i)\le\pi_{ji}$, with equality
+on funded outcomes, and $\E_{q_j}F_j=1$. Under strict overround each event
+has an unfunded outcome, so $\theta_j=\min_iF_j(i)>0$.
+The all-cash case $\theta_j=1$ and threshold equalities are allowed.
+
+\section{Exact reduction and a sharp exposure theorem}
+
+\subsection{Support and the scalar background equation}
+
+\begin{lemma}\label{lem:background}
+At a simultaneous-singles optimum cash is positive, the funded outcomes in
+each event are exactly its isolated funded outcomes, and, with
+\[
+ B_j=c+\sum_{k\ne j}s_{k,I_k}/\pi_{k,I_k},\qquad
+ H_j(z)=\E(B_j+z)^{-1},\qquad \Phi_j(z)=H_j(z)^{-1},
+\]
+one has
+\begin{equation}\label{eq:scalar}
+ \Phi_j(0)=\theta_j,\qquad
+ d_{ji}=\Phi_j(z_{ji})-\theta_j,
+ \quad z_{ji}=s_{ji}/\pi_{ji}
+\end{equation}
+on funded outcomes. In particular $0<s_{ji}\le s^0_{ji}$ there.
+\end{lemma}
+\begin{proof}
+If every outcome of an event were funded, a small constant payout in that
+event could be replaced by cheaper cash, using \eqref{eq:overround}.
+Thus every event has an unfunded outcome. Full product support then forces
+$c>0$: otherwise the joint all-unfunded state has zero wealth. Euler's identity
+for the budget-homogeneous log objective gives budget multiplier one, hence
+$\E(1/W)=1$. Independence and stationarity give
+$p_{ji}H_j(z_{ji})=\pi_{ji}$ on the funded set $A_j$, and
+$p_{ji}H_j(0)\le\pi_{ji}$ outside it. Therefore
+\[
+ 1=\pi_j(A_j)+p_j(A_j^c)H_j(0).
+\]
+Since $H_j$ strictly decreases, this is precisely the isolated threshold
+system: $\Phi_j(0)=p_j(A_j^c)/(1-\pi_j(A_j))=\theta_j$.
+Finally
+\[
+ \Phi_j'(z)=\frac{\E(B_j+z)^{-2}}{[\E(B_j+z)^{-1}]^2}\ge1,
+\]
+so \eqref{eq:scalar} implies $d_{ji}\ge z_{ji}$.
+\end{proof}
+
+\begin{theorem}[Sharp exposure control]\label{thm:exposure}
+For every positive isolated stake, put $R_{ji}=s_{ji}/s^0_{ji}$. Then
+\begin{equation}\label{eq:cashbound}
+ \boxed{\frac c{\theta_j}\le R_{ji}\le1.}
+\end{equation}
+Consequently, if $T=1-c$ is the total simultaneous dollar stake,
+\begin{equation}\label{eq:spread}
+ \boxed{\max_{ji}R_{ji}-\min_{ji}R_{ji}\le T,\qquad
+ \max_{ji}\left|R_{ji}-\left(1-\frac T2\right)\right|\le\frac T2.}
+\end{equation}
+Empty funded sets are omitted; if there are no funded stakes, the spread and
+maximum approximation error are defined to be zero. Both inequalities remain uniform as positive
+stakes approach zero. If $T_0=\sum_j(1-\theta_j)<1$, the completely
+input-based bounds are
+\begin{equation}\label{eq:exante}
+ R_{ji}\ge\frac{1-T_0}{\theta_j}\ge1-T_0,
+ \qquad \max R-\min R\le T_0.
+\end{equation}
+No odds bound, minimum atom mass, or fixed active support is needed.
+\end{theorem}
+\begin{proof}
+Suppress $j$. Since $B\ge c$,
+\[
+ H(0)-H(z)=z\E\frac1{B(B+z)}\le\frac zcH(z).
+\]
+Using $H(0)=1/\theta$ gives
+$\Phi(z)-\theta\le\theta z/c$, proving the lower inequality in
+\eqref{eq:cashbound}; Lemma~\ref{lem:background} gives the upper one.
+Since $\theta_j\le1$, all ratios lie in $[c,1]$.
+Componentwise contraction also gives $T\le T_0$, proving
+\eqref{eq:exante}.
+\end{proof}
+
+\begin{remark}[Meaning of a funding threshold]
+At an exact threshold both stakes are zero and the quotient is undefined.
+Uniform inequalities for positive stakes approaching the threshold, or the
+continuous extension of the scalar background map, are the appropriate
+statements. No convention assigns a numerical value to $0/0$.
+\end{remark}
+
+\subsection{Sharpness with only six states}
+
+\begin{theorem}[Optimal universal constant]\label{thm:sharp}
+For every $\gamma\in(0,1)$, the supremum of the within-event retention-ratio
+spread over admissible markets with simultaneous cash exactly $c=\gamma$ is
+$1-\gamma$. Two independent events, with three and two outcomes, suffice.
+For rational $\gamma$ the examples can have entirely rational probabilities,
+prices, and optimal positions.
+\end{theorem}
+\begin{proof}
+Let $t>0$ tend to zero and give event $A$ probabilities
+$((1-t)/2,(1-t)/2,t)$ and payout parameters
+$z_A\in\{0,t,t^{-4}\}$. Define
+\[
+ C_0=\E_A\frac1{1+z_A},\qquad
+ C_1=\E_A\frac1{t^{-2}+z_A},\qquad
+ \beta_t=\frac{\gamma-C_1}{C_0-C_1}.
+\]
+For small $t$, $C_1<\gamma<C_0$, so $0<\beta_t<1$, and
+$\beta_t\to\gamma$. Independently choose $B\in\{0,1\}$ with
+$P(B=0)=\beta_t$ and set
+\[
+ X=1+z_A+(t^{-2}-1)B,\qquad h=\E(1/X)=\gamma,
+ \qquad W=hX.
+\]
+Cash is exactly $\gamma$. Price each positive payout holding by
+$\pi_E=\E[\one_E/W]$. For the unused outcomes $A=0$ and $B=0$, let
+$q_E=\E[\one_E/W]$ and set $\pi_E=(1+q_E)/2$.
+The funded tickets and cash have score one; unused tickets have strict slack.
+The budget equals $\E(W/W)=1$. Each event's total price is
+$3/2-q_E/2>1$. These exact KKT conditions prove global optimality.
+The active payoff columns are linearly independent, so the portfolio is unique.
+
+For event $A$ the unscaled background is $1$ with probability $\beta_t$
+and $t^{-2}$ otherwise. Its harmonic mean is
+$\vartheta=[\beta_t+(1-\beta_t)t^2]^{-1}$.
+A direct calculation from \eqref{eq:scalar} gives the retention curve
+\[
+ R(z)=\frac{\beta_t t^{-2}+1-\beta_t+z}
+ {1+t^{-2}-\vartheta+z}.
+\]
+Scaling by $h$ cancels from the ratio. Thus $R(t)\to\gamma$ and
+$R(t^{-4})\to1$, proving the matching lower limit.
+The upper bound is Theorem~\ref{thm:exposure}.
+\end{proof}
+
+In particular, there is no uniform small-error proportionality theorem at
+arbitrary exposure: the supremum of the spread over all admissible markets is
+one. Also, total dollars alone cannot yield an $o(T)$ spread bound as
+$T\downarrow0$. In the preceding construction choose $\gamma=1-\eps$
+and $t=\eps^2$; then $T=\eps$ exactly and the spread is
+$\eps+O(\eps^2)$. Rare, very large payouts distinguish this family from a
+regular small-payoff perturbation.
+
+\section{Sharper finite-edge and threshold bounds}
+
+\subsection{A second harmonic representation}
+
+Fix an event and abbreviate its background and isolated cash by $B,\theta$.
+Define the probability law $d\nu=\theta B^{-1}dP$. It satisfies
+$\E_\nu B=\theta$. If $\Psi(z)=[\E_\nu(B+z)^{-1}]^{-1}$, then
+\begin{equation}\label{eq:second-harmonic}
+ \boxed{R(z)=\frac{\Psi(z)-z}{\theta}.}
+\end{equation}
+Indeed $\E_\nu(B+z)^{-1}=[1-\theta H(z)]/z$.
+Both harmonic transforms have nonnegative first excess derivative and
+nonpositive second derivative. Thus $R(z)$ is increasing and concave in
+the simultaneous payout increment $z$, strictly so if $B$ is nonconstant.
+Moreover
+\begin{equation}\label{eq:entry}
+ R(0)=\frac{[\E B^{-1}]^2}{\E B^{-2}},\qquad
+ \lim_{z\to\infty}R(z)=1.
+\end{equation}
+Consequently exact proportionality within an event with nonconstant background
+holds precisely when all its funded likelihood ratios $p_i/\pi_i$ coincide.
+One funded outcome is included as a trivial case. With constant background
+there is no contraction.
+
+\begin{proposition}[Computable finite spread]\label{prop:finite-spread}
+If $c\le B\le c+K$ and $c\ge L>0$, then for $0\le d_1\le d_2$,
+\begin{equation}\label{eq:lipschitz}
+ 0\le R_2-R_1\le
+ \frac{K^2}{4\theta L(L+K)}(d_2-d_1).
+\end{equation}
+The zero endpoint means the continuous scalar extension. Input-only choices are
+\begin{align}\label{eq:LK}
+ L&=\max\left\{1-\sum_k(1-\theta_k),
+                  \max_h\theta_h\prod_{k\ne h}p_{k0}\right\}>0,\\
+ K_j&=\sum_{k\ne j}\max_i d_{ki},\nonumber
+\end{align}
+where $p_{k0}$ is the isolated probability of the unfunded outcomes.
+\end{proposition}
+\begin{proof}
+For a positive random variable in $[a,b]$,
+$\Var(V)/(\E V)^2\le(b-a)^2/(4ab)$.
+Apply this under $\nu$ to $V=(B+z)^{-1}$ in
+\eqref{eq:second-harmonic}. It gives
+\[
+ 0\le R'(z)\le\frac{K^2}{4\theta(c+z)(c+K+z)}.
+\]
+Since $d'(z)=\Phi'(z)\ge1$, integration proves \eqref{eq:lipschitz}.
+Contraction supplies the first cash lower bound in \eqref{eq:LK} and the
+background width bound. On the event that every other block is unfunded,
+$B_h=c$; hence
+$1/\theta_h=\E(1/B_h)\ge\prod_{k\ne h}p_{k0}/c$.
+This proves the second cash lower bound, including its strict positivity.
+\end{proof}
+
+\subsection{An optimal envelope from range and harmonic mean}
+
+\begin{theorem}[Sharp harmonic envelope]\label{thm:envelope}
+Suppose $a\le B\le b$, where $0<a\le\theta\le b$ and
+$\theta=[\E B^{-1}]^{-1}$. Then
+\begin{equation}\label{eq:envelope}
+ z\le d(z)\le\frac{\theta z(a+b-\theta+z)}{ab+\theta z},\qquad
+ \frac{ab+\theta z}{\theta(a+b-\theta+z)}\le R(z)\le1.
+\end{equation}
+The lower retention envelope is attained, simultaneously at every $z$, by
+\begin{equation}\label{eq:endpointlaw}
+ P(B=a)=\frac{a(b-\theta)}{\theta(b-a)},\qquad
+ P(B=b)=\frac{b(\theta-a)}{\theta(b-a)}.
+\end{equation}
+The upper retention envelope is attained by $B\equiv\theta$.
+For given $d>0$, the sharp lower payout bound is
+\begin{equation}\label{eq:root}
+ z\ge z_{a,b,\theta}(d):=
+ \frac{d-a-b+\theta+
+ \sqrt{(a+b-\theta-d)^2+4dab/\theta}}2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $Y=1/B$ the function $Y/(1+zY)$ is concave. Its endpoint chord and
+Jensen's inequality, using $\E Y=1/\theta$, give
+\[
+ \frac{ab/\theta+z}{(a+z)(b+z)}
+ \le H(z)\le\frac1{\theta+z}.
+\]
+Invert and subtract $\theta$. Solving the resulting quadratic inequality
+gives \eqref{eq:root}. The stated endpoint law has the required harmonic
+mean and attains the chord, proving sharpness. Degenerate endpoints are
+interpreted by continuity.
+\end{proof}
+
+To eliminate unknown cash, use $a=c\in J=[\max(L,\theta-K),\theta]$
+and $b=a+K$. Thus
+\begin{equation}\label{eq:1d}
+ R_i\ge \min_{a\in J}\frac{z_{a,a+K,\theta}(d_i)}{d_i}.
+\end{equation}
+This is a compact one-dimensional algebraic minimization. It is optimal among
+all background laws with these harmonic-mean, width, and lower-endpoint data.
+It is not a claim that these three summaries retain every feature of a
+specified full market.
+
+\section{Restricted parlays: exact reference and interaction energy}
+
+An allowed ticket chooses one outcome from each event in a subset
+$A\in\D$, where $\D\subseteq2^{[m]}$ is downward closed and contains
+$\varnothing$. Every such outcome ticket is offered and costs
+$\prod_{j\in A}\pi_{j,i_j}$. The empty ticket is cash. The maximum-length
+menu is $\D_r=\{A:|A|\le r\}$. Let $G_\D$ be its optimum expected log
+wealth, $G_{\rm full}$ the complete-menu optimum, and
+$\Delta_\D=G_{\rm full}-G_\D$.
+
+Set $Q=\bigotimes_jq_j$ and $F=\prod_jF_j=P/Q$.
+The product of the isolated portfolios attains $F$ at unit cost. Every unit
+ticket has $Q$-expected payout at most its price, so Jensen's inequality gives
+\[
+ \E_P\log W-\E_P\log F
+ =\E_P\log(W/F)\le\log\E_QW\le0.
+\]
+Thus $F$ is full-menu optimal and $G_{\rm full}=\sum_j\E_{p_j}\log F_j$.
+This is the product/sequential equivalence, not a new claim of priority.
+
+Write
+\begin{equation}\label{eq:energy}
+ u_j=F_j-1,\quad v_j=\E_{q_j}u_j^2=\chi^2(p_j\Vert q_j),\quad
+ H_\D=\sum_{A\notin\D}u_A,\quad
+ E_\D=\sum_{A\notin\D}\prod_{j\in A}v_j,
+ \qquad u_A=\prod_{j\in A}u_j.
+\end{equation}
+The factors are centered and independent under $Q$. The $u_A$ are mutually
+orthogonal; $H_\D$ is orthogonal to every allowed-ticket payoff, including
+cash. Indeed, a missing $A$ cannot be contained in an allowed subset, so at
+least one centered factor integrates out. In particular
+\begin{equation}\label{eq:orthogonal}
+ \E_QH_\D=0,\quad \E_QH_\D^2=E_\D,\quad
+ \E_PH_\D=\E_Q(FH_\D)=E_\D.
+\end{equation}
+
+\section{Nonasymptotic lower and upper loss certificates}
+
+\subsection{A missing-interaction dual certificate}
+
+\begin{theorem}[All-edge interaction lower bound]\label{thm:dual}
+Put $M=\max F$, $R=\|H_\D\|_\infty$. If $E_\D>0$, then
+\begin{equation}\label{eq:dualbound}
+ \boxed{\Delta_\D\ge
+ \sup_{\lambda:\,1+\lambda H_\D>0}
+       \E_P\log(1+\lambda H_\D)
+ \ge\frac{E_\D}{2(M+R)}.}
+\end{equation}
+The supremum is a one-dimensional concave optimization, and its derivative
+at zero is $E_\D$. One may replace $R$ by the computable upper bound
+\begin{equation}\label{eq:Rbar}
+ \overline R=\sum_{A\notin\D}\prod_{j\in A}\|u_j\|_\infty.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For an admissible $\lambda$, $S_\lambda=Q(1+\lambda H_\D)$ is a
+probability law. Orthogonality makes its expected payout on every allowed
+ticket equal to that under $Q$, hence it is a feasible pricing law for
+$\D$. For every feasible $W$, Jensen gives
+$\E_P\log W\le\KL(P\Vert S_\lambda)$.
+Subtract this from $G_{\rm full}=\KL(P\Vert Q)$ to obtain the first bound.
+
+For the explicit bound choose $\lambda=(M+R)^{-1}$ and
+$a=\lambda R<1$. For $|x|\le a$,
+\[
+ \log(1+x)\ge x-\frac{x^2}{2(1-a)}.
+\]
+This follows by bounding the absolute logarithmic power-series tail.
+Using \eqref{eq:orthogonal} and
+$\E_PH_\D^2=\E_Q(FH_\D^2)\le M E_\D$, we obtain
+\[
+ \E_P\log(1+\lambda H_\D)
+ \ge\lambda E_\D-
+ \frac{\lambda^2ME_\D}{2(1-\lambda R)}
+ =\frac{E_\D}{2(M+R)}.
+\]
+Replacing $R$ by a larger bound only weakens the last inequality.
+\end{proof}
+
+The same argument may use a single missing interaction $u_A$ in place of
+$H_\D$. It then needs expectations only over the events in $A$. For pairwise
+disjoint missing subsets $A_1,\ldots,A_k$, the law
+$Q\prod_{\ell=1}^k(1+\lambda_\ell u_{A_\ell})$ is also a feasible shadow.
+Expansion produces only centered interactions on unions of missing subsets,
+each of which is missing. Its normalization follows from disjointness.
+The corresponding logarithmic lower certificates add. This can avoid a large
+global range constant by certifying several small forbidden interactions.
+
+\subsection{Normalize the retained product portfolio}
+
+Let $b_j=1-\theta_j$ be total isolated dollars in event $j$ and define
+\begin{equation}\label{eq:tailparams}
+ t_j=\max_i\frac{d_{ji}}{F_j(i)},\qquad
+ A=\Pr\{J_b\notin\D\},\qquad
+ \eta=\Pr\{J_t\notin\D\},
+\end{equation}
+where $J_b$ and $J_t$ are random subsets with independent inclusion
+probabilities $b_j$ and $t_j$, respectively. Then $0\le A\le\eta<1$.
+Both $A$ and $\eta$ are computed from isolated inputs.
+
+\begin{theorem}[All-edge constructive upper bound]\label{thm:tail}
+Delete the forbidden tickets from the optimal full product portfolio and
+divide every retained dollar position by $1-A$. This gives a feasible
+restricted portfolio and
+\begin{equation}\label{eq:tailbound}
+ \boxed{0\le\Delta_\D\le
+ \log(1-A)-\frac A\eta\log(1-\eta)
+ \le\frac{A(\eta-A)}{2(1-\eta)^2}.}
+\end{equation}
+When $\eta=0$ all expressions are interpreted as zero. These bounds do not
+contain the minimum joint probability or the minimum full-menu wealth.
+\end{theorem}
+\begin{proof}
+In the outer-product portfolio, the aggregate dollars on event subset $J$
+are $\prod_{j\in J}b_j\prod_{k\notin J}\theta_k$. Hence the deleted
+cost is exactly $A$. In state $I$, expand $F(I)=\prod_j(\theta_j+d_{j,I_j})$.
+The fraction of wealth in deleted terms is
+\[
+ T(I)=\Pr\{J(I)\notin\D\},\qquad
+ \Pr(j\in J(I))=d_{j,I_j}/F_j(I_j),
+\]
+with independent inclusions in this auxiliary probability. Downward closure
+makes the missing event increasing, so $0\le T\le\eta$.
+Furthermore
+\[
+ \E_{p_j}\frac{d_{j,I_j}}{F_j(I_j)}=\E_{q_j}d_j=b_j,
+\]
+and independence gives $\E_PT=A$. The normalized retained wealth is
+$W=F(1-T)/(1-A)$, so its exact regret is the Jensen gap
+\[
+ G_{\rm full}-\E_P\log W
+ =\log(1-A)-\E_P\log(1-T).
+\]
+The endpoint chord of $-\log(1-T)$ on $[0,\eta]$ proves the first upper
+bound. Its second derivative is at most $(1-\eta)^{-2}$, so the Jensen
+gap is at most $\Var(T)/[2(1-\eta)^2]$.
+Apply this last observation to the endpoint law with mass $A/\eta$ at
+$\eta$ and the remaining mass at zero. Its Jensen gap equals the chord
+upper bound and its variance equals $A(\eta-A)$, proving the displayed
+chain of inequalities.
+\end{proof}
+
+The chord bound is optimal using only the mean $A$ and the range
+$[0,\eta]$ of the deleted-wealth fraction. This is a sharp moment statement
+about the explicit feasible portfolio; it does not assert that the portfolio
+is the exact restricted optimizer in every market.
+
+\paragraph{Sharpness at large edges.}
+For any fixed $m$, $r<m$ and success-ticket price $q\in(0,1)$, take $m$
+identical independent binary events with success probability $p\uparrow1$
+and a fixed losing quote greater than $1-q$. Isolated cash is
+$\theta=(1-p)/(1-q)$ and $t=1-q\theta/p$. Consequently
+\[
+ 1-A\sim \binom mr\theta^{m-r},\qquad
+ 1-\eta\sim \binom mr(q\theta)^{m-r}.
+\]
+The chord upper bound tends to $(m-r)\log(1/q)$, which is also the exact
+limit of the optimal gap. Full growth tends to $m\log(1/q)$.
+On the all-success state any capped unit-budget portfolio has wealth at most
+$q^{-r}$, while all other payoffs have a fixed finite bound. This bounds its
+limiting growth above by $r\log(1/q)$. Conversely, cash $1-p$ alongside
+one $r$-fold success parlay has growth tending to $r\log(1/q)$; the total
+loss-state contribution is $O((1-p)|\log(1-p)|)$. Thus the all-edge upper
+bound is asymptotically attained for every cap. Allowing $q\downarrow0$
+also shows that no finite bound depending only on $m$ and $r$ controls all
+possible gaps.
+
+For a length cap, $A$ and $\eta$ are Poisson-binomial upper tails and
+$E_\D,\overline R$ are tails of elementary symmetric sums. They can be
+computed with $O(m(r+1))$ arithmetic operations and $O(r+1)$ auxiliary storage.
+This evaluates the displayed simple bounds, not an entire restricted optimizer.
+
+\begin{corollary}[Exact zero-loss criterion]\label{cor:zero}
+Let $N=\{j:v_j>0\}$ be the events with nonconstant isolated wealth.
+Then $\Delta_\D=0$ if and only if $N\in\D$.
+For a cap $r$, this means $|N|\le r$.
+\end{corollary}
+\begin{proof}
+If $N\notin\D$, its product of variances is a strictly positive term of
+$E_\D$, and Theorem~\ref{thm:dual} gives a strict gap.
+If $N\in\D$, all its subsets are allowed and the product portfolio on $N$
+is feasible. The other factors equal one.
+\end{proof}
+
+\section{Uniform sharp hierarchy through support changes}
+
+Let $a_j=\|u_j\|_\infty$, $Z=\prod_j(1+a_j)$, and use
+$\overline R$ from \eqref{eq:Rbar}. Recall that strict overround makes
+$\theta_j=\min F_j$, hence $b_j\le a_j$.
+
+\begin{theorem}[Uniform interaction hierarchy]\label{thm:uniform}
+If $Z<2$, then
+\begin{equation}\label{eq:uniform}
+ \boxed{\frac{E_\D}{2(M+\overline R)}\le\Delta_\D
+ \le\frac{E_\D}{2(2-Z)}.}
+\end{equation}
+In particular, as $\rho=\sum_j\|F_j-1\|_\infty\to0$,
+\begin{equation}\label{eq:half}
+ \boxed{\Delta_\D=\left(\frac12+O(\rho)\right)E_\D,}
+\end{equation}
+with absolute constants, uniformly in the number of events, all positive
+probabilities and prices, the downward-closed menu, and support changes.
+\end{theorem}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:dual}. For the upper bound put
+$T_\D=\sum_{A\in\D}u_A=F-H_\D$. Since $u_j=d_j-b_j$,
+the coefficient of the nonnegative payout product $\prod_{j\in B}d_j$
+in $T_\D$ is
+\[
+ C_B=\sum_{\substack{A\in\D\\A\supseteq B}}
+                 \prod_{j\in A\setminus B}(-b_j),\qquad B\in\D.
+\]
+Downward closure prevents forbidden raw tickets from appearing. For every
+allowed $B$,
+\[
+ C_B\ge1-\sum_{\varnothing\ne C\subseteq B^c}\prod_{j\in C}b_j
+ =2-\prod_{j\notin B}(1+b_j)\ge2-Z>0.
+\]
+Thus $T_\D$ is a nonnegative portfolio of allowed, shadow-tight tickets.
+Since $\E_QT_\D=1$, its cost is exactly one. Moreover
+$|F-1|\le Z-1$ and $|T_\D-1|\le Z-1$, so both are at least $2-Z$.
+For $f(x)=x\log x$, $f''(x)=1/x$. Therefore
+\begin{align*}
+ G_{\rm full}-\E_P\log T_\D
+ &=\E_Q\{F\log(F/T_\D)-F+T_\D\}\\
+ &\le\frac{\E_Q(F-T_\D)^2}{2(2-Z)}
+ =\frac{E_\D}{2(2-Z)}.
+\end{align*}
+Finally $Z\le e^\rho$, $M\le Z$, and
+$\overline R\le Z-1$, proving \eqref{eq:half} with absolute constants.
+\end{proof}
+
+The theorem needs no lower bound on an atom of the product law. Its proof
+also does not first estimate the restricted optimizer and then infer that
+optimizer is uniformly close to one. Feasible primal and dual constructions
+give both sides directly.
+
+For a fixed number of events in a regular family with
+$v_j=\tau_j\eps^2+O(\eps^3)$ and $\rho=O(\eps)$, a cap $r<m$ gives
+\begin{equation}\label{eq:leading}
+ \boxed{G_{\rm full}-G_{\le r}
+ =\frac{\eps^{2r+2}}2\sum_{|A|=r+1}\prod_{j\in A}\tau_j
+  +O(\eps^{2r+3}).}
+\end{equation}
+Thus singles leave a fourth-order loss; adding doubles leaves a sixth-order
+loss; adding triples leaves an eighth-order loss. The coefficient is positive
+exactly when at least $r+1$ of the leading variances are positive. More generally,
+the first missing subset cardinality determines the first possible order.
+
+\section{What fails outside the product model}
+
+\subsection{Dependence can hide all opportunity in one interaction}
+
+Let $m\ge2$, $Y_j\in\{-1,1\}$, $\chi(y)=\prod_jy_j$, and
+\begin{equation}\label{eq:parity}
+ P(y)=2^{-m}(1+\alpha\chi(y)),\qquad 0<\alpha<1.
+\end{equation}
+All proper marginals are independent and uniform. Quote every single outcome
+at $\pi=(1+\delta)/2$, with $\delta>0$, and use multiplicative prices.
+Set $n=2^{m-1}$, $p=(1+\alpha)/2$, and
+$a=n\pi^m=(1+\delta)^m/2$, choosing $1/2<a<p<1$.
+
+At all cash every proper $k$-leg ticket has score $(1+\delta)^{-k}<1$.
+Hence every cap below $m$ has the unique all-cash optimum.
+For the full menu take cash $c=(1-p)/(1-a)$ and put
+$(p-a)/[(1-a)n]$ on each positive-parity full-state ticket.
+The wealth and its shadow are
+\[
+ W_+=p/a,\quad W_-=(1-p)/(1-a),\qquad
+ Q_+=a/n,\quad Q_-=(1-a)/n.
+\]
+The shadow has total mass one and uniform proper marginals. It prices funded
+full tickets at equality; every proper ticket has score $(1+\delta)^{-k}$,
+and every negative-parity full ticket has score $(1-a)/a<1$.
+These are all KKT conditions, giving the exact gap
+\begin{equation}\label{eq:paritygap}
+ \boxed{G_{\rm full}-G_{\le m-1}
+ =D_{\rm Bern}(p\Vert a)>0.}
+\end{equation}
+Every isolated factor equals one, so every isolated interaction energy is zero.
+An extension based only on those factors is therefore false.
+
+At fair prices $\delta=0$, \eqref{eq:paritygap} equals
+$\KL(P\Vert\bigotimes_jP_j)=D_{\rm Bern}(p\Vert1/2)$.
+The strictly overround gap approaches this as $\delta\downarrow0$.
+Thus a uniform bound whose only nonzero term here is a constant times total
+correlation needs constant at least one. For any fixed $r\ge1$, independent
+blocks of $r+1$ parity bits make the cap-$r$ loss arbitrarily large while all
+isolated stakes remain zero.
+
+\subsection{A nonproduct quote creates opportunity with independent marginals}
+
+Take two independent fair bits, each single outcome priced at $3/5$.
+Price the full $++$ ticket at $1/8$, the other full tickets at $9/25$.
+Singles and isolated portfolios are all cash. The full optimum holds cash
+$6/7$ and $1/7$ on $++$, with wealth $2$ on $++$ and $6/7$ elsewhere.
+Its shadow masses are $(1/8,7/24,7/24,7/24)$. Funded and cash scores equal
+one; unfunded single scores are $25/36$ and $35/36$, and the other full-ticket
+scores are $175/216$. Therefore
+\begin{equation}\label{eq:pricegap}
+ G_{\rm full}-G_{\le1}=\tfrac14\log2+\tfrac34\log(6/7)>0.
+\end{equation}
+The probability law remains independent. Only one ticket price violates the
+product rule.
+
+\section{Interpretation, limitations, and verification}
+
+The low-exposure near-proportionality question has a sharp universal answer:
+the spread is at most exposure, and no smaller universal function can replace
+it. The much smaller within-event cubic spread in a regular weak-payoff family is compatible
+with this theorem. Small total stake and small worst-state payout are different
+conditions; rare longshots separate them.
+
+For restricted product-priced menus, omitted centered interactions determine
+exactly whether growth is lost, give explicit finite loss certificates, and
+give the sharp leading loss uniformly at low aggregate risk. The two all-edge
+bounds need not coincide. We do not obtain a closed-form optimal ticket book
+for every heterogeneous restricted menu or solve arbitrary correlated or
+nonproduct-priced allocation problems. The examples above disprove an extension
+that ignores those departures. Additional information can support more specific
+theorems, but such a classification is not asserted here.
+
+The companion Python files use exact rational arithmetic to verify calibrated
+six-state optima, harmonic identities and inequalities, restricted-portfolio
+costs and orthogonality, and every KKT inequality in the dependence and price
+fixtures. Logarithmic evaluations and numerical optimization, where used, are
+diagnostics; they do not replace the proofs. The five original arXiv source
+trees remain unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{Whitrow} C.~Whitrow,
+Algorithms for optimal allocation of bets on many simultaneous events,
+\emph{J. R. Stat. Soc. Ser. C} \textbf{56} (2007), 607--623.
+\href{https://doi.org/10.1111/j.1467-9876.2007.00594.x}{doi:10.1111/j.1467-9876.2007.00594.x}.
+\bibitem{Grant} A.~Grant, D.~Johnstone, and O.~K.~Kwon,
+Optimal betting strategies for simultaneous games,
+\emph{Decision Analysis} \textbf{5} (2008), 10--18.
+\href{https://doi.org/10.1287/deca.1080.0106}{doi:10.1287/deca.1080.0106}.
+\bibitem{Decary} J.~Decary, D.~Bergman, and B.~Zou,
+Log-Optimal Portfolio Construction for Binary Options with Combinatorial
+Constraints, preprint, 20 September 2025.
+\url{https://jeffdecary.github.io/files/Decary2025_JMP.pdf}.
+\bibitem{LongParlays} C.~D.~Long,
+Optimal Parlay Wagering and Whitrow Asymptotics:
+A State-Price and Implicit-Cash Treatment,
+\href{https://arxiv.org/abs/2603.26620}{arXiv:2603.26620}, 2026.
+\bibitem{LongSupport} C.~D.~Long,
+Utility-Invariant Support Selection and Eventwise Decoupling for Simultaneous
+Independent Multi-Outcome Bets,
+\href{https://arxiv.org/abs/2603.24064}{arXiv:2603.24064}, 2026.
+\bibitem{Repo} C.~D.~Long, Kelly wagering research repository,
+October audit and December independent-singles notes, base commit
+\texttt{2ed0e803a9b8697a9e8aa3ddcbb6822ba30c72f7}.
+\url{https://github.com/long-mathematics/kelly-wagering}.
+\end{thebibliography}
+\end{document}

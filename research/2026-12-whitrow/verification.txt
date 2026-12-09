@@ -1,0 +1,196 @@
+Whitrow and restricted-parlay verification
+Date: 2026-12-09
+Base commit: 2ed0e803a9b8697a9e8aa3ddcbb6822ba30c72f7
+Exact rational identities and certificates; 80-digit Decimal log evaluations are diagnostic.
+
+$ make test
+python3 scripts/validate.py
+Catalog, original sources, Markdown links, and math render rules validated.
+Exit code: 0
+
+$ make check
+python3 scripts/validate.py
+Catalog, original sources, Markdown links, and math render rules validated.
+python3 scripts/build_pdfs.py --check
+Verified 2603.13581: 7 pages
+Verified 2603.24064: 7 pages
+Verified 2603.26620: 10 pages
+Verified 2604.11577: 16 pages
+Verified 2604.17577: 26 pages
+Exit code: 0
+
+$ make whitrow-check
+python3 research/2026-12-whitrow/verify_finite_spread.py
+Family with within-event spread approaching one:
+epsilon=1/  4 cash=0.185416667 ratios=(0.360189573, 0.885593220) spread=0.525403647
+epsilon=1/  8 cash=0.088396991 ratios=(0.155403557, 0.914154616) spread=0.758751059
+epsilon=1/ 16 cash=0.042959176 ratios=(0.070263000, 0.948143375) spread=0.877880375
+epsilon=1/ 32 cash=0.021158238 ratios=(0.033200146, 0.971536839) spread=0.938336693
+epsilon=1/ 64 cash=0.010498008 ratios=(0.016113099, 0.985088980) spread=0.968975881
+epsilon=1/128 cash=0.005228676 ratios=(0.007934559, 0.992368261) spread=0.984433702
+Sharpness at fixed limiting exposure 1/4:
+t=1/  4 exposure=0.481162043 spread=0.203324420 quotient=0.422569533
+t=1/  8 exposure=0.376763301 spread=0.238046345 quotient=0.631819351
+t=1/ 16 exposure=0.316638779 spread=0.247024878 quotient=0.780147267
+t=1/ 32 exposure=0.284209485 spread=0.249260914 quotient=0.877032354
+t=1/ 64 exposure=0.267337754 spread=0.249816001 quotient=0.934458365
+Sharpness as exposure tends to zero:
+epsilon=1/  4 exposure=0.316638779 spread=0.247024878 quotient=0.780147267
+epsilon=1/  8 exposure=0.145267434 spread=0.124908000 quotient=0.859848603
+epsilon=1/ 16 exposure=0.067977965 spread=0.062497135 quotient=0.919373441
+epsilon=1/ 32 exposure=0.032668115 spread=0.031249911 quotient=0.956587514
+epsilon=1/ 64 exposure=0.015985429 spread=0.015624997 quotient=0.977452461
+epsilon=1/128 exposure=0.007903334 spread=0.007812500 quotient=0.988506895
+Sharpness at exactly prescribed exposure 1/4:
+t=1/  8 exposure=0.250000000 spread=0.089532828 quotient=0.358131312
+t=1/ 16 exposure=0.250000000 spread=0.174368715 quotient=0.697474859
+t=1/ 32 exposure=0.250000000 spread=0.213475139 quotient=0.853900558
+t=1/ 64 exposure=0.250000000 spread=0.232075208 quotient=0.928300833
+t=1/128 exposure=0.250000000 spread=0.241123728 quotient=0.964494912
+t=1/256 exposure=0.250000000 spread=0.245583600 quotient=0.982334399
+Sharpness at exactly prescribed exposure tending to zero:
+epsilon=1/  4 exposure=0.250000000 spread=0.174368715 quotient=0.697474859
+epsilon=1/  8 exposure=0.125000000 spread=0.104169424 quotient=0.833355390
+epsilon=1/ 16 exposure=0.062500000 spread=0.056987137 quotient=0.911794185
+epsilon=1/ 32 exposure=0.031250000 spread=0.029829720 quotient=0.954551028
+epsilon=1/ 64 exposure=0.015625000 spread=0.015264436 quotient=0.976923899
+epsilon=1/128 exposure=0.007812500 spread=0.007721658 quotient=0.988372204
+All exact rational feasibility, support, KKT, ratio, and bound checks passed.
+python3 research/2026-12-whitrow/verify_dependence.py
+Parity m=2: exact KKT passed; gap≈0.0467773496149, I(P)≈0.130812035941
+Parity m=3: exact KKT passed; gap≈0.0168569360949, I(P)≈0.130812035941
+Parity m=4: exact KKT passed; gap≈0.111323885786, I(P)≈0.130812035941
+Nonproduct prices: exact KKT passed; gap≈0.0576737852695
+python3 research/2026-12-whitrow/verify_restricted_bounds.py
+{
+  "status": "all exact identities and bound checks passed",
+  "fixtures": [
+    {
+      "name": "small_singles",
+      "states": 81,
+      "quoted_tickets": 13,
+      "omitted_cost": "17469827/5400000000",
+      "eta": "234711375/12545591168",
+      "missing_interaction_energy": "1730686249890589/590490000000000000000",
+      "lower": 1.2526162526919331e-06,
+      "scalar_dual_at_safe_lambda": 1.4061289836892336e-06,
+      "retained_portfolio_loss": 6.94812030381137e-06,
+      "tail_upper": 2.5401117618255626e-05,
+      "quadratic_tail_upper": 2.5993099704473142e-05,
+      "sharp_projection_upper": 1.7479920603832113e-06
+    },
+    {
+      "name": "small_doubles",
+      "states": 81,
+      "quoted_tickets": 67,
+      "omitted_cost": "255623/5400000000",
+      "eta": "8375625/12545591168",
+      "missing_interaction_energy": "574849890589/590490000000000000000",
+      "lower": 4.189669497364793e-10,
+      "scalar_dual_at_safe_lambda": 4.654390248984678e-10,
+      "retained_portfolio_loss": 4.974464289443609e-09,
+      "tail_upper": 1.4688220996964007e-08,
+      "quadratic_tail_upper": 1.4700842344367129e-08,
+      "sharp_projection_upper": 5.80598040069512e-10
+    },
+    {
+      "name": "small_triples",
+      "states": 81,
+      "quoted_tickets": 175,
+      "omitted_cost": "1309/5400000000",
+      "eta": "50625/6272795584",
+      "missing_interaction_energy": "50730589/590490000000000000000",
+      "lower": 3.697937310809501e-14,
+      "scalar_dual_at_safe_lambda": 4.102837656675749e-14,
+      "retained_portfolio_loss": 4.790548898475896e-13,
+      "tail_upper": 9.48806864868547e-13,
+      "quadratic_tail_upper": 9.488169215102107e-13,
+      "sharp_projection_upper": 5.123786405315802e-14
+    },
+    {
+      "name": "small_nonuniform_downset",
+      "states": 81,
+      "quoted_tickets": 31,
+      "omitted_cost": "4459003/1800000000",
+      "eta": "183515025/12545591168",
+      "missing_interaction_energy": "1461539449890589/590490000000000000000",
+      "lower": 1.0594462902374144e-06,
+      "scalar_dual_at_safe_lambda": 1.1866280058300604e-06,
+      "retained_portfolio_loss": 4.940821104499713e-06,
+      "tail_upper": 1.5223482391058772e-05,
+      "quadratic_tail_upper": 1.5500059023332832e-05,
+      "sharp_projection_upper": 1.4761539559854382e-06
+    },
+    {
+      "name": "large_singles",
+      "states": 27,
+      "quoted_tickets": 10,
+      "omitted_cost": "31/40",
+      "eta": "747/754",
+      "missing_interaction_energy": "1397987/56250",
+      "lower": 0.04335095451285927,
+      "scalar_dual_at_safe_lambda": 0.07306316444068402,
+      "retained_portfolio_loss": 0.8706608489819375,
+      "tail_upper": 2.168928034393604,
+      "quadratic_tail_upper": 969.8421173469387,
+      "sharp_projection_upper": null
+    },
+    {
+      "name": "large_doubles",
+      "states": 27,
+      "quoted_tickets": 37,
+      "omitted_cost": "3/10",
+      "eta": "315/377",
+      "missing_interaction_energy": "960203/100000",
+      "lower": 0.021203555261123993,
+      "scalar_dual_at_safe_lambda": 0.03515132300243129,
+      "retained_portfolio_loss": 0.16867358818076475,
+      "tail_upper": 0.2914457917811729,
+      "quadratic_tail_upper": 2.97019901144641,
+      "sharp_projection_upper": null
+    },
+    {
+      "name": "cash_only",
+      "states": 27,
+      "quoted_tickets": 1,
+      "omitted_cost": "39/40",
+      "eta": "6031/6032",
+      "missing_interaction_energy": "7244573/225000",
+      "lower": 0.053556390921859987,
+      "scalar_dual_at_safe_lambda": 0.09164222835230486,
+      "retained_portfolio_loss": 2.1098006180452806,
+      "tail_upper": 4.799740872474663,
+      "quadratic_tail_upper": 440501.88,
+      "sharp_projection_upper": null
+    },
+    {
+      "name": "full_menu",
+      "states": 27,
+      "quoted_tickets": 64,
+      "omitted_cost": "0",
+      "eta": "0",
+      "missing_interaction_energy": "0",
+      "lower": 0.0,
+      "scalar_dual_at_safe_lambda": 0.0,
+      "retained_portfolio_loss": 0.0,
+      "tail_upper": 0.0,
+      "quadratic_tail_upper": 0.0,
+      "sharp_projection_upper": null
+    },
+    {
+      "name": "zero_gap_with_inactive_events",
+      "states": 27,
+      "quoted_tickets": 10,
+      "omitted_cost": "0",
+      "eta": "0",
+      "missing_interaction_energy": "0",
+      "lower": 0.0,
+      "scalar_dual_at_safe_lambda": 0.0,
+      "retained_portfolio_loss": 0.0,
+      "tail_upper": 0.0,
+      "quadratic_tail_upper": 0.0,
+      "sharp_projection_upper": 0.0
+    }
+  ]
+}
+Exit code: 0
