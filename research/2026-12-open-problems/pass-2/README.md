@@ -1,5 +1,7 @@
 # Second pass through the Kelly wagering conjectures
 
+For the subsequent sharp exposure bounds and uniform restricted-parlay loss theorem, see the [Whitrow follow-up](../../2026-12-whitrow/README.md). The table below preserves this pass's earlier status.
+
 This register covers all 30 entries from the [first pass](../README.md). Each row states what the new argument establishes and where its hypotheses end. The files contain working proofs and examples prepared in this project with Codex. Attribution to earlier papers appears beside each argument. An exact fixture verifies a particular calculation. It does not establish the general theorem or its priority.
 
 ## Nine field questions

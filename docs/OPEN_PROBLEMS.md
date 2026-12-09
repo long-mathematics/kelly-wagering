@@ -4,6 +4,8 @@ Research register, 9 December 2026. Kelly wagering maximizes expected log wealth
 
 **Current status.** The [second pass through all 30 entries](../research/2026-12-open-problems/pass-2/README.md) records the latest proofs, counterexamples and outstanding cases. The [first pass](../research/2026-12-open-problems/README.md) preserves the earlier results. The questions below retain their original formulations.
 
+**Later update to question 3 and restricted parlays.** The [sharp quantitative follow-up](../research/2026-12-whitrow/README.md) proves that the ratio spread is at most total simultaneous dollars wagered, with the optimal universal constant even within one event. It provides sharper finite background bounds and explicit restricted-menu growth-loss certificates with a uniform leading coefficient. Dependence and nonproduct-price counterexamples rule out extending those conclusions from isolated opportunities alone. The general exact optimal ticket book under arbitrary restrictions remains outside these claims.
+
 ## Major questions in betting, risk, and related fields
 
 **Author-posed** identifies a question or expectation stated by the cited authors. **Research target** identifies a specific extension proposed here. The sources for a target establish its starting point. The selection emphasizes questions that can be stated for an explicit betting or allocation model.
