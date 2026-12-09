@@ -1,4 +1,4 @@
-.PHONY: test pdf check research-check whitrow-check whitrow-pdf
+.PHONY: test pdf check research-check whitrow-check whitrow-pdf information-check information-pdf
 
 test:
 	python3 scripts/validate.py
@@ -22,6 +22,7 @@ research-check:
 	python3 research/2026-12-open-problems/pass-2/check_second_quantile.py
 	python3 research/2026-12-open-problems/pass-2/verify_racing.py
 	$(MAKE) whitrow-check
+	$(MAKE) information-check
 
 whitrow-check:
 	python3 research/2026-12-whitrow/verify_finite_spread.py
@@ -32,3 +33,10 @@ whitrow-pdf:
 	mkdir -p .build/whitrow
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.build/whitrow research/2026-12-whitrow/whitrow-restricted-parlays.tex
 	cp .build/whitrow/whitrow-restricted-parlays.pdf output/pdf/whitrow-restricted-parlays-2026-12.pdf
+
+information-check:
+	python3 research/information-theory/verify.py
+
+information-pdf:
+	mkdir -p .build/information-theory
+	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.build/information-theory research/information-theory/foundations.tex

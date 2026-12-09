@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.2em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.2em,itemsep=0.15em}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cstar}{c^{\star}}
+
+\title{\textbf{Cash Is a Bet on Every Outcome}\\[0.25em]
+\large A state-price shortcut to multi-outcome Kelly, and why risk aversion changes size rather than support}
+\author{Christopher D. Long}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Everyone knows the two-outcome Kelly bet. The many-outcome version is where the interesting question lives, and that question is not just the sizing formula---it is the \emph{support}: which outcomes belong in the book at all? This article gives a simple, transparent derivation built on one observation familiar from derivatives: a betting market is a list of Arrow--Debreu prices, and cash is not idle. It is a claim on every state. Held against outcome $i$, cash of $c$ is an implicit stake of $c q_i$, where $q_i$ is the state price. Full-wager Kelly wants total state stake $p_i$, so the explicit bet is only the top-up,
+\[
+    x_i=\max\{p_i-\cstar q_i,\,0\}.
+\]
+This immediately gives the cutoff $p_i/q_i>\cstar$ and a one-pass support algorithm. The cutoff is the bettor's own cash level, not the break-even ratio $1$, so Kelly can sometimes back an outcome that loses money on its own because it hedges the rest of the book. Finally, the \emph{membership} of the book is not an artifact of the logarithm. For strictly increasing, differentiable, strictly concave expected utility, in the positive-cash and no-tie case, the same outcomes are bet; only the sizes change.
+\end{abstract}
+
+\textbf{Keywords:} Kelly criterion; state prices; Arrow--Debreu; growth-optimal portfolio; fractional Kelly; support selection.
+
+\section{The hard part is not the formula}
+
+The two-outcome Kelly bet fits on a napkin. With one proposition and one price, the answer is a single fraction of bankroll. The many-outcome problem is different. A horse race, a correct-score market, an election book, a discretized terminal-price grid---each has several mutually exclusive states. Some carry an edge and some do not, and the genuinely practical questions are not about a single number:
+
+\begin{itemize}
+    \item Which outcomes should be bet?
+    \item How much should be left in cash?
+    \item Once the live outcomes are fixed, how is the bankroll split among them?
+\end{itemize}
+
+There is a classical answer in the Kelly and horse-race literature. Kelly's original paper connected expected logarithmic growth with information rate \citep{kelly1956}; Breiman and Thorp developed the gambling and portfolio theory around it \citep{breiman1961,thorp1971}; and the broader capital-growth literature is surveyed in \citet{maclean2011}. For mutually exclusive multi-outcome betting, explicit treatments go back at least to \citet{rosner1975} and \citet{smoczynski2010}, with a recent economic treatment in \citet{whelan2025}. The purpose here is not to replace that answer, but to provide a simple, transparent derivation.
+
+The whole article hangs on a single sentence:
+
+\begin{quote}
+\textbf{Cash is a bet on every outcome.}
+\end{quote}
+
+That sounds backwards, because cash is usually defined as the part of the bankroll you did \emph{not} bet. But in state-price language a cash holding of $c$ is an all-state claim: it pays $c$ whatever happens. A stake of $c q_i$ on outcome $i$ pays exactly $c$ in that state too. So, viewed from state $i$, holding cash is the same as already owning $c q_i$ of the claim on $i$. Once cash is seen this way, the multi-outcome Kelly formula essentially writes itself, and so does the rule for which outcomes to bet.
+
+\section{A betting market is a list of state prices}
+
+Fix one event with mutually exclusive outcomes $i=1,\dots,n$. The bettor's subjective probabilities are $p_i>0$ with $\sum_i p_i=1$. The market quotes decimal odds $O_i>1$: a promise to turn one unit into $O_i$ units if outcome $i$ occurs. Its reciprocal,
+\[
+    q_i=\frac{1}{O_i},
+\]
+is the price today of a security paying one unit if $i$ occurs and nothing otherwise---an Arrow--Debreu claim on state $i$. A betting market, stripped of its jargon, is just a vector of state prices quoted in the dialect of odds.
+
+In a frictionless complete market those prices would be a probability measure: they would sum to one and define the risk-neutral law. A bookmaker's prices do nothing of the sort. They sum to
+\[
+    \sum_i q_i \;=\; 1+\text{(overround)}\;>\;1.
+\]
+Buy the entire Arrow--Debreu basket---one unit of every state---and you are guaranteed a payout of $1$ while paying $\sum_i q_i>1$ for the privilege. The excess is the vig. It is precisely why the quotes are not a measure and why the market is not arbitrage-free in the bettor's favor.
+
+A strategy is a cash fraction $c\ge 0$ and stakes $x_i\ge 0$ with
+\[
+    c+\sum_i x_i=1.
+\]
+If outcome $i$ occurs, the losing stakes are gone and the survivor pays off, so terminal wealth is
+\[
+    W_i=c+\frac{x_i}{q_i}.
+\]
+The Kelly bettor maximizes expected log wealth, $\sum_i p_i\log W_i$; under repeated independent play, this is the growth-optimal criterion.
+
+The quantity that decides everything is the \emph{edge ratio}
+\[
+    r_i=\frac{p_i}{q_i}.
+\]
+A quant will recognize it on sight. It is the betting analogue of a Radon--Nikodym derivative $dP/dQ$ of the bettor's law against the market's, state by state---unnormalized, because the market law is unnormalized. Equivalently $r_i=p_iO_i$, the expected gross return on a unit bet, so $r_i>1$ marks an outcome that beats cash in pure expectation. It is tempting to think the cutoff for betting is therefore $r_i>1$. It is not. The right cutoff is the bettor's own \emph{endogenous} cash level, and it can sit either side of $1$.
+
+\section{The one fact: bet your beliefs}
+
+We need exactly one classical result, the full-wager multinomial rule.
+
+Suppose the bettor must put the \emph{entire} bankroll across the outcomes, $\sum_i x_i=1$, with no cash. Then wealth in state $i$ is $x_i/q_i$ and the objective is $\sum_i p_i\log(x_i/q_i)$. Add and subtract $\log p_i$ inside:
+\[
+    \sum_i p_i\log\frac{x_i}{q_i}
+    =\underbrace{\sum_i p_i\log\frac{p_i}{q_i}}_{\text{fixed}}
+     \;-\;\underbrace{\sum_i p_i\log\frac{p_i}{x_i}}_{=\,D(p\,\|\,x)\,\ge\,0}.
+\]
+The second term is the relative entropy of $p$ with respect to $x$; it is nonnegative and vanishes only at $x_i=p_i$ \citep{coverthomas2006}. So the full-wager Kelly allocation is simply
+\[
+    x_i=p_i.
+\]
+This is worth pausing over: in the all-in problem the odds set the \emph{value} of the game but not the \emph{allocation}. If every dollar must be staked somewhere, log utility tells you to bet your beliefs and ignore the prices. The cash-permitted problem is harder for one reason only---we must decide which states to top up, and how much to leave in cash.
+
+\section{The top-up formula falls out}
+
+Fix a candidate active set $A$: the outcomes that will receive an explicit bet. Write
+\[
+    P_A=\sum_{i\in A}p_i,\qquad Q_A=\sum_{i\in A}q_i,
+\]
+and for now hold the cash fraction $c$ fixed, with explicit stakes allowed only on $A$.
+
+For an active outcome, define the \emph{total effective stake}
+\[
+    y_i=x_i+c q_i .
+\]
+This is the whole idea made arithmetic. The explicit stake is $x_i$; the cash position contributes an implicit $c q_i$, because $c q_i$ staked at price $q_i$ returns $c$ in state $i$. Hence
+\[
+    W_i=c+\frac{x_i}{q_i}=\frac{x_i+c q_i}{q_i}=\frac{y_i}{q_i},\qquad i\in A,
+\]
+while every inactive outcome keeps wealth $c$. The effective stakes on the active block sum to
+\[
+    S:=\sum_{i\in A}y_i=\underbrace{\sum_{i\in A}x_i}_{=\,1-c}+\,c Q_A=1-c(1-Q_A).
+\]
+For fixed $c$---hence fixed $S$---the active part is just a full-wager problem over $A$ with a budget of $S$. The bet-your-beliefs rule, rescaled, gives
+\[
+    y_i=\frac{S}{P_A}\,p_i,\qquad i\in A,
+\]
+so the live outcomes share the effective stake in proportion to their probabilities. One scalar is left: how big the active block $S$ should be. After the split is optimized, the active states contribute $P_A\log S$ to expected log wealth plus constants, the inactive states contribute $(1-P_A)\log c$, and the two are tied together by $c=(1-S)/(1-Q_A)$. Dropping constants, the remaining choice is the two-outcome log problem
+\[
+    P_A\log S+(1-P_A)\log(1-S),
+\]
+whose optimum, by the same rule once more, is $S=P_A$. Therefore $1-c(1-Q_A)=P_A$, and the cash level attached to support $A$ is
+\[
+    \boxed{\;c_A=\frac{1-P_A}{1-Q_A}.\;}
+\]
+At this cash level the effective stakes collapse to $y_i=p_i$, so the explicit bet is the difference between what Kelly wants in state $i$ and what cash already supplied:
+\[
+    x_i=p_i-c_A q_i,\qquad i\in A.
+\]
+That is the top-up rule. Cash has already bought $c_A q_i$ of state $i$; Kelly wants $p_i$; the explicit stake is the gap. A technical version of this state-price proof, including the support edge cases, is given in \citet{long2026a}.
+
+\section{Which outcomes make the book?}
+
+Global optimality now means finding the support $A$ for which its attached cash level $c_A$ is self-consistent. Denote the resulting cash level by $\cstar$. The top-up rule is only valid where it is positive, so outcome $i$ is active exactly when $p_i-\cstar q_i>0$, i.e.
+\[
+    \frac{p_i}{q_i}>\cstar .
+\]
+Support selection is therefore a threshold on the edge ratios. Sort them,
+\[
+    r_1\ge r_2\ge\cdots\ge r_n,
+\]
+and scan down the list. For the first $k$ outcomes set
+\[
+    P_k=\sum_{i\le k}p_i,\quad Q_k=\sum_{i\le k}q_i,\quad
+    c_k=\frac{1-P_k}{1-Q_k},
+\]
+starting from $c_0=1$. Admit the next outcome while its ratio clears the current cutoff, $r_{k+1}>c_k$, and stop the moment $r_{k+1}\le c_k$. The procedure is self-consistent because each admitted outcome \emph{lowers} the cutoff: a one-line mediant inequality shows $c_k<c_{k-1}$ exactly when $r_k>c_{k-1}$, which is the admission test itself. The cutoff ratchets down as the book grows, the active set is always a clean prefix of the sorted list, and the stopping point is unambiguous. The Kelly solution is then
+\[
+    \cstar=c_k,\qquad x_i=\max\{p_i-\cstar q_i,\,0\},
+\]
+with the natural tie-break of leaving exact-equality outcomes in cash. If no stopping point occurs before the end of the list, the solution is the full-wager allocation $x_i=p_i$ and $\cstar=0$. The terminal-wealth profile is the clipped form
+\[
+    W_i=\max\{\cstar,\,r_i\}.
+\]
+Picture it as a floor with participation: cash guarantees $\cstar$ in every state, and the favorable outcomes are lifted above the floor to $r_i$. A derivatives desk has seen this shape before---it is the payoff of portfolio insurance, a protected floor plus upside in the good states, except that the good states are selected by edge ratios rather than by a strike.
+
+\begin{quote}
+\textbf{Algorithm: multi-outcome Kelly with cash}
+\begin{enumerate}
+    \item Convert odds to state prices, $q_i=1/O_i$.
+    \item Form edge ratios $r_i=p_i/q_i$ and sort outcomes by decreasing $r_i$.
+    \item From $c_0=1$, admit the next outcome while $r_{k+1}>c_k$.
+    \item At each prefix update the cutoff $c_k=(1-P_k)/(1-Q_k)$.
+    \item Stake $x_i=\max\{p_i-\cstar q_i,0\}$ on the survivors; hold $\cstar$ in cash.
+\end{enumerate}
+\end{quote}
+
+\section{A market example, worked through}
+
+Table~\ref{tab:kelly-example} sets a five-outcome market. We take the state prices $q_i$ as the primitives (the odds column is just $1/q_i$, rounded), which keeps the arithmetic exact. The prices sum to $1.09$: a $9\%$ overround.
+
+\begin{table}[htbp]
+\centering
+\caption{A five-outcome Kelly calculation. State prices are the primitives; odds are $1/q_i$.}
+\label{tab:kelly-example}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Outcome & $p_i$ & $q_i$ & $O_i=1/q_i$ & $r_i=p_i/q_i$ & Kelly stake \\
+\midrule
+A & 0.32 & 0.28 & 3.571 & 1.143 & 0.079 \\
+B & 0.25 & 0.22 & 4.545 & 1.136 & 0.061 \\
+C & 0.18 & 0.21 & 4.762 & 0.857 & 0.000 \\
+D & 0.15 & 0.20 & 5.000 & 0.750 & 0.000 \\
+E & 0.10 & 0.18 & 5.556 & 0.556 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The outcomes are already sorted by edge ratio. Start at $c_0=1$. Since $r_A=1.143>1$, admit A; the cutoff drops to
+\[
+    c_1=\frac{1-0.32}{1-0.28}=0.944.
+\]
+Since $r_B=1.136>0.944$, admit B, and now
+\[
+    P_2=0.57,\quad Q_2=0.50,\quad c_2=\frac{1-0.57}{1-0.50}=0.860.
+\]
+The next ratio is $r_C=0.857$, just below $0.860$, so we stop. The optimal cash position is $86.0\%$ of bankroll and the explicit bets are
+\[
+    x_A=0.32-0.86\times0.28=0.0792,\qquad
+    x_B=0.25-0.86\times0.22=0.0608.
+\]
+The bettor stakes about $7.9\%$ on A and $6.1\%$ on B and keeps $86.0\%$ in cash. If A lands, wealth is $1.143$; if B, $1.136$; otherwise it sits on the cash floor $0.860$. The strategy's expected log growth is about $0.0098$ per period---roughly a $1\%$ geometric edge---against exactly zero for sitting in cash.
+
+Two practical lessons are worth drawing out.
+
+\paragraph{Close is not in.} Outcome C has edge ratio $0.857$, barely under the final cutoff $0.860$, and a respectable expected return ($r_C<1$, but only just). It is still left out. Kelly never asks whether an outcome has a positive story on its own; it asks whether the outcome clears the \emph{portfolio} cutoff set by everything else on offer and the cash you are holding back.
+
+\paragraph{The cutoff is not $1$, so Kelly will hedge.} The threshold is the cash level $\cstar$, and $\cstar<1$ precisely when the active block is collectively underpriced, $P_A>Q_A$ (in the example, $0.57>0.50$, so $\cstar=0.86<1$). Once the cutoff falls below $1$, the book can admit outcomes with $r_i<1$---bets that lose money in isolation. Table~\ref{tab:hedge} shows a three-outcome market where the point is visible: outcome 2, with edge ratio $0.94$ and therefore negative expected value on its own, attracts a $10.6\%$ stake at the log optimum. This hedging role of negative expected-return outcomes is also emphasized by \citet{whelan2025}.
+
+\begin{table}[htbp]
+\centering
+\caption{The cash-relative cutoff falls to $\cstar=0.606$, so a negative-EV outcome is backed as a hedge.}
+\label{tab:hedge}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Outcome & $p_i$ & $q_i$ & $r_i=p_i/q_i$ & Kelly stake \\
+\midrule
+1 & 0.50 & 0.35 & 1.429 & 0.288 \\
+2 & 0.30 & 0.32 & 0.938 & 0.106 \\
+3 & 0.20 & 0.40 & 0.500 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Why back a stand-alone loser? Because if outcome 2 occurred unbacked, wealth would drop to the cash floor $0.606$; a stake there lifts wealth in that state to $0.938$ and smooths the bankroll across outcomes. Log utility punishes low-wealth states hard enough that a small, individually unfavorable bet can pay for itself by raising the floor in a state that would otherwise sit on it. Outcome 3 is too expensive ($r_3=0.50$, well below the cutoff) and is left alone. The edge ratio is not a green light to bet---it is a coordinate, and whether it clears the cash-relative threshold is what decides membership.
+
+\section{Same book, different sizes}
+
+Kelly is log utility, and few practitioners bet full Kelly. They trim for drawdown tolerance, for model error, and for the discomfort of variance. The usual fix is \emph{fractional Kelly}: stake a fixed fraction---a half, a quarter---of the Kelly amount. So a fair objection is that the whole support story might be a logarithmic artifact, and a more cautious bettor might choose entirely different outcomes.
+
+In the positive-cash, no-tie case, they do not. Under the standard risk-averse assumptions, the book is identical; only the stakes change. For the single-event pari-mutuel version of this utility-invariant support result, see \citet{smoczynski-miles2025}; the short state-price proof below is the single-event case of the independent-events theorem in \citet{long2026b}.
+
+Let $U$ be increasing, differentiable and strictly concave, so marginal utility $U'$ is positive and decreasing, and maximize $\sum_i p_i U(W_i)$. Assume the optimum holds positive cash and has no outcome sitting exactly on the threshold, and let $A$ be its active set. A dollar pushed onto active outcome $i$ returns $1/q_i$ in that state and nothing elsewhere, so its marginal expected utility is $(p_i/q_i)U'(W_i)=r_iU'(W_i)$. At the optimum every active bet must share a common marginal value $M$---otherwise one could shift a small stake from a lower marginal value to a higher one. Because the optimum holds positive cash, cash must carry that same marginal value. A dollar of cash pays one unit in every state, so its marginal value is $\sum_i p_iU'(W_i)$. Hence, for active outcomes,
+\[
+    r_iU'(W_i)=M,\qquad\text{and}\qquad M=\sum_i p_iU'(W_i).
+\]
+Split that second sum over active and inactive states. Inactive states have $W_i=c$, and using $r_iU'(W_i)=M$ on the active part gives $\sum_{i\in A}p_iU'(W_i)=MQ_A$, so
+\[
+    M=MQ_A+(1-P_A)U'(c)
+    \quad\Longrightarrow\quad
+    \frac{M}{U'(c)}=\frac{1-P_A}{1-Q_A}.
+\]
+The right-hand side is exactly the Kelly cutoff for support $A$. Finishing the comparison: an active outcome has $W_i>c$, so $U'(W_i)<U'(c)$, so
+\[
+    r_i=\frac{M}{U'(W_i)}>\frac{M}{U'(c)}=\frac{1-P_A}{1-Q_A};
+\]
+an inactive outcome cannot be improved by a marginal stake, giving $r_jU'(c)\le M$ and hence $r_j\le(1-P_A)/(1-Q_A)$. Therefore
+\[
+    i\in A\quad\Longleftrightarrow\quad \frac{p_i}{q_i}>\frac{1-P_A}{1-Q_A}.
+\]
+The cutoff depends on the active set only through $P_A$ and $Q_A$. The utility function has vanished. The same edge-ratio threshold, and therefore the same one-pass algorithm, selects the book for every strictly concave expected-utility bettor with positive cash and no threshold ties. The curvature of $U$ decides how hard to press the live bets; it has no vote on which bets are live.
+
+One nuance is important. In the logarithmic case, the cutoff is literally the bettor's optimal cash fraction $\cstar$. For a general utility, the bettor's actual cash position usually changes. What remains the same is the support cutoff $(1-P_A)/(1-Q_A)$, which is the Kelly cash cutoff for that active set.
+
+The numbers make the point concrete. Take the more conservative CRRA utility $U(w)=w^{1-\gamma}/(1-\gamma)$ with $\gamma=2$ on the five-outcome market. The support is unchanged---A and B---and the stakes are smaller (Table~\ref{tab:support-unchanged}).
+
+\begin{table}[htbp]
+\centering
+\caption{Support is invariant; sizing is not. CRRA $\gamma=2$ is close to half-Kelly in this example.}
+\label{tab:support-unchanged}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Strategy & Cash & Stake on A & Stake on B & Active outcomes \\
+\midrule
+Log / Kelly & 0.860 & 0.079 & 0.061 & A, B \\
+CRRA, $\gamma=2$ & 0.930 & 0.040 & 0.031 & A, B \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notice how the stakes shrank: the CRRA bets are $0.502$ and $0.503$ times the Kelly bets---half, to two figures. That is a property of this example, not a universal finite-state identity, but it matches the familiar intuition that greater risk aversion reduces exposure while leaving the best opportunities in place. This is the theoretical cousin of fractional Kelly. A manager who cuts Kelly stakes to manage drawdowns changes exposure, not the list of states that cleared the support test.
+
+\section{Where log earns its keep}
+
+If the support is universal, what is left that is special about the logarithm? It makes the \emph{sizes} explicit. For general $U$ the active condition $r_iU'(W_i)=M$ pins down each active wealth only implicitly, through the inverse of marginal utility, and different utilities give different wealth profiles. For log utility $U'(w)=1/w$, so $r_i/W_i=M$ and active wealth is simply proportional to the edge ratio. With the right normalization that is the clipped profile $W_i=\max\{\cstar,r_i\}$, which rearranges into the closed-form top-up $x_i=\max\{p_i-\cstar q_i,0\}$. The top-up rule is not an algebraic convenience; it is the log-utility face of a state-price geometry that the other utilities share in support but not in formula.
+
+\section{Many events at once}
+
+The same support logic extends to several independent multi-outcome events bet simultaneously, but the details are too involved to include in this article. The technical treatment is in \citet{long2026b}; algorithmic approaches to many simultaneous bets are studied in \citet{whitrow2007}.
+
+The intuition is short. For a fixed event, an inactive outcome still sits on top of the background wealth thrown off by cash and by the bets on every \emph{other} event. Independence makes the expected marginal utility of that background wealth the same for every inactive outcome of the fixed event, and that common quantity is the multi-event stand-in for the single-event cash floor. Once it is identified, the marginal-value argument runs event by event, and for event $\ell$ the threshold is again
+\[
+    \frac{1-P_{\ell,A}}{1-Q_{\ell,A}}.
+\]
+So support selection \emph{decouples}: sort each event by its own edge ratios, run the single-event algorithm on it, and the book is the union of the per-event survivors. Utility curvature, as before, moves sizes and not membership.
+
+The independence assumption is doing real work. If events are dependent, the background wealth seen behind one inactive outcome differs from that behind another, the single common scalar dissolves, and the clean eventwise cutoff can break down. Correlated books do not separate.
+
+\section{What to take away}
+
+The state-price view gives four practical takeaways.
+
+First, cash is not outside the market. It is an all-state Arrow--Debreu claim, and treating it as an implicit position is the shortest path to remembering the formula.
+
+Second, rank by the edge ratio $p_i/q_i$, not by probability and not by odds. It is a likelihood ratio. A long shot earns a place if its price is low enough; a near-certainty is excluded if it is priced too high.
+
+Third, Kelly is a top-up rule. The target state stake is $p_i$, cash supplies $\cstar q_i$, and the explicit bet is the difference---clipped at zero.
+
+Fourth, the book is more robust than the sizing. The log-utility cutoff is the bettor's own cash level rather than the break-even ratio $1$, which is why Kelly will occasionally back a negative-EV outcome to hedge; and the same edge-ratio support is utility-invariant in the positive-cash case, so cutting to half or quarter Kelly changes exposure without changing which states cleared the threshold.
+
+The caveats are the usual ones, and they matter. The probabilities $p_i$ are subjective and model-dependent; poor probabilities lead to confidently sized poor bets. Nor should the formula be read as an invitation to bet into an efficient bookmaker margin. If the bettor has no informational edge, no outcome should clear the support test; the algorithm simply holds cash. As \citet{whelan2025} notes in a related setting, multi-outcome optimal staking can be more aggressive than outcome-by-outcome heuristics, so the hedging role of negative-EV bets should not be mistaken for a free lunch. The analysis is single-period and frictionless---no transaction costs, no bid--ask, no position limits. It assumes nonnegative stakes. For the single-event positive-terminal-wealth model used by the utility theorem, the positive-cash assumption is not a delicate edge-size condition: with total state-price mass $Q=\sum_i q_i$, strict overround $Q>1$ forces positive cash at the optimum for strictly increasing, differentiable, strictly concave utility. If $Q<1$, cash is dominated by the full state basket; if $Q=1$, cash and the basket are interchangeable. Exact ties at the threshold need a convention; the natural one is to prefer cash.
+
+\section{Coda}
+
+The multi-outcome Kelly solution is old, but it is usually carried around as a formula rather than understood as a structure. The structure is the point: cash is an implicit position in every state, and an explicit bet only tops a favorable outcome up from the cash baseline to the full-wager target. That viewpoint gives the stakes,
+\[
+    x_i=\max\{p_i-\cstar q_i,\,0\},
+\]
+and the cutoff $p_i/q_i>\cstar$. It also explains why the book is not a quirk of the logarithm but a feature of the market's state-price geometry, shared by strictly concave expected utilities under the positive-cash and no-tie assumptions above. Log utility's special role is that it tells you exactly how much to stake.
+
+\begingroup
+\footnotesize
+\setlength{\parskip}{0.15em}
+\begin{thebibliography}{12}
+
+\bibitem[Breiman(1961)]{breiman1961}
+Breiman, L. (1961). Optimal gambling systems for favorable games. In J. Neyman (ed.), \emph{Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability}, Vol. I, University of California Press, 65--78.
+
+\bibitem[Cover and Thomas(2006)]{coverthomas2006}
+Cover, T. M., and Thomas, J. A. (2006). \emph{Elements of Information Theory}, 2nd ed. Wiley-Interscience, Hoboken, NJ.
+
+\bibitem[Kelly(1956)]{kelly1956}
+Kelly, J. L., Jr. (1956). A new interpretation of information rate. \emph{Bell System Technical Journal}, 35(4), 917--926. DOI: 10.1002/j.1538-7305.1956.tb03809.x.
+
+\bibitem[Long(2026a)]{long2026a}
+Long, C. D. (2026a). Single-event multinomial full Kelly via implicit state positions. arXiv:2603.13581.
+
+\bibitem[Long(2026b)]{long2026b}
+Long, C. D. (2026b). Utility-invariant support selection and eventwise decoupling for simultaneous independent multi-outcome bets. arXiv:2603.24064.
+
+\bibitem[MacLean et~al.(2011)]{maclean2011}
+MacLean, L. C., Thorp, E. O., and Ziemba, W. T. (eds.) (2011). \emph{The Kelly Capital Growth Investment Criterion: Theory and Practice}. World Scientific, Singapore.
+
+\bibitem[Rosner(1975)]{rosner1975}
+Rosner, B. (1975). Optimal allocation of resources in a pari-mutuel setting. \emph{Management Science}, 21(9), 997--1006. DOI: 10.1287/mnsc.21.9.997.
+
+\bibitem[Smoczynski and Miles(2025)]{smoczynski-miles2025}
+Smoczynski, P., and Miles, S. (2025). Utility-optimal infra-marginal pari-mutuel bets: Monotone utilities. \emph{Mathematical Methods in Economics and Finance -- m\textsuperscript{2}ef}, 17/18(1), 87--124. Published online February 7, 2025.
+
+\bibitem[Smoczynski and Tomkins(2010)]{smoczynski2010}
+Smoczynski, P., and Tomkins, D. (2010). An explicit solution to the problem of optimizing the allocations of a bettor's wealth when wagering on horse races. \emph{The Mathematical Scientist}, 35(1), 10--17.
+
+\bibitem[Thorp(1971)]{thorp1971}
+Thorp, E. O. (1971). Portfolio choice and the Kelly criterion. In \emph{Proceedings of the Business and Economics Statistics Section}, American Statistical Association, 215--224.
+
+\bibitem[Whelan(2025)]{whelan2025}
+Whelan, K. (2025). On optimal betting strategies with multiple mutually exclusive outcomes. \emph{Bulletin of Economic Research}, 77(1), 67--85. DOI: 10.1111/boer.12474.
+
+\bibitem[Whitrow(2007)]{whitrow2007}
+Whitrow, C. (2007). Algorithms for optimal allocation of bets on many simultaneous events. \emph{Journal of the Royal Statistical Society: Series C (Applied Statistics)}, 56(5), 607--623. DOI: 10.1111/j.1467-9876.2007.00594.x.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

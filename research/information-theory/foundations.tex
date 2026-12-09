@@ -1,0 +1,209 @@
+% Working synthesis; not a submitted or accepted manuscript.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\title{Information Geometry of Constrained Kelly Wagering:\\Foundations and Shadow Measures}
+\author{Christopher D. Long\\\small Working synthesis of project research}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The attainable terminal wealth profiles of a constrained market determine a convex information functional on outcome laws. Its value is optimal expected logarithmic growth, equivalently the minimum relative entropy against a feasible shadow subprobability. For mutually exclusive outcome wagers with optional cash, a capped shadow law gives a direct Gibbs-inequality certificate of the classical Kelly allocation under bookmaker overround. We collect exact primal--dual and projection remainder identities, lossless aggregation of inactive outcomes, model-based Bregman regret, economic equivalence of beliefs, and an exact decomposition of statistical information into attainable growth and a shadow projection loss. The fair and underround cases are included with their correct normalization. We give equality criteria, a conditional signal chain rule, and an independent product-market factorization. Abstract numeraire duality, proper scoring-rule theory, and the classical allocation formulas have prior antecedents; this working draft specializes and synthesizes these ideas, with emphasis on explicit constrained-market structure and exact certificates.
+\end{abstract}
+
+\section{Model and historical position}
+Let $\Omega=\{1,\ldots,n\}$ and let $p$ be a strictly positive probability vector. All logarithms are natural. An attainable wealth set $\W$ is a compact convex subset of $\R_+^n$ containing the all-cash payoff $\one$. Initial wealth is normalized to one. Set
+\[
+ V(p)=\max_{w\in\W}\sum_i p_i\log w_i,\qquad
+ \Sset=\{s\in\R_+^n:s\cdot w\le1\ \text{for every }w\in\W\}.
+\]
+The logarithmic objective is $-\infty$ at any zero coordinate. Cash ensures a finite nonnegative optimum. Every $s\in\Sset$ has total mass at most one. Write
+\[
+ D(p\|s)=\sum_i p_i\log(p_i/s_i)
+\]
+for raw relative entropy, infinite if any $s_i=0$. For subprobabilities this is not the entropy against their normalized probability law; the missing-mass term is essential. For probability vectors it is ordinary KL divergence.
+
+Kelly's fair-market identity originates in \cite{kelly}; the classical subfair-odds allocation appears in \cite{ct}. The general numeraire/reverse information projection, including subprobabilities, is studied in \cite{lrr}. The decision-theoretic entropy and Bregman framework is established in \cite{gd,gr}. The single-event implicit-position approach was developed in \cite{long}. This manuscript is a working synthesis rather than a priority claim for the abstract duality. Its relationship to the dated October 2026 research notes is documented in the repository theorem ledger.
+
+\section{The finite-market certificate}
+\begin{theorem}[Logarithmic growth and the positive polar]\label{dual}
+There is a unique optimal wealth $w_p>0$ and a unique minimizing shadow $s_p>0$. They satisfy
+\[
+ s_{p,i}=p_i/w_{p,i},\qquad
+ s_p\cdot w_p=1,\qquad
+ V(p)=\min_{s\in\Sset}D(p\|s)=D(p\|s_p).
+\]
+For any feasible $w>0,s>0$, write $m=s\cdot w$ and $r_i=s_iw_i/m$. Then
+\begin{equation}\label{gap}
+ D(p\|s)-\E_p\log w=D(p\|r)-\log m.
+\end{equation}
+Both terms on the right are nonnegative.
+\end{theorem}
+\begin{proof}
+The objective is upper semicontinuous on the compact set and finite at cash; strict concavity on positive wealth gives a unique positive maximizer. The directional derivative from $w_p$ towards any $w\in\W$ is nonpositive, hence
+\[
+ \sum_i(p_i/w_{p,i})(w_i-w_{p,i})\le0.
+\]
+Thus $s_p=p/w_p$ lies in the polar and $s_p\cdot w_p=1$. The identity \eqref{gap} follows by substituting $r_i=s_iw_i/m$. Since $m\le1$, it gives weak duality, with equality at $(w_p,s_p)$ where $r=p$ and $m=1$. Strict convexity of $D(p\|\cdot)$ on positive coordinates and convexity of the polar give uniqueness of the shadow. A shadow with a zero coordinate cannot minimize.
+\end{proof}
+
+For a finite menu of gross per-unit-cost payoff vectors $a_j\ge0$, including cash $a_0=\one$, the attainable set is their convex hull. The polar inequalities are $s\cdot a_j\le1$. A funded contract at the optimum has equality, because their weighted average equals one. Equation \eqref{gap} gives a computable certificate for any feasible primal and dual pair; it does not require an exact optimization algorithm.
+
+\section{Mutually exclusive outcome wagers}
+Let $q_i>0$ be quoted unit-payout prices, $Q=\sum_i q_i$, and choose nonnegative cash $c$ and stakes $x_i$ with $c+\sum_i x_i=1$. The terminal wealth and polar are
+\[
+ w_i=c+x_i/q_i,\qquad
+ \Sset(q)=\{s\ge0:s_i\le q_i,\ \sum_i s_i\le1\}.
+\]
+Cash induces quoted positions $cq_i$. Their slate replicates cash's payoff, but costs $cQ$ rather than $c$; cost equality holds only if $Q=1$.
+
+\begin{theorem}[All three pricing regimes]\label{cash}
+If $Q>1$, there is a unique $c^\ast\in(0,1]$ with
+\[
+ \sum_i\min(q_i,p_i/c^\ast)=1.
+\]
+The unique portfolio and shadow are
+\[
+ x_i^\ast=(p_i-c^\ast q_i)_+,\qquad
+ s_i^\ast=\min(q_i,p_i/c^\ast),\qquad
+ w_i^\ast=\max(c^\ast,p_i/q_i).
+\]
+In particular $p_i=c^\ast s_i^\ast+x_i^\ast$ and $w_i^\ast=p_i/s_i^\ast$.
+If $Q<1$, the unique optimum has $c=0,x=p,s=q$.
+If $Q=1$, the optimal wealth is $p/q$, the shadow is $q$, and precisely the portfolios $x_i=p_i-cq_i$ with $0\le c\le\min_i p_i/q_i$ attain it.
+\end{theorem}
+\begin{proof}
+For strict overround, $F(c)=\sum_i\min(q_i,p_i/c)$ is continuous, with $F(0+)=Q>1$ and $F(1)\le1$. After any coordinate leaves its plateau $F$ is strictly decreasing, giving the unique root. Since $\sum_i\min(p_i,c^\ast q_i)=c^\ast$, the proposed stakes sum to $1-c^\ast$. The proposed shadow is feasible, agrees with quotes on positive stakes, and direct substitution gives $s_i^\ast w_i^\ast=p_i$. The gap identity proves global optimality using only Gibbs and arithmetic, independently of the directional-derivative proof of Theorem \ref{dual}. Any optimum must attain equality in that certificate and therefore have the same wealth. The identity $q\cdot w=1+c(Q-1)$ determines cash uniquely when $Q\ne1$, then determines the stakes.
+
+For $Q\le1$, the feasible shadow $q$ and fully invested stakes $p$ satisfy $q_iw_i=p_i$ and $q\cdot w=1$. The same Gibbs certificate proves optimality and uniqueness of wealth. The identity for $q\cdot w$ gives $c=0$ when $Q<1$, and when $Q=1$ the displayed interval is exactly the nonnegativity condition on the stakes.
+\end{proof}
+
+For $Q>1$, the all-cash criterion is $p_i\le q_i$ for all $i$. The active set is $A=\{i:p_i>c^\ast q_i\}$ and ties belong to its complement $B$. Write $P_B=\sum_{i\in B}p_i$ and $Q_A=\sum_{i\in A}q_i$. As $s^\ast$ is strictly positive and normalized, $B$ is nonempty and $Q_A<1$, with
+\[
+ c^\ast=P_B/(1-Q_A).
+\]
+The root can be computed by sorting likelihood ratios and scanning; the October master record also gives a deterministic linear-arithmetic-selection variant. These are algorithms for the classical allocation.
+
+\section{Coarsening and exact remainders}
+For an eligible support $T$ with $Q_T<1$, let
+\[
+ p^T=( (p_i)_{i\in T},1-P_T),\quad
+ q^T=( (q_i)_{i\in T},1-Q_T).
+\]
+For a portfolio with stakes only in $T$, set $z_i=x_i+cq_i$ for $i\in T$ and $z_0=c(1-Q_T)$. Then $z$ is a probability vector and
+\begin{equation}\label{embed}
+ \E_p\log w=D(p^T\|q^T)-D(p^T\|z).
+\end{equation}
+The exact feasible image is the simplex with the additional inequalities $z_i\ge q_i z_0/(1-Q_T)$. Dropping them is a relaxation, not an unrestricted equivalence of markets. For the actual optimal support $A$, $z=p^A$ is feasible, so
+\begin{equation}\label{coarse}
+ V(p)=D(p^A\|q^A).
+\end{equation}
+The inactive shadow conditionals satisfy $p(\cdot\mid B)=s^\ast(\cdot\mid B)$. Thus aggregation of $B$ is lossless for the binary experiment $(p,s^\ast)$ by the KL chain rule. It is not a sufficient statistic for arbitrary reference laws.
+
+\begin{proposition}[Projection and regret remainders]\label{remainder}
+Assume strict overround. For any positive feasible shadow probability $s$,
+\begin{equation}\label{projection}
+ D(p\|s)-V(p)=c^\ast D(s^\ast\|s)
+       +\sum_{i\in A}x_i^\ast\log(q_i/s_i).
+\end{equation}
+In particular the dual excess is at least $c^\ast\|s-s^\ast\|_1^2/2$. For a positive feasible wealth $w$ define $m=s^\ast\cdot w$ and $r_i=s_i^\ast w_i/m$. Then
+\begin{align}
+ V(p)-\E_p\log w={}&D(p^A\|r^A)\\
+ &+P_B D(p(\cdot\mid B)\|r(\cdot\mid B))-\log m.\nonumber
+\end{align}
+Here $m=1-\sum_{i\in B}x_i(1-s_i^\ast/q_i)$. All three terms are nonnegative. When the portfolio uses only $A$, the loss is exactly $D(p^A\|z)$ in the reduced fair market.
+\end{proposition}
+\begin{proof}
+Subtract $D(p\|s^\ast)$ and replace $p$ by $c^\ast s^\ast+x^\ast$ to prove \eqref{projection}. Pinsker's inequality gives its bound. The second formula is \eqref{gap} at $s^\ast$ followed by the KL chain rule for the inactive aggregate. The expression for $m$ follows by the budget and complementarity. With stakes only on $A$, $m=1$ and wealth is constant on $B$, so the conditional divergence vanishes and $r^A=z$.
+\end{proof}
+The shadow-leakage term may vanish even for stakes on inactive cutoff ties. Strict overround plus positive probabilities guarantees portfolio uniqueness irrespective of such ties. The elementary global certificate also corrects any fixed-cash argument that drops lower bounds $x_i\ge0$ before proving attainability.
+
+\section{Market-dependent information and economic equivalence}
+For a fixed market, write $w_p,s_p$ for the optima in Theorem \ref{dual}. Given another strictly positive law $h$, define model regret
+\[
+ \mathcal R(p,h)=V(p)-\E_p\log w_h.
+\]
+\begin{theorem}[Regret and statistical discrepancy]\label{regret}
+On the relative interior of the probability simplex, $V$ is convex and differentiable, with relative gradient represented by $\log w_p$. Consequently $\mathcal R$ is its Bregman divergence, and
+\begin{equation}\label{modelgap}
+ \mathcal R(p,h)=D(p\|h)-[D(p\|s_h)-D(p\|s_p)].
+\end{equation}
+In particular $0\le\mathcal R(p,h)\le D(p\|h)$, and $\mathcal R(p,h)=0$ if and only if $w_p=w_h$. Equality in the upper bound holds if and only if $s_p=s_h$.
+\end{theorem}
+\begin{proof}
+Convexity follows by supremum of linear functions. On any compact neighborhood of a positive law, all optimal wealth coordinates are bounded away from zero: compactness bounds all other coordinates above, and a coordinate approaching zero would force the objective below the all-cash value zero uniformly. Compactness and uniqueness then give continuity of the optimizer by the standard subsequence argument. The supporting inequalities from evaluating the old and new optimizers squeeze the first-order change in $V$ between their log-payoff linear forms. Continuity proves differentiability along the simplex. Substituting $w_p=p/s_p$ and $w_h=h/s_h$ gives \eqref{modelgap}. The equality conditions use uniqueness of the primal and dual optima, respectively.
+\end{proof}
+
+The score $\log w_h(i)$ is proper but generally not strictly proper. This is a concrete market-induced instance of the general Bayes-act scoring theory \cite{gd,gr}. In a complete fair market it is log score plus an outcome-dependent constant. In a strict-overround single event, if $p,h$ have the same active set $A$, direct substitution into their payoffs yields
+\[
+ \mathcal R(p,h)=D(p^A\|h^A).
+\]
+This identity only applies while the support remains fixed.
+
+\begin{proposition}[Economic equivalence fibers]\label{fiber}
+For a positive attainable wealth profile $u$, its fiber of positive laws for which it is optimal is
+\[
+ \{p>0:\ \sum_i p_i=1,\ (p/u)\cdot(w-u)\le0\ \text{for every }w\in\W\}.
+\]
+The fiber is convex, and if $\W$ is a finite convex hull it is the intersection of the relative open probability simplex with finitely many closed half-spaces.
+\end{proposition}
+\begin{proof}
+Necessity follows from the directional derivative at $u$. Conversely $s=p/u$ satisfies $s\cdot u=1$ and lies in the polar precisely when the displayed inequalities hold. The certificate in Theorem \ref{dual} proves sufficiency. Each inequality is linear in $p$, and a finite convex hull requires checking only its generators.
+\end{proof}
+Hence zero regret defines a symmetric equivalence relation even though regret itself is asymmetric. Economic equivalence is not equality of physical laws. On a binary overround market $q=(0.6,0.6)$ every first-state probability in $[0.4,0.6]$ selects cash; all these distinct laws belong to one fiber.
+
+\section{Value of signals and conditional information}
+Let a finite pre-wager signal $Y$ have strictly positive posteriors $p_y$ on its positive-probability values, with prior $p=\E p_Y$. The market and quotes are fixed and independent of the signal. The gain from observing the signal is $\Delta=\E V(p_Y)-V(p)$.
+\begin{theorem}[Information conversion and exact loss]\label{signal}
+\begin{align}
+ \Delta&=\E_Y\mathcal R(p_Y,p),\\
+ I(X;Y)-\Delta&=\E_Y[D(p_Y\|s_p)-D(p_Y\|s_{p_Y})]\ge0 .
+\end{align}
+Thus $0\le\Delta\le I(X;Y)$. Zero value holds exactly when $w_{p_y}=w_p$ for all positive-probability signals; full value holds exactly when $s_{p_y}=s_p$ for all such signals.
+\end{theorem}
+\begin{proof}
+Average the definition of regret, using $\E p_Y=p$, then average \eqref{modelgap}; $\E D(p_Y\|p)=I(X;Y)$. Nonnegative pointwise gaps and the equality criteria of Theorem \ref{regret} prove the statements.
+\end{proof}
+If the prior and every posterior in a single overround event have the same active set $A$, $\Delta=I(T_A(X);Y)$ for the active/inactive coarsening $T_A$. If $Q\le1$ the shadow is always $q$, so $\Delta=I(X;Y)$. In contrast, for $q=(0.6,0.6)$ and equally likely posteriors $(0.55,0.45)$ and $(0.45,0.55)$ the signal has positive mutual information but zero value. For posteriors $(0.7,0.3)$ and $(0.3,0.7)$ the prior is again $(0.5,0.5)$, and the value is $D((0.7,0.3)\|(0.6,0.4))$, strictly between zero and the statistical information $D((0.7,0.3)\|(0.5,0.5))$.
+
+For nested finite signals $\mathcal F_0\subseteq\cdots\subseteq\mathcal F_k$ with positive conditional laws $p_t$, define $\Delta_t=\E[V(p_t)-V(p_{t-1})]$. Conditional application of the theorem gives
+\[
+ 0\le\Delta_t=\E\mathcal R(p_t,p_{t-1})
+      \le \E D(p_t\|p_{t-1}).
+\]
+Both the total market information gain and the total statistical information gain telescope, and their difference is the sum of the nonnegative conditional shadow gaps. This is a chain rule for progressive information about a fixed outcome before a single market decision; it does not by itself assert a dynamic trading theorem.
+
+\section{Independent product markets}
+\begin{proposition}[Product shadow certificate]
+Let $\W_1,\W_2$ satisfy the finite-market assumptions, with positive laws $p_1,p_2$. On the product state space let $\W_\otimes$ be the convex hull of payoff products $w_1\otimes w_2$ with $w_j\in\W_j$. Under independent law $p_1\otimes p_2$ the unique optimal wealth is $w_{p_1}\otimes w_{p_2}$ and its shadow is $s_{p_1}\otimes s_{p_2}$. Optimal growth is $V_1(p_1)+V_2(p_2)$.
+\end{proposition}
+\begin{proof}
+The proposed wealth is feasible by definition. The proposed shadow evaluates every generator at $(s_{p_1}\cdot w_1)(s_{p_2}\cdot w_2)\le1$, hence is feasible on the whole convex hull. Their pointwise product is the physical product law, so Theorem \ref{dual} certifies optimality. Log growth is additive and uniqueness follows from strict concavity.
+\end{proof}
+The hypothesis includes all product contracts, not just singles; the corresponding complete-multibet equivalence has antecedents \cite{gjk}. If a menu is restricted, the larger menu's shadow is still a feasible bound, and its exact regret gap measures the cost of the restriction. Product-law and product-price assumptions matter; dependent laws and arbitrary prices do not inherit the displayed factorization. The December 2026 restricted-parlay draft contains sharp finite and small-exposure bounds and explicit counterexamples.
+
+\section{Discussion and remaining research}
+The central distinction is between statistical information and information usable under a specified market. The capped-shadow proof and exact fair aggregation give a concrete instance in which information loss can be computed, not merely bounded. Further work should classify economic equivalence, understand market comparisons and approximate coarsening, develop dependent-event interaction information, and establish rigorous continuous and dynamic extensions. Rényi analogues and certified algorithms are developed in the October research record; separate manuscripts will address them after appropriate review.
+
+All theorems here assume finite state spaces and strictly positive laws. The results do not claim novelty of the general numeraire theorem, the classical Kelly stake formula, the standard decision-theoretic score construction or complete-product factorization. A full literature comparison and independent theorem-level audit remain necessary. This manuscript is not an external submission and does not modify any historical arXiv source.
+
+\begin{thebibliography}{9}
+\bibitem{kelly} J. L. Kelly, Jr., A new interpretation of information rate, Bell System Technical Journal 35 (1956), 917--926.
+\bibitem{ct} T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 6; Solutions to Problems, 17 October 2006, Problem 2, pp. 140--145.
+\bibitem{lrr} M. Larsson, A. Ramdas and J. Ruf, The numeraire e-variable and reverse information projection, Annals of Statistics (2025), \href{https://doi.org/10.1214/24-AOS2487}{doi:10.1214/24-AOS2487}.
+\bibitem{gd} P. D. Gr\"unwald and A. P. Dawid, Game theory, maximum entropy, minimum discrepancy and robust Bayesian decision theory, Annals of Statistics 32 (2004), 1367--1433.
+\bibitem{gr} T. Gneiting and A. E. Raftery, Strictly proper scoring rules, prediction, and estimation, Journal of the American Statistical Association 102 (2007), 359--378.
+\bibitem{long} C. D. Long, Single-Event Multinomial Full Kelly via Implicit State Positions, \href{https://arxiv.org/abs/2603.13581}{arXiv:2603.13581}, 2026.
+\bibitem{gjk} Grant, Johnstone and Kwon, 2008, \href{https://doi.org/10.1287/deca.1080.0106}{doi:10.1287/deca.1080.0106} (see linked bibliographic record).
+\end{thebibliography}
+\end{document}

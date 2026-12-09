@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\geometry{margin=1in}
+
+\title{A Constructive Framework Extension of \emph{Kelly Betting as Bayesian Model Evaluation}}
+\author{Discussion draft prepared for Christopher D. Long}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pvec}{\mathbf p}
+\newcommand{\qvec}{\mathbf q}
+\newcommand{\mvec}{\mathbf m}
+\newcommand{\wvec}{\mathbf w}
+\newcommand{\xvec}{\mathbf x}
+\newcommand{\cvec}{\mathbf c}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\argmax}{\operatorname*{argmax}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note is written in a constructive spirit as a possible basis for collaboration around Michael Beuoy's paper \emph{Kelly Betting as Bayesian Model Evaluation}. The central point is that the multinomial core of the paper admits a particularly clean reformulation in Arrow--Debreu state-price language. In that formulation, the binary formula with existing exposure, the multinomial update, the market-clearing fixed point, and the credibility identities become consequences of one common theorem. The paper's central message is thereby strengthened rather than displaced: the proposed evaluation rule can be understood simultaneously as state-price Kelly rebalancing, as a self-consistent mixture of forecasters, and as a Fisher-market equilibrium in state claims. We also indicate a short list of extensions that would meaningfully strengthen the original paper without changing its character, together with a second list better reserved for a follow-up note.
+\end{abstract}
+
+\section{Purpose and point of view}
+Beuoy's paper contains a clean and interesting idea: evaluate time-updating probabilistic forecasters by allowing them to trade against one another as canonical Kelly bettors in a self-clearing market, and interpret marked-to-market wealth as model credibility. The paper's strongest mathematics appears in its multinomial section, where the notation moves from scalar bet sizes to state-contingent terminal wealth.
+
+The aim of the present note is not to criticize that construction. On the contrary, the point is that once the paper is rewritten in state-price / wealth-profile language, its formulas become even cleaner, several derivations shorten, and the method's mathematical home becomes more visible. The payoff is threefold:
+\begin{enumerate}[leftmargin=2em]
+    \item the individual optimization problem becomes a one-theorem complete-market statement;
+    \item the market-clearing system becomes an equilibrium problem in Arrow--Debreu claims;
+    \item the log-utility structure reveals exactly which aspects of the paper are structural and which are special to logarithmic utility.
+\end{enumerate}
+
+This is precisely the sort of reformulation that seems suited to a constructive follow-up paper: the original examples, simulations, and motivation are retained, but the theorem layer becomes shorter, more transparent, and more extensible.
+
+\section{The unified state-price theorem}
+Fix a finite state space $\Omega=\{1,\dots,n\}$. A wealth profile is a vector
+\[
+\xvec=(x_1,\dots,x_n)\in (0,\infty)^n,
+\]
+where $x_i$ denotes terminal wealth in state $i$. Let
+\[
+\qvec=(q_1,\dots,q_n)\in (0,\infty)^n,
+\qquad
+\one^\top \qvec=1,
+\]
+be a strictly positive state-price vector, and let
+\[
+\pvec=(p_1,\dots,p_n)\in (0,1)^n,
+\qquad
+\one^\top \pvec=1,
+\]
+be the forecaster's subjective law. If $\wvec\in (0,\infty)^n$ is a current wealth profile, its marked-to-market value is
+\[
+W:=\qvec^\top \wvec.
+\]
+
+The log-optimal rebalance problem is
+\[
+\max_{\xvec\in (0,\infty)^n} \sum_{i=1}^n p_i\log x_i
+\qquad\text{subject to}\qquad
+\qvec^\top \xvec=W.
+\]
+
+\begin{theorem}[Complete-market log-optimal rebalance]
+The unique maximizer of the preceding problem is
+\[
+ x_i^*=\frac{p_i}{q_i}W,
+ \qquad i=1,\dots,n.
+\]
+Equivalently,
+\[
+ \xvec^*=W\,\diag(\qvec)^{-1}\pvec.
+\]
+\end{theorem}
+
+\begin{proof}
+Introduce normalized state-budget shares
+\[
+ s_i:=\frac{q_i x_i}{W}.
+\]
+Then $s_i>0$ and $\sum_i s_i=1$, so $(s_i)$ lies in the open simplex. Conversely,
+\[
+ x_i=\frac{W}{q_i}s_i.
+\]
+Substituting gives
+\[
+\sum_{i=1}^n p_i\log x_i
+=\log W-\sum_{i=1}^n p_i\log q_i+\sum_{i=1}^n p_i\log s_i.
+\]
+The first two terms are constant on the feasible set. Hence the problem is equivalent to maximizing $\sum_i p_i\log s_i$ over the simplex. But
+\[
+\sum_{i=1}^n p_i\log s_i
+=\sum_{i=1}^n p_i\log p_i-\KL(\pvec\|\mathbf s),
+\]
+so the unique maximizer is $\mathbf s=\pvec$. Therefore
+\[
+ x_i^*=\frac{W}{q_i}p_i,
+\]
+as claimed.
+\end{proof}
+
+\begin{remark}[Matrix-calculus form]
+The same result can be read as a compact KKT statement. With $D_q:=\diag(q_1,\dots,q_n)$, the problem is
+\[
+\max_{\xvec\in (0,\infty)^n}\; \pvec^\top \log \xvec
+\qquad\text{subject to}\qquad
+\qvec^\top \xvec=W,
+\]
+where $\log \xvec$ is componentwise. The first-order condition is
+\[
+\diag(\xvec^*)^{-1}\pvec=\lambda\qvec,
+\]
+so $x_i^*=p_i/(\lambda q_i)$. Imposing the budget equation yields $\lambda=1/W$, hence
+\[
+\xvec^*=W D_q^{-1}\pvec.
+\]
+This is the cleanest operator form of the theorem.
+\end{remark}
+
+\section{Immediate consequences for Beuoy's formulas}
+The theorem above recovers the theorem-bearing formulas in Beuoy's paper almost immediately.
+
+\subsection*{Binary existing exposure}
+In the binary case with favorable state $H$, unfavorable state $L$, bankroll $b$, favorable-state exposure $w$, and odds $o$, the post-trade wealth profile is
+\[
+ x_H=b+bfo+w,
+ \qquad
+ x_L=b-bf.
+\]
+In the fair gauge,
+\[
+ q_H=\frac{1}{1+o},
+ \qquad
+ q_L=\frac{o}{1+o}.
+\]
+Applying the theorem and solving for $f$ recovers Beuoy's formula
+\[
+ f=p-\frac{1-p}{o}\left(1+\frac{w}{b}\right).
+\]
+Thus the binary ``existing bets'' formula is not an isolated trick; it is the two-state shadow of the general state-price theorem.
+
+\subsection*{Multinomial update with endowment}
+If a forecaster begins with wealth profile $\wvec$ and rebalances optimally at state prices $\mvec$, then with
+\[
+W=\mvec^\top \wvec,
+\]
+the theorem gives
+\[
+ x_i^*=\frac{p_i}{m_i}W.
+\]
+This is exactly Beuoy's multinomial update
+\[
+ w_i' = \frac{p_i}{m_i}\sum_k m_k w_k.
+\]
+So the strongest formula in the paper is already the canonical complete-market log-utility solution.
+
+\section{The endogenous market as an equilibrium problem}
+The most interesting additional structure appears when several forecasters interact through a common price vector.
+
+Suppose forecaster $j$ has subjective law $\pvec^{(j)}=(p_{1j},\dots,p_{nj})$ and current wealth profile $\wvec^{(j)}=(w_{1j},\dots,w_{nj})$. Let $\mvec=(m_1,\dots,m_n)$ be market-clearing state prices. Define the marked wealth of forecaster $j$ by
+\[
+ c_j:=\mvec^\top \wvec^{(j)}=\sum_{i=1}^n m_i w_{ij}.
+\]
+Then individual demand is
+\[
+ x_{ij}^*=\frac{p_{ij}}{m_i}c_j.
+\]
+
+If the aggregate supply of outcome-claim $i$ is normalized to one unit,
+\[
+ \sum_j w_{ij}=1,
+\]
+then market clearing requires
+\[
+ \sum_j x_{ij}^*=1,
+ \qquad i=1,\dots,n.
+\]
+Substituting the demand formula gives
+\[
+ \sum_j \frac{p_{ij}}{m_i}c_j=1,
+\]
+that is,
+\[
+ m_i=\sum_j p_{ij}c_j.
+\]
+Together with
+\[
+ c_j=\sum_k m_k w_{kj},
+\]
+we obtain the fixed-point system
+\[
+ \mvec=P\cvec,
+ \qquad
+ \cvec=W^\top \mvec,
+\]
+where $P=(p_{ij})$ and $W=(w_{ij})$ are the probability and wealth matrices. Eliminating $\cvec$ yields
+\[
+ (P W^\top)\mvec=\mvec,
+\]
+and eliminating $\mvec$ yields
+\[
+ (W^\top P)\cvec=\cvec.
+\]
+These are precisely Beuoy's market-clearing and credibility identities.
+
+\begin{remark}[Fisher-market / Eisenberg--Gale interpretation]
+This system can be read as a Fisher market in Arrow--Debreu state claims. The goods are state claims, the buyers are forecasters, the prices are the market probabilities $m_i$, and forecaster $j$ has budget $c_j$ together with log utility
+\[
+ u_j(\xvec)=\sum_i p_{ij}\log x_i.
+\]
+The individual demand formula is then the standard log-utility Fisher-market demand rule, while the fixed-point condition is simply market clearing. In this form, the paper's self-evaluating market sits naturally inside the classical equilibrium theory of Fisher markets.
+\end{remark}
+
+\section{What this reformulation clarifies}
+The state-price language does not merely shorten proofs. It clarifies several structural points.
+
+\subsection*{(i) The multinomial theorem is the real core}
+The paper develops a binary formula first and then extends to the multinomial setting. The reformulation shows that the logical order may be reversed: the multinomial theorem is primary, and the binary formulas are two-state corollaries.
+
+\subsection*{(ii) Marked wealth is the natural budget variable}
+The scalar quantity
+\[
+\sum_i m_i w_i
+\]
+is not an auxiliary bookkeeping device. It is the budget functional $\qvec^\top \wvec$ induced by the market's state-price vector. Once this is recognized, the individual optimization problem takes its most natural form.
+
+\subsection*{(iii) Log utility is special for a reason}
+In normalized simplex coordinates
+\[
+ s_i:=\frac{q_i x_i}{W},
+\qquad \sum_i s_i=1,
+\]
+log utility converts the optimization problem into
+\[
+ \max_{\mathbf s\in \Delta^\circ} \sum_i p_i \log s_i,
+\]
+so the optimizer is $\mathbf s=\pvec$ and the value gap is exactly KL divergence. This explains why Beuoy's method carries such a close relation to Bayesian updating, multiplicative reweighting, and prequential log score: these are specifically logarithmic phenomena, not generic utility phenomena.
+
+\subsection*{(iv) The fair-odds normalization is a gauge choice}
+The condition $\sum_i m_i=1$ is mathematically convenient, but conceptually it is a normalization of state prices rather than the only admissible market. The same state-price formulation extends naturally to nonzero vig or overround, at the cost of a different normalization. That small remark would make the original paper look more connected to actual bookmaker and exchange markets.
+
+\section{Extensions that meaningfully strengthen the original paper}
+The following additions appear especially natural and proportionate.
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{State-price reformulation.} A short section or appendix recording the unified theorem above would significantly shorten and sharpen the theorem layer.
+    \item \textbf{A more careful Bayesian statement.} The paper's update rule is exactly Bayesian after the variables are interpreted in the right way, but the most robust formulation is as a self-consistent mixture or prequential log-score update rather than as a literal posterior under all interpretations.
+    \item \textbf{A market-equilibrium remark.} A short observation that the self-evaluating market is a Fisher equilibrium in state claims would place the fixed-point identities in a classical equilibrium framework.
+    \item \textbf{A vig / overround remark.} This would show that the method is not tied to the fair-odds normalization.
+    \item \textbf{A brief uniqueness caveat.} The fixed-point identities invite a Perron--Frobenius discussion; a short remark on positivity, reducibility, and uniqueness would strengthen the mathematical presentation.
+\end{enumerate}
+
+These additions would genuinely strengthen the original paper while preserving its current empirical and expository character.
+
+\section{Extensions better reserved for a follow-up paper}
+Several other directions are mathematically attractive but would likely change the paper's character if inserted directly.
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{CRRA or general homogeneous utility.} The optimization and equilibrium problems extend naturally beyond log utility, but the especially elegant Bayesian/KL structure is logarithmic. This seems best treated as a separate extension note.
+    \item \textbf{Risk-constrained or fractional Kelly evaluation.} This is practically very interesting, especially for moderating credibility swings, but it changes the evaluation rule itself.
+    \item \textbf{Parlay and product-space factorization.} This becomes especially natural when forecasting a sequence of plays or events, but it is a different project.
+    \item \textbf{Ranking/top-$k$ wagers and placement forecasts.} Also interesting, but clearly beyond the present paper's scope.
+\end{enumerate}
+
+\section{A possible collaboration-style outline}
+A short constructive follow-up paper could be organized as follows.
+
+\begin{enumerate}[leftmargin=2em]
+    \item Recast the original multinomial theorem in state-price / wealth-profile language.
+    \item Recover the binary formula and the multinomial update as corollaries.
+    \item Derive the self-evaluating market as a Fisher equilibrium in Arrow--Debreu claims.
+    \item Clarify the exact sense in which the method is Bayesian and log-score based.
+    \item Add one or two compact extensions: nonzero vig and a brief general-utility remark.
+\end{enumerate}
+
+Such a note would not compete with Beuoy's original paper. It would instead serve as a mathematically cleaner companion that situates the method inside a broader framework and opens the door to later extensions.
+
+\section{Closing perspective}
+The most encouraging feature of Beuoy's paper is that its strongest formulas survive translation intact. That is usually a sign that one has identified a genuine structure rather than a one-off calculation. Here the structure is a complete-market state-price geometry for model evaluation, with log-optimal rebalancing at the individual level and market clearing at the aggregate level. The resulting theory is simultaneously about Kelly betting, forecast comparison, endogenous consensus, and equilibrium in state claims.
+
+That combination seems not only mathematically coherent but promisingly fertile. It suggests that the original paper is best viewed not as a closed endpoint but as a very good entry point into a broader program.
+
+\end{document}

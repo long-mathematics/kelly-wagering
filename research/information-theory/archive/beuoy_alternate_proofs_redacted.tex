@@ -1,0 +1,434 @@
+% Historical research derivative: third-party verbatim source proofs omitted.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\geometry{margin=1in}
+
+\title{Theorem-Level Extraction from Michael Beuoy's\ \emph{Kelly Betting as Bayesian Model Evaluation},\\with Alternate Proofs in the State-Price / Wealth-Profile Framework}
+\author{Prepared for Christopher D. Long}
+\date{}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+
+\newenvironment{sourceproof}{\par\medskip\noindent\textbf{Source proof (verbatim).}\ }{\par\medskip}
+\newenvironment{altproof}{\par\medskip\noindent\textbf{Alternate proof in our framework.}\ }{\par\medskip}
+\newenvironment{matrixproof}{\par\medskip\noindent\textbf{Matrix-calculus proof / reformulation.}\ }{\par\medskip}
+
+\newcommand{\q}{\mathbf q}
+\newcommand{\pvec}{\mathbf p}
+\newcommand{\xvec}{\mathbf x}
+\newcommand{\wvec}{\mathbf w}
+\newcommand{\mvec}{\mathbf m}
+\newcommand{\cvec}{\mathbf c}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mtm}{\operatorname{MTM}}
+
+\begin{document}
+\maketitle
+
+\section*{Editorial note}
+Michael Beuoy's paper does not use formal theorem/lemma/corollary environments. The present note extracts the theorem-level mathematical claims and the corresponding Appendix derivations, placing them into proposition/corollary form for ease of reference. Each extracted claim is then followed by an alternate proof in the Arrow--Debreu / state-price / wealth-profile language, and, when genuinely illuminating, by a matrix-calculus reformulation.
+
+The notation used in the alternate proofs is as follows. A finite outcome space is indexed by states $i=1,\dots,n$. State prices are denoted by $q_i>0$ with $\sum_i q_i=1$ in the fair-odds gauge. A bettor's wealth profile is $\xvec=(x_1,\dots,x_n)$, where $x_i$ is terminal wealth in state $i$. The marked-to-market value is
+\[
+\mtm_{\q}(\xvec):=\q^\top \xvec = \sum_{i=1}^n q_i x_i.
+\]
+For a subjective law $\pvec=(p_1,\dots,p_n)$, the log-optimal wealth profile under budget $\q^\top \xvec = W$ is the unique maximizer of $\sum_i p_i \log x_i$ over the positive budget hyperplane.
+
+\section{Binary formulas}
+
+\begin{proposition}[Kelly criterion with an existing binary exposure]
+Let $b>0$ be a bettor's current bankroll, let $p\in(0,1)$ be the bettor's probability for the favorable outcome, let $o>0$ denote the odds offered in net-profit notation, and let $w$ denote existing win shares on the favorable outcome. Then the Kelly-optimal fraction of bankroll to wager is
+\[
+ f = p - \frac{1-p}{o}\left(1+\frac{w}{b}\right).
+\]
+\end{proposition}
+
+% Source proof omitted pending redistribution-rights review.
+
+\begin{altproof}
+Let the favorable and unfavorable states be denoted $H$ and $L$. Write the post-trade wealth profile as
+\[
+ x_H=b+bfo+w,
+ \qquad
+ x_L=b-bf.
+\]
+Under market odds $o$, the fair-gauge state prices are
+\[
+ q_H = \frac{1}{1+o},
+ \qquad
+ q_L = \frac{o}{1+o}.
+\]
+The current marked-to-market wealth is
+\[
+ W:=q_H(b+w)+q_L b = b+q_Hw.
+\]
+The two-state log-optimal wealth-profile theorem gives
+\[
+ x_H^* = \frac{p}{q_H}W,
+ \qquad
+ x_L^* = \frac{1-p}{q_L}W.
+\]
+Since $x_L=b-bf$, we obtain
+\[
+ bf=b-\frac{1-p}{q_L}W
+   =b-\frac{1-p}{q_L}(b+q_Hw).
+\]
+Dividing by $b$ and using $q_H/q_L=1/o$ and $1/q_L=(1+o)/o$ yields
+\[
+ f
+ =1-\frac{1-p}{q_L}-\frac{1-p}{q_L}\frac{q_Hw}{b}
+ =p-\frac{1-p}{o}-\frac{1-p}{o}\frac{w}{b},
+\]
+which is the stated formula.
+\end{altproof}
+
+\begin{remark}
+In this binary case a matrix-calculus treatment is possible but not particularly illuminating: the problem is one-dimensional after the budget constraint is imposed. The wealth-profile proof above is the cleaner structural argument.
+\end{remark}
+
+\begin{proposition}[Binary market-clearing probability with existing exposures]
+Suppose bettor $i$ has probability $p_i$, bankroll $b_i$, and existing win shares $w_i$ on the favorable outcome. Assume
+\[
+\sum_{i=1}^n b_i = 1,
+\qquad
+\sum_{i=1}^n w_i = 0.
+\]
+If each bettor follows the Kelly rule of Proposition~1 and the aggregate of wagers clears, then the market-implied probability is
+\[
+ m = \frac{\sum_i p_i b_i}{1-\sum_i p_i w_i}.
+\]
+\end{proposition}
+
+% Source proof omitted pending redistribution-rights review.
+
+\begin{altproof}
+Let $m$ denote the favorable-state price, so the unfavorable-state price is $1-m$. Bettor $i$'s pre-trade wealth profile is
+\[
+ x^{(i)}_H=b_i+w_i,
+ \qquad
+ x^{(i)}_L=b_i.
+\]
+Its marked-to-market value is therefore
+\[
+ W_i = m(b_i+w_i)+(1-m)b_i = b_i + mw_i.
+\]
+By the two-state wealth-profile theorem, bettor $i$'s post-trade favorable-state wealth is
+\[
+ x^{(i),*}_H = \frac{p_i}{m}W_i = \frac{p_i}{m}(b_i+mw_i).
+\]
+Since state claims clear and the total favorable-state wealth in the market is normalized to $1$, we must have
+\[
+ \sum_{i=1}^n x^{(i),*}_H = 1.
+\]
+Hence
+\[
+ \sum_{i=1}^n \frac{p_i}{m}(b_i+mw_i)=1,
+\]
+so
+\[
+ \frac{1}{m}\sum_i p_i b_i + \sum_i p_i w_i = 1.
+\]
+Rearranging yields
+\[
+ m = \frac{\sum_i p_i b_i}{1-\sum_i p_i w_i}.
+\]
+\end{altproof}
+
+\begin{matrixproof}
+Let
+\[
+ \mathbf p=(p_1,\dots,p_n)^\top,
+ \qquad
+ \mathbf b=(b_1,\dots,b_n)^\top,
+ \qquad
+ \mathbf w=(w_1,\dots,w_n)^\top.
+\]
+Define $m\in(0,1)$ as the favorable-state price and
+\[
+ \mathbf W(m):=\mathbf b + m\mathbf w.
+\]
+The vector of post-trade favorable-state wealths is
+\[
+ \mathbf x_H^*(m) = m^{-1}\,\diag(\mathbf p)\,\mathbf W(m).
+\]
+Market clearing in the favorable state is
+\[
+ \one^\top \mathbf x_H^*(m)=1,
+\]
+that is,
+\[
+ \frac{1}{m}\one^\top \diag(\mathbf p)\mathbf b
+ + \one^\top \diag(\mathbf p)\mathbf w = 1.
+\]
+Since $\one^\top \diag(\mathbf p)\mathbf b = \sum_i p_i b_i$ and similarly for $\mathbf w$, the stated formula follows immediately.
+\end{matrixproof}
+
+\section{Multinomial formulas}
+
+\begin{proposition}[Multinomial Kelly update with existing positions]
+Let $\mathbf p=(p_1,\dots,p_n)$ be a strictly positive subjective probability vector, let $\mathbf m=(m_1,\dots,m_n)$ be a strictly positive fair-gauge market probability vector, and let $\mathbf w=(w_1,\dots,w_n)$ be the bettor's current state-contingent wealth profile. Then the log-optimal post-trade wealth profile is
+\[
+ w_i' = \frac{p_i}{m_i}\sum_{k=1}^{n} m_k w_k.
+\]
+Equivalently,
+\[
+ \mathbf w' = \left(\sum_{k=1}^{n}m_k w_k\right)\operatorname{diag}(\mathbf m)^{-1}\mathbf p.
+\]
+\end{proposition}
+
+% Source proof omitted pending redistribution-rights review.
+
+\begin{altproof}
+Set
+\[
+ W := \mathbf m^\top \mathbf w = \sum_{i=1}^n m_i w_i.
+\]
+The bettor's feasible post-trade wealth profiles are precisely the positive vectors $\mathbf x$ satisfying the budget equation
+\[
+ \mathbf m^\top \mathbf x = W.
+\]
+Thus the optimization problem is
+\[
+ \max_{x_i>0}\; \sum_{i=1}^n p_i \log x_i
+ \qquad\text{subject to}\qquad
+ \mathbf m^\top \mathbf x = W.
+\]
+Introduce normalized state-budget shares
+\[
+ s_i := \frac{m_i x_i}{W},
+ \qquad i=1,\dots,n.
+\]
+Then $s_i>0$ and $\sum_i s_i = 1$, so $\mathbf s$ lies in the open simplex. Conversely,
+\[
+ x_i = \frac{W}{m_i}s_i.
+\]
+Substituting into the objective gives
+\[
+ \sum_i p_i \log x_i
+ = \sum_i p_i\log\!\left(\frac{W}{m_i}s_i\right)
+ = \log W - \sum_i p_i\log m_i + \sum_i p_i\log s_i.
+\]
+The first two terms are constant over the feasible set. Hence maximizing expected log utility is equivalent to maximizing $\sum_i p_i\log s_i$ over the simplex. Since
+\[
+ \sum_i p_i\log s_i
+ = \sum_i p_i\log p_i - D_{\mathrm{KL}}(\mathbf p\|\mathbf s),
+\]
+this is uniquely maximized at $\mathbf s=\mathbf p$. Therefore
+\[
+ x_i^* = \frac{W}{m_i}p_i,
+\]
+and so the optimal post-trade wealth profile is
+\[
+ w_i' = \frac{p_i}{m_i}\sum_{k=1}^n m_k w_k.
+\]
+\end{altproof}
+
+\begin{matrixproof}
+Let $D_m:=\diag(m_1,\dots,m_n)$, let $\mathbf p\in\mathbb R_{++}^n$ with $\one^\top \mathbf p=1$, and let $\mathbf w\in\mathbb R_{++}^n$. Set
+\[
+ W := \mathbf m^\top \mathbf w.
+\]
+The problem is
+\[
+ \max_{\mathbf x\in\mathbb R_{++}^n}\; \Phi(\mathbf x):=\mathbf p^\top \log \mathbf x
+ \qquad\text{subject to}\qquad
+ \mathbf m^\top \mathbf x = W,
+\]
+where $\log \mathbf x$ is taken componentwise. The Euclidean gradient is
+\[
+ \nabla \Phi(\mathbf x)=\diag(\mathbf x)^{-1}\mathbf p.
+\]
+The KKT condition is
+\[
+ \diag(\mathbf x^*)^{-1}\mathbf p = \lambda \mathbf m.
+\]
+Equivalently,
+\[
+ x_i^* = \frac{p_i}{\lambda m_i}.
+\]
+Imposing the budget equation gives
+\[
+ W = \sum_i m_i x_i^* = \sum_i \frac{p_i}{\lambda} = \frac{1}{\lambda},
+\]
+so $\lambda = 1/W$. Therefore
+\[
+ \mathbf x^* = W D_m^{-1}\mathbf p,
+\]
+which is exactly the stated formula.
+\end{matrixproof}
+
+\begin{proposition}[Multinomial market-clearing probabilities]
+Let $w_{ij}$ denote bettor $j$'s wealth in state $i$, let $p_{ij}$ denote bettor $j$'s subjective probability of state $i$, and let $m_i$ denote the market state prices. Assume that total supply in each state is normalized to $1$, i.e.
+\[
+\sum_{j=1}^{m}w_{ij}=1\qquad(i=1,\dots,n).
+\]
+Then the market-clearing probabilities satisfy
+\[
+(\mathbf p\mathbf w^\top)\mathbf m = \mathbf m.
+\]
+\end{proposition}
+
+% Source proof omitted pending redistribution-rights review.
+
+\begin{altproof}
+Let bettor $j$ have current wealth profile $\mathbf w^{(j)}=(w_{1j},\dots,w_{nj})^\top$, and let
+\[
+ c_j := \mathbf m^\top \mathbf w^{(j)}
+\]
+be bettor $j$'s marked-to-market wealth. Proposition~3 gives bettor $j$'s demand for state $i$:
+\[
+ x_{ij}^* = \frac{p_{ij}}{m_i}c_j.
+\]
+Market clearing in state $i$ requires aggregate demand to equal aggregate supply, which is normalized to $1$:
+\[
+ \sum_{j=1}^m x_{ij}^* = 1.
+\]
+Hence
+\[
+ \sum_{j=1}^m \frac{p_{ij}}{m_i}c_j = 1,
+\]
+so
+\[
+ m_i = \sum_{j=1}^m p_{ij}c_j.
+\]
+But each $c_j$ equals
+\[
+ c_j = \sum_{k=1}^n m_k w_{kj}.
+\]
+Substituting,
+\[
+ m_i = \sum_{j=1}^m p_{ij}\sum_{k=1}^n m_k w_{kj}
+     = \sum_{k=1}^n\left(\sum_{j=1}^m p_{ij}w_{kj}\right)m_k.
+\]
+This is exactly the $i$th coordinate of
+\[
+ (\mathbf p\mathbf w^\top)\mathbf m = \mathbf m.
+\]
+\end{altproof}
+
+\begin{matrixproof}
+Let $P\in\mathbb R_+^{n\times m}$ and $W\in\mathbb R_+^{n\times m}$ be given by
+\[
+ P=(p_{ij}),\qquad W=(w_{ij}).
+\]
+Let $\mathbf m\in\mathbb R_+^n$ be the price vector and define the credibility vector
+\[
+ \mathbf c := W^\top \mathbf m \in \mathbb R_+^m.
+\]
+The individual-demand formula of Proposition~3 says that aggregate demand is
+\[
+ X^*(\mathbf m)=D_m^{-1}P\,\diag(\mathbf c),
+\]
+where $D_m=\diag(m_1,\dots,m_n)$. Summing across bettors and imposing unit supply in every state is equivalent to
+\[
+ D_m^{-1}P\mathbf c = \one.
+\]
+Multiplying by $D_m$ gives
+\[
+ P\mathbf c = \mathbf m.
+\]
+Since $\mathbf c=W^\top \mathbf m$, we conclude
+\[
+ P W^\top \mathbf m = \mathbf m,
+\]
+as claimed.
+\end{matrixproof}
+
+\begin{corollary}[Self-evaluating market and credibility vector]
+Define
+\[
+\mathbf c = \mathbf w^\top \mathbf m,
+\qquad
+\mathbf S = \mathbf w^\top \mathbf p.
+\]
+Then
+\[
+\mathbf S\mathbf c = \mathbf c,
+\qquad
+\mathbf m = \mathbf p\mathbf c.
+\]
+Thus the credibility vector is a fixed point of the self-evaluation matrix $\mathbf S$.
+\end{corollary}
+
+% Source proof omitted pending redistribution-rights review.
+
+\begin{altproof}
+From Proposition~4 we have
+\[
+ \mathbf m = P\mathbf c,
+ \qquad
+ \mathbf c = W^\top \mathbf m.
+\]
+Substituting the second identity into the first gives
+\[
+ \mathbf m = P W^\top \mathbf m.
+\]
+Substituting the first into the second gives
+\[
+ \mathbf c = W^\top P\mathbf c.
+\]
+Thus, with $S:=W^\top P$, we have
+\[
+ S\mathbf c=\mathbf c.
+\]
+This is the self-evaluating market relation. It is simply the dual form of the state-clearing fixed-point equation.
+\end{altproof}
+
+\begin{matrixproof}
+The two linear maps
+\[
+ P:\mathbb R^m\to\mathbb R^n,
+ \qquad
+ W^\top:\mathbb R^n\to\mathbb R^m
+\]
+are adjoint only in notation, not in a Hilbert-space sense; nevertheless they form a natural pair. The market fixed point is the eigenvector equation for the $n\times n$ operator $PW^\top$, while credibility is the eigenvector equation for the $m\times m$ operator $W^\top P$. These two operators have the same nonzero spectrum, so the market-price and credibility formulations are simply two presentations of the same fixed-point structure.
+\end{matrixproof}
+
+\begin{corollary}[Bayes-form identity under Beuoy's interpretation]
+Under the identifications
+\[
+P(A\mid B)\leftrightarrow w_B,
+\qquad
+P(B\mid A)\leftrightarrow p_B,
+\qquad
+P(B)\leftrightarrow m_B,
+\qquad
+P(A)\leftrightarrow \sum_{i=1}^n m_iw_i,
+\]
+Beuoy's update formula becomes the Bayes-form identity
+\[
+ w_B = \frac{p_B}{m_B}\sum_{i=1}^n m_i w_i.
+\]
+\end{corollary}
+
+% Source proof omitted pending redistribution-rights review.
+
+\begin{altproof}
+This corollary is simply a relabeling of Proposition~3. The substantive content of the framework proof is therefore not an additional calculation, but the observation that the marked-to-market wealth
+\[
+ \mathbf m^\top \mathbf w
+\]
+is the budget scalar, so the formula
+\[
+ w_B' = \frac{p_B}{m_B}(\mathbf m^\top \mathbf w)
+\]
+is structurally the same as the complete-market log-optimal wealth-profile theorem. Under Beuoy's interpretation of this budget scalar as a prior weight, the formula takes Bayes form immediately.
+\end{altproof}
+
+\section*{Concluding remark}
+The main gain from the state-price / wealth-profile framework is that Propositions~1--4 cease to look like separate ad hoc derivations. They become manifestations of a single theorem: on a complete finite state space, log-optimal rebalancing sends the current wealth profile to the density-ratio allocation
+\[
+ \mathbf x^* = (\mathbf q^\top \mathbf x)\,\diag(\mathbf q)^{-1}\mathbf p.
+\]
+The binary formulas are two-state coordinate shadows of this theorem; the market-clearing and credibility identities are simply its equilibrium and dual formulations.
+
+\end{document}

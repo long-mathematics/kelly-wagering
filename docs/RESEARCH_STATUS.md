@@ -24,6 +24,8 @@ The October 16, 2026 Kelly master research record, version 1.5, is the more comp
 
 ### Information geometry of overround Kelly
 
+The [dedicated information-theory track](../research/information-theory/README.md), [foundations working manuscript](../research/information-theory/foundations.tex), [theorem ledger](../research/information-theory/THEOREMS.md) and [five-paper roadmap](../research/information-theory/ROADMAP.md) now provide a canonical entry point. Historical recovered documents and their qualifications are [archived separately](../research/information-theory/archive/README.md). No new external submission or independent review is claimed.
+
 - Capped-shadow representation with $s_i^{\ast}=\min(q_i,p_i/c^{\ast})$, where the normalizer satisfies $\sum_i\min(q_i,p_i/c^{\ast})=1$.
 - Reverse-KL projection over the price-capped simplex; active/inactive coarsening, exact regret identities, projection inequalities, Pinsker-style estimates, and model-versus-allocation regret.
 - Median-based deterministic $O(n)$ arithmetic active-set selection using cumulative active price and inactive probability masses. Distinguish the classical optimizer from the later algorithmic presentation and specialized consequences.

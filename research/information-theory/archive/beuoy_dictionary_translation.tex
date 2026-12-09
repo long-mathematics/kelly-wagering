@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,longtable}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\geometry{margin=1in}
+
+\title{Dictionary and Translation Guide:\ Michael Beuoy's Language and the State-Price / Wealth-Profile Framework}
+\author{Prepared for Christopher D. Long}
+\date{}
+
+\newcommand{\q}{\mathbf q}
+\newcommand{\pvec}{\mathbf p}
+\newcommand{\xvec}{\mathbf x}
+\newcommand{\wvec}{\mathbf w}
+\newcommand{\mvec}{\mathbf m}
+\newcommand{\cvec}{\mathbf c}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+
+\begin{document}
+\maketitle
+
+\section*{Purpose}
+This note translates the central mathematical objects in Michael Beuoy's paper into the Arrow--Debreu / state-price / wealth-profile language. It also records, item by item, what is gained by the translated language. The goal is not terminological replacement for its own sake, but structural clarification: what appears in Michael's paper as a sequence of distinct binary and multinomial derivations becomes, in the present framework, a small number of general theorems about wealth profiles, state prices, budgets, and market clearing.
+
+\section{The basic dictionary}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth}}
+\toprule
+\textbf{Beuoy's language} & \textbf{Framework language} & \textbf{Comment}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Beuoy's language} & \textbf{Framework language} & \textbf{Comment}\\
+\midrule
+\endhead
+Probability estimate $p_i$ & Subjective law $p_i$ & No change of substance. \\
+Market probability $m_i$ & Arrow--Debreu state price $q_i$ in the fair-odds gauge & In Beuoy's multinomial section, the ``market probability'' is mathematically a state-price vector normalized so that $\sum_i q_i=1$. \\
+Bankroll plus bets & Wealth profile / terminal-state wealth vector & The framework treats terminal wealth by state as the primitive object rather than decomposing it into ``cash'' plus explicit wagers. \\
+Win shares $w_i$ in outcome $i$ & Wealth-profile coordinate $x_i$ & In the multinomial section Beuoy has already effectively switched to this viewpoint. \\
+Marked-to-market bankroll $\sum_i m_i w_i$ & Budget / valuation $\q^\top \xvec$ & This is the present value of the wealth profile under state prices. \\
+Fraction of bankroll wagered $f$ & Two-state coordinate of a wealth-profile rebalance & The scalar binary Kelly formula is a coordinate shadow of the two-state wealth-profile problem. \\
+Existing bets / exposure & Initial endowment wealth profile & The starting portfolio is an endowment on the state space. \\
+Market clearing odds & Equilibrium state prices & Prices are determined so aggregate demand for state claims matches aggregate supply. \\
+Credibility vector $\cvec$ & Market-implied budget vector / mixture weights & In the multi-agent equilibrium, credibility is simply the vector of marked-to-market values of the agents' endowments. \\
+Matrix $\mathbf M=\mathbf p\mathbf w^\top$ & State-clearing operator & Acts on prices; fixed points are market-clearing state-price vectors. \\
+Matrix $\mathbf S=\mathbf w^\top \mathbf p$ & Dual credibility operator & Acts on agent budgets/credibilities; dual to the price operator. \\
+``Self-evaluating market'' & Dual market equilibrium map & The market evaluates agents and agents evaluate the market through the same clearing equations. \\
+Bayesian credibility & Bayes-form identity induced by log-optimal rebalancing & Exact as an algebraic identity under Beuoy's interpretation; conceptually clearer as a consequence of the log-optimal wealth-profile theorem. \\
+PageRank analogy & Perron--Frobenius / positive fixed-point structure & The analogy is valid, but the more intrinsic language is positive operator theory on prices and credibilities. \\
+\bottomrule
+\end{longtable}
+
+\section{Translation of the core formulas}
+
+\subsection*{1. Binary Kelly with existing exposure}
+Beuoy writes
+\[
+ f = p - \frac{1-p}{o}\left(1+\frac{w}{b}\right).
+\]
+In the present framework, this is the two-state log-optimal wealth-profile problem with pre-trade wealth
+\[
+ x_H=b+w,
+ \qquad
+ x_L=b,
+\]
+state prices
+\[
+ q_H=\frac{1}{1+o},
+ \qquad
+ q_L=\frac{o}{1+o},
+\]
+and post-trade wealth profile
+\[
+ x_H=b+bfo+w,
+ \qquad
+ x_L=b-bf.
+\]
+The scalar formula is simply the unique log-optimal rebalance of a two-state endowment.
+
+\subsection*{2. Multinomial Kelly update}
+Beuoy's central formula is
+\[
+ w_i' = \frac{p_i}{m_i}\sum_{k=1}^n m_k w_k.
+\]
+The framework translation is
+\[
+ x_i^* = \frac{p_i}{q_i}(\q^\top \xvec),
+\]
+that is: the optimal wealth profile is the subjective-to-market density ratio, scaled by current marked wealth. This is the complete-market log-optimal theorem in wealth-profile form.
+
+\subsection*{3. Market clearing}
+Beuoy writes
+\[
+ (\mathbf p\mathbf w^\top)\mathbf m = \mathbf m.
+\]
+In the framework language: if each agent $j$ optimally demands the wealth profile
+\[
+ x_{ij}^* = \frac{p_{ij}}{q_i}(\q^\top \xvec^{(j)}),
+\]
+then equilibrium prices are precisely the state-price vectors $\q$ such that aggregate demand equals aggregate supply in every state. The fixed-point equation is therefore a market-clearing condition on Arrow--Debreu claims.
+
+\subsection*{4. Credibility}
+Beuoy defines
+\[
+ \cvec = \mathbf w^\top \mathbf m,
+ \qquad
+ \mathbf m = \mathbf p\,\cvec.
+\]
+Translated: the credibility of an agent is exactly the market value of its current wealth profile, and the market price vector is the mixture of subjective laws weighted by those market values.
+
+\section{What is gained by the framework language?}
+
+\subsection{A. Unification}
+In Beuoy's presentation, the mathematics appears in three layers: a binary Kelly derivation with existing bets, a binary market-clearing derivation, and then a multinomial generalization. In the framework language these are not separate ideas. They are manifestations of one theorem:
+\[
+ \xvec^* = (\q^\top \xvec)\,\diag(\q)^{-1}\pvec.
+\]
+The binary formulas are simply the case $n=2$ written in coordinates adapted to stake size rather than wealth profile.
+
+\subsection{B. Elimination of ad hoc bookkeeping}
+The language of ``bankroll plus bets'' is useful pedagogically, but mathematically it obscures the true variable. The primitive object is not stake size but terminal wealth by state. Once one starts with the wealth profile itself, several derivations shorten immediately and the budget constraint becomes linear.
+
+\subsection{C. Natural matrix calculus}
+The framework makes the diagonal price operator $D_q=\diag(q_1,\dots,q_n)$ central. The complete-market log-utility problem becomes
+\[
+\max_{\xvec>0}\; \pvec^\top \log \xvec
+\qquad\text{subject to}\qquad
+\q^\top \xvec = \q^\top \wvec,
+\]
+with solution
+\[
+\xvec^* = (\q^\top \wvec)D_q^{-1}\pvec.
+\]
+This operator notation is especially effective for simultaneous-event tensor products, for perturbation arguments, and for separating individual demand from market equilibrium.
+
+\subsection{D. A natural inner product and valuation pairing}
+The market equips wealth-profile space with the positive linear functional
+\[
+\xvec \longmapsto \q^\top \xvec.
+\]
+Equivalently, one may use the weighted inner product
+\[
+\langle x,y\rangle_q := \sum_i q_i x_i y_i.
+\]
+Then valuation is simply
+\[
+\q^\top \xvec = \langle \one,\xvec\rangle_q.
+\]
+This places the budget set on an affine hyperplane in a natural Hilbert-space geometry, which is useful for local analysis and for constrained / incomplete-market extensions.
+
+\subsection{E. Information geometry}
+If one normalizes by budget and sets
+\[
+ s_i := \frac{q_i x_i}{\q^\top \xvec},
+\]
+then $\mathbf s$ lies on the simplex and the log-utility problem becomes
+\[
+\max_{\mathbf s\in\Delta^\circ}\sum_i p_i\log s_i.
+\]
+Hence the optimum is $\mathbf s=\mathbf p$, equivalently
+\[
+\sum_i p_i\log s_i = \sum_i p_i\log p_i - D_{\mathrm{KL}}(\mathbf p\|\mathbf s).
+\]
+Thus the framework reveals the KL geometry hidden inside Beuoy's multinomial formula.
+
+\subsection{F. Clear extension path}
+Once the state-price theorem is made primary, several extensions become immediate:
+\begin{itemize}[leftmargin=2em]
+    \item other utility functions, especially CRRA and risk-constrained Kelly;
+    \item nonzero overround / vig, by dropping the fair-gauge normalization;
+    \item active-set / support-constrained optimization when some states hit the boundary;
+    \item simultaneous independent events, where tensor products naturally appear;
+    \item multi-agent equilibrium, where the market-clearing fixed point becomes a Fisher-market or Eisenberg--Gale equilibrium in Arrow--Debreu claims.
+\end{itemize}
+
+\section{Which changes of language are most valuable?}
+The most valuable translation is not to replace all of Michael's wording, but to make explicit the following hierarchy.
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Single-agent layer:} wealth profiles, state prices, and utility maximization.
+    \item \textbf{Geometric layer:} simplex normalization, KL / utility-regret geometry, and matrix calculus through the diagonal price operator.
+    \item \textbf{Market layer:} fixed-point or Fisher-market equilibrium for endogenous prices and credibilities.
+\end{enumerate}
+For Michael's paper itself, the first layer is the most important strengthening. The second layer is highly illuminating. The third layer is best used as an equilibrium interpretation rather than as a wholesale replacement of the original exposition.
+
+\section*{Concluding note}
+The main gain from the framework language is not cosmetic. It is the replacement of a sequence of bespoke betting calculations by a small, coherent dictionary of objects: state prices, wealth profiles, budgets, equilibrium prices, and market-implied credibility. In that language, Michael's central formulas are not isolated tricks; they are immediate corollaries of a complete-market optimization problem.
+
+\end{document}

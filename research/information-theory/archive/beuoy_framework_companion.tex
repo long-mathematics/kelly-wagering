@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\geometry{margin=1in}
+
+\title{A State-Price Companion to Michael Beuoy's\ \emph{Kelly Betting as Bayesian Model Evaluation}}
+\author{Prepared for Christopher D. Long}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\q}{\mathbf q}
+\newcommand{\pvec}{\mathbf p}
+\newcommand{\xvec}{\mathbf x}
+\newcommand{\wvec}{\mathbf w}
+\newcommand{\mvec}{\mathbf m}
+\newcommand{\cvec}{\mathbf c}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\MTM}{\operatorname{MTM}}
+\newcommand{\argmax}{\operatorname*{argmax}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note isolates the strongest mathematical upgrade suggested by Michael Beuoy's paper \emph{Kelly Betting as Bayesian Model Evaluation}. The core multinomial update, the binary formula with existing exposure, the market-clearing fixed point, and the self-evaluating credibility vector all become transparent in an Arrow--Debreu state-price formulation. We prove the individual optimization theorem once, recover Beuoy's formulas as corollaries, and then interpret the market-clearing system as a Fisher equilibrium in state claims. We also record the matrix/operator form of the main theorem, the simplex/KL reformulation that explains why log utility is special, and a brief note on extensions beyond the fair-odds log-utility setting.
+\end{abstract}
+
+\section{Introduction}
+Beuoy's paper is built around a compelling idea: evaluate forecasters by allowing them to trade against one another as canonical Kelly bettors in a self-clearing market, and interpret marked-to-market wealth as model credibility. The remarkable feature is that, once the notation is rewritten in state-contingent wealth coordinates, almost all of the essential mathematics collapses to a single complete-market theorem.
+
+The purpose of this note is not to restate the original paper line by line. Rather, it is to extract the structural core, formulate it in a language native to the state-price / wealth-profile framework, and show how the binary and multinomial formulas, as well as the market-clearing and credibility identities, follow from one common source. In this formulation, the relation to matrix calculus, Fisher-market equilibrium, and KL geometry becomes immediate.
+
+\section{State-price setup}
+Fix a finite state space $\Omega=\{1,\dots,n\}$. A \emph{wealth profile} is a vector
+\[
+\xvec=(x_1,\dots,x_n)\in (0,\infty)^n,
+\]
+where $x_i$ denotes terminal wealth in state $i$. Let
+\[
+\q=(q_1,\dots,q_n)\in (0,\infty)^n,
+\qquad
+\sum_{i=1}^n q_i=1,
+\]
+be a strictly positive state-price vector; in Beuoy's fair-odds notation this is the market-probability vector. The marked-to-market value of $\xvec$ is
+\[
+\MTM_{\q}(\xvec):=\q^\top \xvec=\sum_{i=1}^n q_i x_i.
+\]
+Let
+\[
+\pvec=(p_1,\dots,p_n)\in (0,1)^n,
+\qquad
+\sum_{i=1}^n p_i=1,
+\]
+be the bettor's subjective law.
+
+The individual optimization problem is then:
+\[
+\max_{\xvec\in (0,\infty)^n} \sum_{i=1}^n p_i \log x_i
+\qquad\text{subject to}\qquad
+\q^\top \xvec = W,
+\]
+where $W>0$ is current marked wealth.
+
+\begin{theorem}[Complete-market log-optimal rebalance with endowment]
+Let $\q\in (0,\infty)^n$ satisfy $\one^\top \q=1$, let $\pvec\in (0,1)^n$ satisfy $\one^\top \pvec=1$, and let $\wvec\in (0,\infty)^n$ be a current wealth profile with marked wealth
+\[
+W:=\q^\top \wvec.
+\]
+Then the unique maximizer of
+\[
+\max_{\xvec\in (0,\infty)^n} \sum_{i=1}^n p_i\log x_i
+\qquad\text{subject to}\qquad
+\q^\top \xvec = W
+\]
+is
+\[
+ x_i^*=\frac{p_i}{q_i}W,
+ \qquad i=1,\dots,n.
+\]
+Equivalently,
+\[
+\xvec^* = W\,\diag(\q)^{-1}\pvec.
+\]
+\end{theorem}
+
+\begin{proof}
+Introduce normalized state-budget shares
+\[
+ s_i:=\frac{q_i x_i}{W}.
+\]
+Then $s_i>0$ and $\sum_i s_i=1$, so the vector $(s_1,\dots,s_n)$ lies in the open simplex. Conversely,
+\[
+ x_i=\frac{W}{q_i}s_i.
+\]
+Substituting into the objective gives
+\[
+\sum_{i=1}^n p_i\log x_i
+=\sum_{i=1}^n p_i\log\!\left(\frac{W}{q_i}s_i\right)
+=\log W-\sum_{i=1}^n p_i\log q_i + \sum_{i=1}^n p_i\log s_i.
+\]
+The first two terms are constant on the feasible set. Hence the problem is equivalent to maximizing $\sum_i p_i\log s_i$ over the simplex. But
+\[
+\sum_{i=1}^n p_i\log s_i
+=\sum_{i=1}^n p_i\log p_i - \KL(\pvec\|\mathbf s),
+\]
+so the unique maximizer is $(s_1,\dots,s_n)=\pvec$. Therefore
+\[
+ x_i^*=\frac{W}{q_i}p_i,
+\]
+as claimed.
+\end{proof}
+
+\begin{remark}[Matrix-calculus form]
+Set $D_q:=\diag(q_1,\dots,q_n)$. The problem is
+\[
+\max_{\xvec\in (0,\infty)^n}\; \pvec^\top \log \xvec
+\qquad\text{subject to}\qquad
+\q^\top \xvec=W,
+\]
+with componentwise logarithm. The KKT condition is
+\[
+\diag(\xvec^*)^{-1}\pvec=\lambda\q,
+\]
+so $x_i^*=p_i/(\lambda q_i)$. Imposing the budget equation yields $\lambda=1/W$, hence
+\[
+\xvec^*=W D_q^{-1}\pvec.
+\]
+This is the most compact operator form of the theorem.
+\end{remark}
+
+\section{Beuoy's formulas as corollaries}
+
+\subsection{Binary existing-bets formula}
+Let $H$ and $L$ denote the favorable and unfavorable states. Suppose the bettor begins with bankroll $b>0$, has existing favorable-state win shares $w$, and chooses a Kelly fraction $f$ at odds $o>0$. Then the post-trade wealth profile is
+\[
+ x_H=b+bfo+w,
+ \qquad
+ x_L=b-bf.
+\]
+The fair-gauge state prices are
+\[
+ q_H=\frac{1}{1+o},
+ \qquad
+ q_L=\frac{o}{1+o}.
+\]
+
+\begin{corollary}[Binary Kelly with existing exposure]
+Under the preceding notation, the log-optimal Kelly fraction is
+\[
+ f = p-\frac{1-p}{o}\left(1+\frac{w}{b}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+The pre-trade wealth profile is $(b+w,b)$, whose marked wealth is
+\[
+ W=q_H(b+w)+q_L b=b+q_H w.
+\]
+By Theorem~1, the optimal post-trade wealth profile is
+\[
+ x_H^*=\frac{p}{q_H}W,
+ \qquad
+ x_L^*=\frac{1-p}{q_L}W.
+\]
+Since $x_L=b-bf$, we obtain
+\[
+ bf=b-\frac{1-p}{q_L}(b+q_H w).
+\]
+Dividing by $b$ and using $q_H/q_L=1/o$ and $1/q_L=(1+o)/o$ yields
+\[
+ f = p-\frac{1-p}{o}\left(1+\frac{w}{b}\right).
+\]
+\end{proof}
+
+\subsection{Multinomial existing-position update}
+Beuoy's principal closed form is now immediate.
+
+\begin{corollary}[Beuoy's multinomial update]
+Let $\mvec=(m_1,\dots,m_n)$ be the market-probability vector and let $\wvec=(w_1,\dots,w_n)$ be the bettor's current state-contingent wealth profile. Then the log-optimal update is
+\[
+ w_i' = \frac{p_i}{m_i}\sum_{k=1}^n m_k w_k,
+ \qquad i=1,\dots,n.
+\]
+Equivalently,
+\[
+\wvec' = (\mvec^\top \wvec)\,\diag(\mvec)^{-1}\pvec.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~1 with $\q=\mvec$ and $W=\mvec^\top \wvec$.
+\end{proof}
+
+\begin{remark}[What is genuinely log-specific]
+The linear density-ratio formula
+\[
+\wvec'=(\mvec^\top\wvec)\,\diag(\mvec)^{-1}\pvec
+\]
+is special to log utility. For a general differentiable strictly concave utility $U$, the same budget problem has first-order condition
+\[
+ p_i U'(x_i)=\lambda q_i,
+\]
+so the optimizer becomes
+\[
+ x_i^*=I\!\left(\lambda\frac{q_i}{p_i}\right),
+ \qquad I=(U')^{-1},
+\]
+with $\lambda$ fixed by the budget equation. Thus the state-price formulation extends immediately beyond log utility, but the particularly simple likelihood-ratio form does not.
+\end{remark}
+
+\section{Endogenous market prices and credibility weights}
+We now pass from a single bettor to a market of bettors or forecasters.
+
+Let there be $m$ bettors. Write $w_{ij}$ for bettor $j$'s wealth in state $i$ and $p_{ij}$ for bettor $j$'s subjective probability of state $i$. Let
+\[
+P=(p_{ij})\in \R_+^{n\times m},
+\qquad
+W=(w_{ij})\in \R_+^{n\times m}.
+\]
+Assume unit aggregate supply in every state,
+\[
+\sum_{j=1}^m w_{ij}=1,
+\qquad i=1,\dots,n.
+\]
+Given a market state-price vector $\mvec\in (0,\infty)^n$, bettor $j$'s marked wealth is
+\[
+ c_j := \sum_{k=1}^n m_k w_{kj}.
+\]
+The vector $\cvec=(c_1,\dots,c_m)^\top$ is exactly Beuoy's credibility vector.
+
+\begin{theorem}[Self-consistent market equilibrium in state claims]
+Under the preceding hypotheses, suppose each bettor rebalances by the log-optimal rule of Corollary~3. Then the market-clearing state-price vector $\mvec$ and the credibility vector $\cvec$ satisfy
+\[
+ \mvec = P\cvec,
+ \qquad
+ \cvec = W^\top \mvec.
+\]
+Equivalently,
+\[
+ P W^\top \mvec = \mvec,
+ \qquad
+ W^\top P\cvec = \cvec.
+\]
+Thus Beuoy's market-clearing probabilities are fixed points of the state-clearing map $PW^\top$, while the credibility vector is a fixed point of the self-evaluation map $W^\top P$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~3, bettor $j$'s demand for state $i$ is
+\[
+ x_{ij}^*=\frac{p_{ij}}{m_i}c_j.
+\]
+Market clearing in state $i$ requires aggregate demand to equal aggregate supply, which is normalized to $1$:
+\[
+\sum_{j=1}^m x_{ij}^*=1.
+\]
+Hence
+\[
+\sum_{j=1}^m \frac{p_{ij}}{m_i}c_j = 1,
+\]
+so
+\[
+ m_i=\sum_{j=1}^m p_{ij}c_j.
+\]
+This is exactly the vector identity $\mvec=P\cvec$. By definition,
+\[
+ c_j=\sum_{k=1}^n m_k w_{kj},
+\]
+which is the vector identity $\cvec=W^\top \mvec$. Substituting gives the two fixed-point equations.
+\end{proof}
+
+\begin{remark}[Fisher-market / Eisenberg--Gale interpretation]
+This market-level theorem is the Arrow--Debreu state-claim version of a Fisher market with log utilities. The goods are state claims, bettor $j$'s bundle is its post-trade wealth profile, the prices are the market state prices $m_i$, and bettor $j$'s budget is its marked wealth $c_j$. The individual-demand formula is the usual Fisher-market log-utility demand rule, and the fixed-point system above is exactly the market-clearing equilibrium condition. Thus Beuoy's self-evaluating market may be viewed as a Fisher equilibrium in Arrow--Debreu claims.
+\end{remark}
+
+\begin{remark}[Perron--Frobenius caveat]
+The identities
+\[
+PW^\top \mvec=\mvec,
+\qquad
+W^\top P\cvec=\cvec
+\]
+show that $\mvec$ and $\cvec$ are Perron-type fixed points. Existence is automatic under the market-clearing derivation; uniqueness requires the usual irreducibility or strict-positivity hypotheses. Thus the fixed-point formulation is structurally illuminating, but one should not state uniqueness without additional assumptions.
+\end{remark}
+
+\section{The simplex/KL geometry and the special role of log utility}
+The deepest reason the preceding formulas become so simple is that, after normalization by state prices, the budget problem becomes a simplex problem.
+
+\begin{proposition}[Simplex reformulation and KL optimality]
+Let $\q\in (0,\infty)^n$ with $\one^\top\q=1$, let $\wvec\in (0,\infty)^n$, and set $W:=\q^\top\wvec$. For each feasible wealth profile $\xvec$ with $\q^\top\xvec=W$, define state-budget shares by
+\[
+ s_i:=\frac{q_i x_i}{W}.
+\]
+Then $\mathbf s=(s_1,\dots,s_n)$ lies in the open simplex and
+\[
+ \sum_{i=1}^n p_i\log x_i
+ = \log W - \sum_{i=1}^n p_i\log q_i + \sum_{i=1}^n p_i\log s_i.
+\]
+Hence the utility regret relative to the optimum is exactly
+\[
+ \sum_{i=1}^n p_i\log p_i - \sum_{i=1}^n p_i\log s_i
+ = \KL(\pvec\|\mathbf s).
+\]
+In particular, the unique optimizer is $\mathbf s=\pvec$.
+\end{proposition}
+
+\begin{proof}
+This is the core change of variables used in the proof of Theorem~1. The displayed identity follows by substitution. The regret expression is the definition of KL divergence, and nonnegativity of KL gives optimality at $\mathbf s=\pvec$.
+\end{proof}
+
+\begin{remark}
+This is the precise sense in which Beuoy's log-utility update is ``Bayesian'' in form: after normalization to the simplex, the optimizer is exactly the subjective law, and the penalty for deviating from it is the KL divergence. For other utility functions one obtains a utility-induced regret or Bregman divergence, but the exact density-ratio form, the exact KL geometry, and the multiplicative log-score interpretation are special to log utility.
+\end{remark}
+
+\section{Two short extensions}
+
+\subsection*{Nonzero vig as a gauge change}
+The fair-odds normalization $\sum_i q_i=1$ is convenient but inessential. More generally, one may work with any strictly positive state-price vector, normalize by its total mass if desired, and formulate the same budget problem
+\[
+\max\sum_i p_i\log x_i
+\qquad\text{s.t.}\qquad
+\q^\top \xvec=W.
+\]
+Thus the state-price theorem extends immediately to nonzero overround or discounting; the fair-gauge assumption is a normalization rather than a conceptual restriction.
+
+\subsection*{General utility functions}
+For a differentiable strictly concave increasing utility $U$, the same state-price optimization problem becomes
+\[
+\max_{\xvec} \sum_i p_i U(x_i)
+\qquad\text{s.t.}\qquad
+\q^\top \xvec=W.
+\]
+The first-order condition is
+\[
+ p_i U'(x_i)=\lambda q_i,
+\]
+so
+\[
+ x_i^*=I\!\left(\lambda\frac{q_i}{p_i}\right),
+\qquad I=(U')^{-1}.
+\]
+This shows that the state-price language extends well beyond log utility; what is special to Beuoy's paper is not the existence of an optimization theorem, but the exceptionally clean form that log utility gives to it.
+
+\section{Conclusion}
+The mathematical core of Beuoy's paper may be summarized as follows.
+
+\begin{enumerate}[leftmargin=2.25em]
+\item A forecaster's ``betting with existing positions'' is most naturally described as a rebalance of a state-contingent wealth profile.
+\item In that language, the central multinomial update is the unique solution of a one-line complete-market log-utility problem.
+\item The binary formula is a two-state corollary of the same theorem.
+\item When multiple forecasters interact through common state prices, the market-clearing and credibility equations become the fixed-point conditions of a Fisher market in state claims.
+\item The special role of log utility is explained by the simplex/KL change of variables.
+\end{enumerate}
+
+Thus Beuoy's construction is not merely compatible with the state-price / wealth-profile framework; it is a clean special case of it. The gain from the framework is not cosmetic. It shortens proofs, clarifies the market geometry, isolates what is genuinely log-specific, and prepares the ground for further extensions to nonzero vig, other utility functions, and more general market-clearing formulations.
+
+\end{document}

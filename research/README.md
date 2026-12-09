@@ -1,5 +1,7 @@
 # Kelly research beyond the arXiv papers
 
+The dedicated [information-theory research track](information-theory/README.md) consolidates the October shadow-measure and statistical-regret results, introduces a foundations working draft, indexes the five-paper program, and restores historical expository and model-evaluation manuscripts.
+
 The [December conjecture register](2026-12-open-problems/pass-2/README.md) gives the current results and remaining questions across both passes.
 
 The later [sharp Whitrow and restricted-parlay draft](2026-12-whitrow/README.md) adds an optimal exposure-only ratio-spread theorem, sharper finite harmonic bounds, and uniform restricted-menu loss certificates. It includes source, a compiled PDF, exact rational checks, and counterexamples delimiting the probability and price assumptions.

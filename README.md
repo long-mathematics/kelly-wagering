@@ -6,6 +6,14 @@ How should a bettor divide a bankroll among cash, singles and parlays? Which tic
 
 Start with the [five papers](#arxiv-preprints) for the original models and the [second pass through all 30 conjecture entries](research/2026-12-open-problems/pass-2/README.md) for proofs, counterexamples and remaining cases. The later [sharp Whitrow and restricted-parlay draft](research/2026-12-whitrow/README.md) adds optimal exposure bounds and uniform loss certificates. The [first pass](research/2026-12-open-problems/README.md) records the earlier bounds and benchmarks. The December results are working derivations prepared in this repository with Codex. The [original questions](docs/OPEN_PROBLEMS.md), [research archive](research/README.md) and [publication ledger](docs/RESEARCH_STATUS.md) document their provenance.
 
+### Information-theoretic research program
+
+Our [information geometry of constrained Kelly wagering](research/information-theory/README.md) track studies which statistical information a market converts into logarithmic growth. It unifies implicit cash, capped shadow laws, exact growth and model regret, lossless coarsening, restricted parlays and generalized entropy. The [foundations manuscript](research/information-theory/foundations.tex), [theorem ledger](research/information-theory/THEOREMS.md) and [five-paper plan](research/information-theory/ROADMAP.md) are working research, with prior-art and proof-status qualifications.
+
+![Implicit cash and explicit wagers under quoted and optimal shadow prices](research/information-theory/figures/implicit-cash.svg)
+
+The example shows why the quoted implicit positions need not be normalized, and how the optimal shadow law restores the probability interpretation. The [signal-value illustration](research/information-theory/figures/information-value.svg) shows a second consequence: an overround creates a no-trade interval in which different beliefs have the same optimal payoff.
+
 ### Questions previously answered by others
 
 | Question | Earlier result and attribution |
