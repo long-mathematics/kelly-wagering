@@ -1,0 +1,86 @@
+{
+  "archives": [
+    {
+      "archive": "kelly_master_research_bundle_2026-10-15_v1_1.zip",
+      "sha256": "29a9f43a90ad321b3ff423d05d515451c4f65c97511ad86bac879e6345617b64",
+      "files": 26,
+      "location": "checkpoints/kelly_master_research_bundle_2026-10-15_v1_1-public.zip",
+      "repository_sha256": "9bed33047da5183839a045a5f560a1106c46572a4fa3939cc35cb8337d1dac8b",
+      "packaging": "Account-specific upload IDs removed from two provenance indexes and their checksums refreshed. Mathematical files and recorded outputs preserved byte for byte."
+    },
+    {
+      "archive": "kelly_master_research_2026-10-16_v1_2_update.zip",
+      "sha256": "8a412c9289ddce6602aa57069a597db6aa6a697b83b6c440b41158aa43083049",
+      "files": 21,
+      "location": "checkpoints/kelly_master_research_2026-10-16_v1_2_update.zip"
+    },
+    {
+      "archive": "kelly_research_2026-10-16_v1_3.zip",
+      "sha256": "6d2c5c6360640381fb4db2c5efe139c3c846a69b6f65ad745b4ce78989e5df66",
+      "files": 21,
+      "location": "checkpoints/kelly_research_2026-10-16_v1_3.zip"
+    },
+    {
+      "archive": "kelly_research_2026-10-16_v1_4_audited_update.zip",
+      "sha256": "63a73b60cd36986212190cc651d905cdf900d389558928791ca5f7ddf7bdd12e",
+      "files": 18,
+      "location": "checkpoints/kelly_research_2026-10-16_v1_4_audited_update.zip"
+    },
+    {
+      "archive": "kelly_master_research_2026-10-16_v1_5_audit_bundle.zip",
+      "sha256": "fa84ed27812bf64c6f3516bc903384cfaa612ce18c3b66c2a45dc514a0dc9f5f",
+      "files": 20,
+      "location": "master-v1.5"
+    },
+    {
+      "archive": "kelly_convergence_audit_bundle_2026-10-22.zip",
+      "sha256": "3a02ca4016eef653f78dbb76d2244c8ff9728ae8b0c8cd3b5804b94e4d320ea8",
+      "files": 5,
+      "location": "october-22/convergence"
+    },
+    {
+      "archive": "quantile_kelly_audit_bundle.zip",
+      "sha256": "86aaa603389a480565535f5bb7aa08cd5f6239802f2094f64fc0a9970dc0c17e",
+      "files": 3,
+      "location": "october-22/quantile-audit"
+    },
+    {
+      "archive": "quantile_kelly_optimizer_correction.zip",
+      "sha256": "68eac1726afafc16cc9a4fc4f88a1cd4591b3b3a21f3d08cea281543bd28fefc",
+      "files": 3,
+      "location": "october-22/quantile-correction"
+    }
+  ],
+  "standalone_files": [
+    {
+      "filename": "kelly_research_master_updated.md",
+      "location": "master-reference.md",
+      "source_sha256": "77f857ac511b44464a576250e3567cf8debd862d5a919cdf00f68383219eccf4",
+      "repository_sha256": "c73a09085dadf28ebafe60f249fb4552f0193b8f552e70b7dcc7231066024cf1"
+    },
+    {
+      "filename": "hedging_framework_manuscript_revised.tex",
+      "location": "manuscripts/hedging_framework_manuscript_revised.tex",
+      "source_sha256": "e8db75f6b56cc23bc1c8e27d60eef75a502fb16e7289c900edf186f817d9da07",
+      "repository_sha256": "e8db75f6b56cc23bc1c8e27d60eef75a502fb16e7289c900edf186f817d9da07"
+    },
+    {
+      "filename": "kelly_support_sensitive_convergence_2026-10-22.md",
+      "location": "october-22/convergence/kelly_support_sensitive_convergence_2026-10-22.md",
+      "source_sha256": "f8d64189c2039f72314868397540826793d289e5962f8e6d4dcb5118b423bec8",
+      "repository_sha256": "f8d64189c2039f72314868397540826793d289e5962f8e6d4dcb5118b423bec8"
+    },
+    {
+      "filename": "kelly_information_projection_oracles.md",
+      "location": "october-22/convergence/kelly_information_projection_oracles.md",
+      "source_sha256": "9304d17de657cf59f02611f89bf54cd898d22d67cdb9ec97c43578924e5a7eef",
+      "repository_sha256": "9304d17de657cf59f02611f89bf54cd898d22d67cdb9ec97c43578924e5a7eef"
+    },
+    {
+      "filename": "kelly_global_linear_sparse_support_2026-10-22.md",
+      "location": "october-22/convergence/kelly_global_linear_sparse_support_2026-10-22.md",
+      "source_sha256": "01920676e6d3ada28ff5d0279b9ca9c08203d7932608292a060fc074d8986323",
+      "repository_sha256": "01920676e6d3ada28ff5d0279b9ca9c08203d7932608292a060fc074d8986323"
+    }
+  ]
+}

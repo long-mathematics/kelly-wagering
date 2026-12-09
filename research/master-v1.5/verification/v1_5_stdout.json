@@ -1,0 +1,51 @@
+{
+  "seed": 2026101605,
+  "environment": {
+    "python": "3.13.5",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "counts": {
+    "arbitrary_topk_exact_fixtures": 72,
+    "rank_one_topk_exact_fixtures": 48,
+    "wps_exact_kernel_fixtures": 36,
+    "zero_cash_explicit_regression": 1,
+    "strict_overround_zero_cash_exact_counterexample": 1,
+    "two_horse_symbolic_and_rational_fixtures": 2,
+    "nested_wps_exact_power_implementations": 4,
+    "four_point_exact_power_checks": 48,
+    "greedy_path_exact_certificates": 1,
+    "high_precision_topk_integrations": 3,
+    "high_precision_regret_identity": 1
+  },
+  "diagnostics": {
+    "greedy_stage_134_contraction_upper": 2.9471220062418446e-07,
+    "greedy_stage_134_center_shift_upper": 2.849121002054431e-13,
+    "topk_integrations": [
+      {
+        "k": 2,
+        "n": 5,
+        "cash": "0.35",
+        "max_error": "2.17211112184e-64"
+      },
+      {
+        "k": 3,
+        "n": 6,
+        "cash": "0.2",
+        "max_error": "3.48962114657e-64"
+      },
+      {
+        "k": 2,
+        "n": 4,
+        "cash": "0.0",
+        "max_error": "1.21068488758e-64"
+      }
+    ]
+  },
+  "limitations": [
+    "No old verification scripts were available or rerun.",
+    "No end-to-end fast optimizer or quadrature certifier is implemented.",
+    "Exact kernel tests establish these instances, not universal complexity.",
+    "mpmath calculations are high-precision diagnostics, not interval bounds."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "methods": [
+      "full-slsqp",
+      "structured-slsqp"
+    ],
+    "count": 2,
+    "by_method": {
+      "full-slsqp": {
+        "mean_time_sec": 257.98650342199835,
+        "median_time_sec": 257.98650342199835,
+        "mean_objective_gap_train": 0.0,
+        "max_objective_gap_train": 0.0,
+        "mean_objective_gap_eval": 0.0,
+        "max_objective_gap_eval": 0.0,
+        "mean_max_solution_diff_to_best": 0.0,
+        "max_max_solution_diff_to_best": 0.0,
+        "successes": 1,
+        "total": 1
+      },
+      "structured-slsqp": {
+        "mean_time_sec": 5.714351403992623,
+        "median_time_sec": 5.714351403992623,
+        "mean_objective_gap_train": 4.1783396742545165e-09,
+        "max_objective_gap_train": 4.1783396742545165e-09,
+        "mean_objective_gap_eval": 9.716234049550465e-07,
+        "max_objective_gap_eval": 9.716234049550465e-07,
+        "mean_max_solution_diff_to_best": 7.120472560404219e-06,
+        "max_max_solution_diff_to_best": 7.120472560404219e-06,
+        "successes": 1,
+        "total": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "case": "200x5",
+      "trial": 0,
+      "seed": 1501552845,
+      "method": "structured-slsqp",
+      "markets": 200,
+      "total_outcomes": 1000,
+      "train_samples": 4000,
+      "eval_samples": 12000,
+      "avg_outcomes": 5.0,
+      "overround": 1.05,
+      "noise": 0.15,
+      "elapsed_sec": 5.714351403992623,
+      "objective_train": 0.48678186666804396,
+      "objective_eval": 0.4660315398350095,
+      "objective_gap_train": 4.1783396742545165e-09,
+      "objective_gap_eval": 9.716234049550465e-07,
+      "max_solution_diff_to_best": 7.120472560404219e-06,
+      "l1_solution_diff_to_best": 0.00016212568829945324,
+      "reserve": 1.0000351359188415e-12,
+      "prefix_total": 111,
+      "nit": 254,
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "case": "200x5",
+      "trial": 0,
+      "seed": 1501552845,
+      "method": "full-slsqp",
+      "markets": 200,
+      "total_outcomes": 1000,
+      "train_samples": 4000,
+      "eval_samples": 12000,
+      "avg_outcomes": 5.0,
+      "overround": 1.05,
+      "noise": 0.15,
+      "elapsed_sec": 257.98650342199835,
+      "objective_train": 0.48678187084638364,
+      "objective_eval": 0.46603251145841446,
+      "objective_gap_train": 0.0,
+      "objective_gap_eval": 0.0,
+      "max_solution_diff_to_best": 0.0,
+      "l1_solution_diff_to_best": 0.0,
+      "reserve": 1.0753794960540808e-12,
+      "prefix_total": 1000,
+      "nit": 114,
+      "success": true,
+      "status": "Optimization terminated successfully"
+    }
+  ]
+}

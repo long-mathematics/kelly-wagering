@@ -1,0 +1,40 @@
+{
+  "seed": 22102026,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "mpmath_decimal_digits": 70,
+  "exact_checks": {
+    "relative_step": {
+      "g": "1/3",
+      "V": "5/9",
+      "step": "3/8",
+      "guaranteed_gain": "1/16"
+    },
+    "optimal_shadow_scores": [
+      "1",
+      "1",
+      "2/3",
+      "19/25"
+    ],
+    "state_splitting_invariance": true,
+    "duplicate_security_optimum": true,
+    "weighted_log_not_standard_self_concordant": true,
+    "earlier_reference_tests": "3 exact-rational regression fixtures passed"
+  },
+  "scalar_inequality_diagnostics": {
+    "cases": 2000,
+    "minimum_slack": "0.00000000000009299929402521078424750998549061975430248536506197401267598255231610608"
+  },
+  "fully_corrective_diagnostics": {
+    "constructed_markets": 60,
+    "completed_chains": 60,
+    "numerically_unresolved_chains": 0,
+    "checked_column_additions": 141,
+    "restricted_corrections": 201,
+    "duplicate_security_chains": 12,
+    "zero_optimal_cash_chains": 20,
+    "max_positive_progress_residual": 0.0,
+    "max_positive_squared_gap_residual": 0.0,
+    "status": "Floating-point diagnostics, not interval certificates."
+  }
+}

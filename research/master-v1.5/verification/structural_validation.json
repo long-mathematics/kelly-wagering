@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "parent_sha256": "698ce8cb38cae4ae8a7dcf022414cf24f211e5c9d726402521ef48638e948d20",
+  "older_checkpoint_sha256": "67b893af01ae11c7d86338840c839d901528eee90eff1a117d888647b1100376",
+  "source_sha256": "45e134afe924902cad45753981101462038af1f73f4e102c7c76ed7c084b1842",
+  "master_sha256": "e015b22baaf7b29885330f41b8a805c6923f099a0aa62f05aff807ecf29d5c4b",
+  "master_lines": 5454,
+  "new_section_lines": 607,
+  "anchors": 26,
+  "navigation_links_checked": 26,
+  "new_claim_ids": [
+    "TK-1",
+    "TK-2",
+    "TK-3",
+    "TK-4",
+    "TK-5",
+    "TK-6",
+    "TK-7",
+    "WP-1",
+    "WP-2",
+    "WP-3",
+    "OC-1"
+  ],
+  "preserved_old_index_and_correction_rows": 153,
+  "correction_ids": "C01-C105",
+  "math_and_code_delimiters": {
+    "display_open": 451,
+    "display_close": 451,
+    "inline_open": 706,
+    "inline_close": 706,
+    "fence_count": 26
+  },
+  "parent_delimiters": {
+    "display_open": 392,
+    "display_close": 392,
+    "inline_open": 705,
+    "inline_close": 705,
+    "fence_count": 22
+  },
+  "new_equation_tags": 41,
+  "runtime_original_comparisons": {
+    "kelly_master_research_2026-10-16_v1_4.md": "byte-identical to available runtime original",
+    "kelly_master_research_2026-10-15_v1_1.md": "byte-identical to available runtime original",
+    "place_show_wps_kelly_progress_updated.tex": "byte-identical to available runtime original"
+  },
+  "documented_historical_missing_examples": [
+    "verification/v1_4_checks.py",
+    "sources/S1_support_geometry.md",
+    "CHANGELOG_v1_4.md",
+    "AUDIT_v1_4.md",
+    "revision_manifest_v1_4.json"
+  ],
+  "limitations": [
+    "Structural validation is not mathematical proof checking.",
+    "Inherited unavailable relative archives are explicitly historical.",
+    "The manifest is generated after validation to avoid self-reference."
+  ]
+}

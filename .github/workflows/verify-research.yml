@@ -1,0 +1,24 @@
+name: Verify research archive
+
+on:
+  pull_request:
+    paths:
+      - 'research/**'
+      - 'Makefile'
+      - '.github/workflows/verify-research.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/**'
+      - 'Makefile'
+      - '.github/workflows/verify-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make research-check

@@ -1,0 +1,72 @@
+{
+  "settings": {
+    "cases": [
+      "100x10"
+    ],
+    "trials": 1,
+    "seed": 12345,
+    "overround": 1.08,
+    "noise": 0.35,
+    "train_samples": 4000,
+    "eval_samples": 12000,
+    "structured_inner_iter": 250,
+    "full_inner_iter": 400,
+    "choose": "largest",
+    "note": "All objective values are Monte Carlo sample-average approximations. Exact evaluation is not feasible at this scale in general."
+  },
+  "overall": {
+    "n_trials": 1,
+    "mean_structured_time": 117.0183033850044,
+    "mean_full_time": 9.577212656993652,
+    "mean_speedup_full_over_structured": 0.0818437148715399,
+    "mean_train_gap_abs": 0.002541983519666502,
+    "mean_eval_gap_abs": 0.0317286265755683,
+    "mean_max_solution_diff": 0.007790759297361855,
+    "mean_l1_solution_diff": 0.04669346429407635,
+    "mean_structured_prefix_total": 130.0,
+    "mean_structured_history_len": 131.0
+  },
+  "by_case": {
+    "100x10": {
+      "n_trials": 1,
+      "mean_structured_time": 117.0183033850044,
+      "mean_full_time": 9.577212656993652,
+      "mean_speedup_full_over_structured": 0.0818437148715399,
+      "mean_train_gap_abs": 0.002541983519666502,
+      "mean_eval_gap_abs": 0.0317286265755683,
+      "mean_max_solution_diff": 0.007790759297361855,
+      "mean_l1_solution_diff": 0.04669346429407635,
+      "mean_structured_prefix_total": 130.0,
+      "mean_structured_history_len": 131.0
+    }
+  },
+  "records": [
+    {
+      "case": "100x10",
+      "trial": 0,
+      "seed": 1501552845,
+      "markets": 100,
+      "total_outcomes": 1000,
+      "avg_outcomes": 10.0,
+      "train_samples": 4000,
+      "eval_samples": 12000,
+      "overround": 1.08,
+      "noise": 0.35,
+      "structured_time": 117.0183033850044,
+      "full_time": 9.577212656993652,
+      "speedup_full_over_structured": 0.0818437148715399,
+      "structured_train_obj": 1.9093578915932727,
+      "full_train_obj": 1.9118998751129392,
+      "structured_eval_obj": 1.8524252689094192,
+      "full_eval_obj": 1.8841538954849875,
+      "train_gap_abs": 0.002541983519666502,
+      "eval_gap_abs": 0.0317286265755683,
+      "max_solution_diff": 0.007790759297361855,
+      "l1_solution_diff": 0.04669346429407635,
+      "structured_prefix_total": 130,
+      "structured_history_len": 131,
+      "structured_nit": 10672,
+      "full_nit": 400
+    }
+  ]
+}
