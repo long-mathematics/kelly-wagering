@@ -16,7 +16,7 @@ The listed publication status means a public arXiv preprint, **not** journal acc
 
 ## Unpublished results and developing manuscripts
 
-The October 16, 2026 Kelly master research record, version 1.5, is the more comprehensive mathematical and evidence ledger. Its full source has **not** yet been imported here. Items below are a map of that work, not claims of newly reproduced or independently refereed proofs.
+The October 16, 2026 Kelly master research record, version 1.5, is the more comprehensive mathematical and evidence ledger. The [complete v1.5 checkpoint](../research/master-v1.5/kelly_master_research_2026-10-16_v1_5.md), [working reference](../research/master-reference.md), and [dated follow-up notes](../research/README.md) are available here. The older checkpoint archives include their original research code and recorded results.
 
 ### Information geometry of overround Kelly
 
@@ -37,7 +37,7 @@ The October 16, 2026 Kelly master research record, version 1.5, is the more comp
 
 - CRRA, Rényi, CARA/DARA completion, bid–ask projection, proportional fairness and majorization, robust no-trade thresholds, model uncertainty, and new-claim reservation prices.
 - Cash-aware first-order finite-IID quantile asymptotics are developed; the **finite-horizon simultaneous-event chamber extension** is not established.
-- An older wealth-profile/hedging research draft covers endowments, convex trading costs, and dynamic rehedging; it has not yet been imported as a ready-to-compile standalone paper.
+- An older wealth-profile/hedging research draft covers endowments, convex trading costs, and dynamic rehedging; its [LaTeX source](../research/manuscripts/hedging_framework_manuscript_revised.tex) and [compiled working draft](../research/manuscripts/hedging_framework_manuscript_revised.pdf) are available. A [counterexample and repair](../research/manuscripts/README.md) qualify the static existence proposition in §2.3.
 - **Status:** overlapping result packages with different assumptions; avoid treating them as one universal utility theorem.
 
 ### Parimutuel self-impact
@@ -51,7 +51,14 @@ The October 16, 2026 Kelly master research record, version 1.5, is the more comp
 
 - State-wealth incidence/hypergraph formulation; active-pattern coarsening and sparse inclusion-marginal oracles; structured product-weight and low-rank ordered-finish kernels; small correlated examples.
 - Exactly checked counterexamples refute an overgeneralized greedy no-pruning conjecture. Narrower support hypotheses remain to be investigated.
-- **Status:** an earlier LaTeX progress manuscript and October 16 follow-up audit exist outside this repository. The source, complete numerical kernels, and fully benchmarked optimizer are not yet imported.
+- **Status:** the [progress manuscript](../research/manuscripts/place_show_wps_kelly_progress_updated.pdf), [later audit](../research/master-v1.5/AUDIT_v1_5.md), [reference kernels](../research/master-v1.5/verification/structured_oracles.py) and [exact counterexample](../research/master-v1.5/verification/counterexample.py) are archived. A fully benchmarked, certified end-to-end optimizer remains open.
+
+## Follow-up results after the October 16 checkpoint
+
+- The [parlay follow-up](../research/independent-singles.md) gives an exact contraction identity under strict overround and independent events, a within-event ordering and shadow marginals. It also gives a boundary correction for the v1 statement.
+- The [convergence audit](../research/october-22/convergence/kelly_convergence_audit_and_strengthenings_2026-10-22.md) derives market-dependent outer rates and separates exact correction from the cost of its implementation.
+- The [quantile reassessment](../research/october-22/quantile-audit/reassessment.md) and [optimizer correction note](../research/october-22/quantile-correction/proof_note.md) document a self-child defect in the original boundary recursion, develop an alternative finite critical-count method, and study lattice-dependent asymptotics. Their authors’ derivations and numerical evidence are available for theorem-level review. The [one-period complexity proof and ternary example](../research/quantile-targets.md) spell out the variable-outcome hardness and provide an exact finite-horizon check.
+- The [overround settlement-volume identity](../research/overround-volume.md) concerns expected absolute settlement under shadow prices.
 
 ## Publication policy
 

@@ -1,0 +1,131 @@
+{
+  "version": "1.5",
+  "checkpoint": "2026-10-16",
+  "current_master": "kelly_master_research_2026-10-16_v1_5.md",
+  "authoritative_parent": "previous/kelly_master_research_2026-10-16_v1_4.md",
+  "scope": "Incremental integration/audit of this context's fixed-dividend place/show/WPS additions missing from v1.4.",
+  "unavailable_historical_artifacts": [
+    "v1.0, v1.2, v1.3 masters",
+    "S1-S9 source and implementation archives",
+    "all earlier verification scripts and execution environments"
+  ],
+  "verification_policy": "New exact/symbolic and high-precision checks only; no inherited reruns, production optimizer or runtime benchmark.",
+  "external_mutations": "None; recovered Library LaTeX and original uploads are unchanged.",
+  "manifest_self_hash": "Omitted to avoid self-reference.",
+  "files": [
+    {
+      "path": "AUDIT_v1_5.md",
+      "role": "new master or audit documentation",
+      "bytes": 9989,
+      "sha256": "0853f2ba43ebf321ba93690d189640d6031721c9e2db94d1334a2738aece6b2a"
+    },
+    {
+      "path": "BUNDLE_README.md",
+      "role": "new master or audit documentation",
+      "bytes": 3283,
+      "sha256": "2ccf9228ae3c87fa82cce0ec02ed91ae8efdf7846adcfdbc244ce5e394c689d1"
+    },
+    {
+      "path": "CHANGELOG_v1_5.md",
+      "role": "new master or audit documentation",
+      "bytes": 3687,
+      "sha256": "ffaf3bf9a3e0d3f53a7b11262b8de73bf81aa84e547ded9afba8aad0b1210eae"
+    },
+    {
+      "path": "assemble_v1_5.py",
+      "role": "new deterministic assembly ingredient",
+      "bytes": 30410,
+      "sha256": "9339bf0ae985a7a840a014e8bcd72c6dd9d981e1cb47993c06ebd982bc5762b3"
+    },
+    {
+      "path": "changes_v1_4_to_v1_5.diff",
+      "role": "new master or audit documentation",
+      "bytes": 85085,
+      "sha256": "7c7ffd38fdd783bb78c95dec49b88e46b625c182dafa176259b9945ffef1a70f"
+    },
+    {
+      "path": "kelly_master_research_2026-10-16_v1_5.md",
+      "role": "new master or audit documentation",
+      "bytes": 385225,
+      "sha256": "e015b22baaf7b29885330f41b8a805c6923f099a0aa62f05aff807ecf29d5c4b"
+    },
+    {
+      "path": "previous/kelly_master_research_2026-10-15_v1_1.md",
+      "role": "unchanged archived input",
+      "bytes": 140082,
+      "sha256": "67b893af01ae11c7d86338840c839d901528eee90eff1a117d888647b1100376"
+    },
+    {
+      "path": "previous/kelly_master_research_2026-10-16_v1_4.md",
+      "role": "unchanged archived input",
+      "bytes": 323896,
+      "sha256": "698ce8cb38cae4ae8a7dcf022414cf24f211e5c9d726402521ef48638e948d20"
+    },
+    {
+      "path": "section26.md",
+      "role": "new deterministic assembly ingredient",
+      "bytes": 38370,
+      "sha256": "f34136e9670a35c57cc05ddb95c7fb93dcf4e63a116640afb20eec8c89c6a95d"
+    },
+    {
+      "path": "sources/place_show_wps_kelly_progress_updated.tex",
+      "role": "unchanged archived input",
+      "bytes": 45316,
+      "sha256": "45e134afe924902cad45753981101462038af1f73f4e102c7c76ed7c084b1842"
+    },
+    {
+      "path": "sources/wps_conversation_claims.md",
+      "role": "new conversation provenance inventory",
+      "bytes": 5211,
+      "sha256": "536b5562112eee5048ce7e63d95356ed05dc922a729b79228ccf9d35e2bbc084"
+    },
+    {
+      "path": "verification/counterexample.py",
+      "role": "new audit code or execution output",
+      "bytes": 6740,
+      "sha256": "359ddcf3729c1c9401869ed50fb1e370f514d2331742ec1ab6c503200095e278"
+    },
+    {
+      "path": "verification/greedy_counterexample_certificate.json",
+      "role": "new audit code or execution output",
+      "bytes": 8962,
+      "sha256": "1ca32f82da57a50daa1047f9e357b8ec3e5bf736c375fc0c9c5681e0a45fc95c"
+    },
+    {
+      "path": "verification/structural_validation.json",
+      "role": "new audit code or execution output",
+      "bytes": 1829,
+      "sha256": "6fafe772ce81656e3f7ab8c570e2382d2a804ebca4a28ab21df399363c1bf5c1"
+    },
+    {
+      "path": "verification/structured_oracles.py",
+      "role": "new audit code or execution output",
+      "bytes": 8547,
+      "sha256": "11bdbb06d541ff25cb27b90b0ed14696361afc74f8f5f7a39a68a75087872e64"
+    },
+    {
+      "path": "verification/v1_5_checks.py",
+      "role": "new audit code or execution output",
+      "bytes": 9562,
+      "sha256": "6db619e4d82a43f5cec8ea32159b51540cef9a304a531ba23d3b43d991da6aff"
+    },
+    {
+      "path": "verification/v1_5_results.json",
+      "role": "new audit code or execution output",
+      "bytes": 1464,
+      "sha256": "c6c258e0cfc1c7bb8c3251c36ac08844b51091de4dfb8263988b40d7f8fda346"
+    },
+    {
+      "path": "verification/v1_5_stdout.json",
+      "role": "new audit code or execution output",
+      "bytes": 1464,
+      "sha256": "c6c258e0cfc1c7bb8c3251c36ac08844b51091de4dfb8263988b40d7f8fda346"
+    },
+    {
+      "path": "verification/validate_bundle.py",
+      "role": "new audit code or execution output",
+      "bytes": 5071,
+      "sha256": "f05b4f2d57031a0aabdd5c8e0b505b540bdfab5ebdaa6b22a5664c826650325d"
+    }
+  ]
+}

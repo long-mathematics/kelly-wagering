@@ -1,0 +1,104 @@
+{
+  "status": "Floating-point corroboration, not exact/interval certification",
+  "scalar_phase_problem": [
+    {
+      "theta": 0.4318181818181818,
+      "tau": 0.17012087960727065,
+      "gain": 0.014731339953107069,
+      "ratio": 1.0148403809234245
+    },
+    {
+      "theta": 0.18181818181818182,
+      "tau": 0.2647958201000127,
+      "gain": 0.17374868282613826,
+      "ratio": 1.1897565219978203
+    },
+    {
+      "theta": 0.9318181818181818,
+      "tau": 0.0,
+      "gain": 0.0,
+      "ratio": 1.0
+    },
+    {
+      "theta": 0.6818181818181818,
+      "tau": 0.0,
+      "gain": 0.0,
+      "ratio": 1.0
+    }
+  ],
+  "median_phases": [
+    {
+      "n": 1000,
+      "median_count": 250,
+      "theta": 0.4318261674860686
+    },
+    {
+      "n": 1001,
+      "median_count": 250,
+      "theta": 0.1818313992737538
+    },
+    {
+      "n": 1002,
+      "median_count": 251,
+      "theta": 0.9317868024892025
+    },
+    {
+      "n": 1003,
+      "median_count": 251,
+      "theta": 0.6817962030380796
+    }
+  ],
+  "direct_lattice_checks": [
+    {
+      "n": 400,
+      "median_count": 100,
+      "theta": 0.43183812501781366,
+      "gain_plus": 0.025469330951253255,
+      "gain_minus": 0.02538344920465363
+    },
+    {
+      "n": 1000,
+      "median_count": 250,
+      "theta": 0.4318261674860686,
+      "gain_plus": 0.010789631617598161,
+      "gain_minus": 0.010735314445895483
+    },
+    {
+      "n": 4000,
+      "median_count": 1000,
+      "theta": 0.43182017928346894,
+      "gain_plus": 0.010776033170145638,
+      "gain_minus": 0.010748874387331853
+    },
+    {
+      "n": 401,
+      "median_count": 100,
+      "theta": 0.18185110229405405,
+      "gain_plus": 0.19064057556174419,
+      "gain_minus": 0.17340186097096932
+    },
+    {
+      "n": 1001,
+      "median_count": 250,
+      "theta": 0.1818313992737538,
+      "gain_plus": 0.18630487681875252,
+      "gain_minus": 0.1753939834451046
+    }
+  ],
+  "nonlattice_checks": [
+    {
+      "n": 100,
+      "radial_gain": 0.34357638838213944,
+      "transverse_gain": 0.344698573944612,
+      "predicted_radial": 0.35416315040039686,
+      "predicted_transverse": 0.3091631504003969
+    },
+    {
+      "n": 1000,
+      "radial_gain": 0.35217945991104216,
+      "transverse_gain": 0.3204106654451948,
+      "predicted_radial": 0.35416315040039686,
+      "predicted_transverse": 0.3091631504003969
+    }
+  ]
+}

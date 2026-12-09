@@ -1,0 +1,3 @@
+case,trial,seed,method,markets,total_outcomes,train_samples,eval_samples,avg_outcomes,overround,noise,elapsed_sec,objective_train,objective_eval,objective_gap_train,objective_gap_eval,max_solution_diff_to_best,l1_solution_diff_to_best,reserve,prefix_total,nit,success,status
+200x5,0,1501552845,structured-slsqp,200,1000,4000,12000,5.0,1.05,0.15,5.714351403992623,0.48678186666804396,0.4660315398350095,4.1783396742545165e-09,9.716234049550465e-07,7.120472560404219e-06,0.00016212568829945324,1.0000351359188415e-12,111,254,True,ok
+200x5,0,1501552845,full-slsqp,200,1000,4000,12000,5.0,1.05,0.15,257.98650342199835,0.48678187084638364,0.46603251145841446,0.0,0.0,0.0,0.0,1.0753794960540808e-12,1000,114,True,Optimization terminated successfully

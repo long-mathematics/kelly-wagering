@@ -4,13 +4,15 @@ Mathematical foundations, information-theoretic methods, optimization algorithms
 
 Manuscript author: **Christopher D. Long**.
 
+The [research index](research/README.md) covers the working master, follow-up proofs, computational results, and manuscript corrections. The five [arXiv preprints](#arxiv-preprints) below preserve the original submissions. See the [status ledger](docs/RESEARCH_STATUS.md) for the scope of each claim.
+
 ## Questions raised in the literature
 
 [Whitrow, *Algorithms for Optimal Allocation of Bets on Many Simultaneous Events* (2007), p. 622](https://doi.org/10.1111/j.1467-9876.2007.00594.x) observed that optimal simultaneous bets appear nearly proportional to isolated Kelly stakes and proposed proving this phenomenon.
 
-- **Whitrow's near-proportionality observation** — [Optimal Parlay Wagering and Whitrow Asymptotics](output/pdf/2603.26620-parlays-whitrow.pdf). For independent events with small edges and fixed active support, simultaneous singles-only stakes agree with isolated stakes through second order, with a cubic, event-specific shrinkage. This provides an **asymptotic explanation**.
+- **Whitrow's near-proportionality observation** — [Optimal Parlay Wagering and Whitrow Asymptotics](output/pdf/2603.26620-parlays-whitrow.pdf). For independent events with small edges and fixed active support, simultaneous singles-only stakes agree with isolated stakes through second order, with a cubic, event-specific shrinkage. This provides an **asymptotic explanation**. A later [working derivation](research/independent-singles.md) gives an exact contraction identity and records boundary corrections to Proposition 2.1.
 
-## Current papers
+## arXiv preprints
 
 Each entry links a compiled PDF, its **unaltered arXiv v1 LaTeX source**, and the externally published preprint. Source directories contain SOURCE.md with the original archive checksum.
 
@@ -78,7 +80,7 @@ The exact prefix theorem is not asserted unchanged in fair or subfair markets, w
 
 For a fixed multi-outcome event repeated independently over a finite horizon, terminal wealth is a monomial in the one-period Arrow–Debreu wealth coordinates, indexed by the multinomial count vector. Its upper quantile is **piecewise monomial on the wealth simplex**, and on each positive-interior count-arrangement chamber, maximizing that quantile is equivalent to solving a Kelly problem for a count-based shadow law.
 
-The manuscript extends the chamber description to faces of the closed simplex, gives a weak exact recursive boundary algorithm, and proves first-order convergence of the optimal scaled log-quantile and its maximizing wealth profiles to ordinary Kelly. Binary and ternary examples illustrate the decomposition. Stronger boundary pruning, finer finite-horizon corrections, and general simultaneous-wager analogues remain open.
+The manuscript extends the chamber description to faces of the closed simplex, proposes a recursive boundary algorithm and proves first-order convergence of the optimal scaled log-quantile and its maximizing wealth profiles to ordinary Kelly. Binary and ternary examples illustrate the decomposition. A later audit shows that the v1 boundary definition can make a curved stratum its own child, invalidating the strict-descent argument. The chamber description survives. Later working notes develop [finite candidate searches](research/october-22/quantile-audit/reassessment.md) and [lattice and nonlattice corrections](research/october-22/quantile-correction/proof_note.md).
 
 **Status:** arXiv v1 source preserved, compiled PDF available.
 
@@ -98,6 +100,7 @@ On Debian/Ubuntu, install latexmk, texlive-latex-extra, texlive-fonts-recommende
 make test       # Check catalog, frozen source blobs, links, and README math
 make pdf        # Rebuild the five PDFs and write the SHA-256 manifest
 make check      # Check the committed PDFs against catalog and manifest
+make research-check  # Verify recovered research files and exact examples
 ```
 
 The [PDF build workflow](.github/workflows/build-pdfs.yml) compiles the frozen sources and commits PDFs and a manifest. Compilation alone does not verify mathematical correctness.

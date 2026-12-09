@@ -1,0 +1,751 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{mathrsfs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Hedging via Wealth Profiles and State Prices},
+  pdfauthor={Anonymous draft}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pbb}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\argmax}{\operatorname*{argmax}}
+\newcommand{\argmin}{\operatorname*{argmin}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\Imop}{\operatorname{Im}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\EV}{\operatorname{EV}}
+\newcommand{\MU}{\operatorname{MU}}
+
+\title{Hedging via Wealth Profiles and State Prices\\
+\large Six finite-state theorems, algorithms, and open directions}
+\author{Anonymous draft for revision}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a self-contained finite-state framework for hedging and related problems in betting, horse-race, and contingent-claim markets. The organizing principle is that an existing book should be treated as a random endowment, while new hedges should be viewed as purchases of additional state-contingent wealth under current execution prices and depth constraints. Within this framework we state and prove six core results. Theorem~1 gives the complete-market benchmark with random endowment. Theorem~2 proves a shadow-price reduction for convex execution costs. Theorem~3 gives a coordinatewise support theorem under separable execution costs. Theorem~4 isolates the distinction between span-completeness, size-feasible completeness, and cost-feasible completeness. Theorem~5 gives a finite-horizon Bellman theorem for dynamic re-hedging on an invariant positive-wealth domain. Theorem~6 states the corrected negative-standalone-expected-value insurance criterion in the same budgeted static model as Theorems~2--3. We also record practical algorithms, modeling notes, and open conjectures. The manuscript is written to be internally consistent in framework, notation, and references, and is intended as a rigorous first-pass research draft for later expansion.
+\end{abstract}
+
+\section{Introduction}
+
+The usual discussion of hedging in betting or contingent-claim markets begins with tickets: a wager is placed, the line moves, and one asks whether to ``hedge'' by betting the other side. That perspective is operationally natural but mathematically secondary. The primary object is the resulting \emph{terminal wealth profile}. Once prices are interpreted as state prices, re-hedging is simply a constrained reallocation of wealth across states.
+
+That viewpoint is classical in mathematical finance. Utility-based hedging with random endowment, partial hedging, and illiquid-market duality all treat pre-existing liabilities as endowments and optimize over subsequent trading; see, for example, \cite{CSW2001,FoellmerLeukert1999,Henderson2009,KramkovSchachermayer2003,PennanenPerkkio2018}. Horse-race and betting markets provide a particularly natural finite-state laboratory, since every event already is a contingent-claim market; compare \cite{IyengarCover2000}. Our aim here is not to reproduce the full semimartingale theory, but to extract a rigorous finite-state core adapted to line-move hedging, exchange depth, dutching, insurance overlays, and related problems.
+
+The manuscript has four goals.
+\begin{enumerate}[label=(\roman*)]
+    \item Fix a clean finite-state framework in which an existing ticket book is a random endowment and a hedge is an additional contingent claim.
+    \item State and prove six core theorems that organize the static and dynamic theory.
+    \item Record formulas and algorithms that are genuinely simplified by the wealth-profile/state-price viewpoint.
+    \item Isolate useful open conjectures and points where deeper work remains.
+\end{enumerate}
+
+The finite-state restriction is deliberate. It keeps the paper fully self-contained and makes the central ideas transparent: complete-market statewise reduction, shadow-price support, active-set inequalities, executable depth as a distinct obstruction, and the role of marginal utility in hedge selection.
+
+\section{Finite-state framework}
+
+\subsection{Static model}
+
+Fix a finite terminal state space
+\[
+\Omega=\{1,\dots,N\}, \qquad p_i>0, \qquad \sum_{i=1}^N p_i=1,
+\]
+where $p_i$ is the decision-maker's subjective probability of state $i$.
+
+An existing ticket book induces a strictly positive endowment vector
+\[
+W^0=(W_1^0,\dots,W_N^0)\in(0,\infty)^N,
+\]
+where $W_i^0$ is terminal wealth in state $i$ prior to any new hedge.
+
+Suppose $m$ hedge instruments are currently available. Instrument $k$ has payoff vector
+\[
+Y^{(k)}=(Y_1^{(k)},\dots,Y_N^{(k)})\in\R^N.
+\]
+Writing $A=[Y^{(1)}\;\cdots\;Y^{(m)}]\in\R^{N\times m}$ and $h=(h_1,\dots,h_m)^\top\in\R^m$, the incremental hedge payoff is $Ah$, and the resulting wealth profile is
+\[
+W(h):=W^0+Ah.
+\]
+
+Execution is described by a proper convex lower-semicontinuous cost functional
+\[
+C:\R^m\to(-\infty,+\infty].
+\]
+The static hedge problem is
+\begin{equation}
+\label{eq:static-primal}
+\sup_{h\in\R^m}\Big\{F(h):=\sum_{i=1}^N p_iU(W_i^0+(Ah)_i): C(h)\le B,\; W(h)\in(0,\infty)^N\Big\},
+\end{equation}
+where $B\in\R$ is the additional hedge budget and $U:(0,\infty)\to\R$ is an increasing concave utility.
+
+\begin{remark}
+In the static model, execution cost enters through the budget inequality $C(h)\le B$. This is the convention used throughout Theorems~2,~3, and~6. The dynamic theorem later uses a self-financing wealth update in which current execution cost is deducted from the current cash account. The two models are related but distinct, and we keep them separate in order to avoid the inconsistency that can arise if statewise wealth subtraction is mixed into the static budgeted problem.
+\end{remark}
+
+\subsection{Reachable payoff sets}
+
+For later use define
+\[
+\mathcal X_{\mathrm{span}}:=\Imop(A)=\{Ah:h\in\R^m\},
+\]
+\[
+\mathcal X_{\mathrm{size}}:=\{Ah:h\in\mathcal K\},
+\qquad
+\mathcal X_{\mathrm{exec}}(B):=\{Ah:h\in\mathcal K,\; C(h)\le B\},
+\]
+where $\mathcal K\subseteq\R^m$ is a specified size-admissible set whenever position bounds are imposed explicitly.
+
+\subsection{A static existence proposition}
+
+The six main theorems below do not need the strongest possible existence theorem. The following compactness criterion is sufficient for the present draft.
+
+\begin{proposition}[Static existence under compact feasible set]
+\label{prop:static-existence}
+Assume:
+\begin{enumerate}[label=(\alph*)]
+    \item $U:(0,\infty)\to\R$ is continuous, increasing, and concave;
+    \item $C$ is proper, convex, and lower semicontinuous;
+    \item there exists $\varepsilon>0$ such that the set
+    \[
+    \mathcal H:=\{h\in\R^m:C(h)\le B,\; W(h)\in[\varepsilon,\infty)^N\}
+    \]
+    is nonempty and compact.
+\end{enumerate}
+Then the static problem \eqref{eq:static-primal} admits an optimizer. If, in addition, $U$ is strictly concave, then the induced optimal wealth vector is unique.
+\end{proposition}
+
+\begin{proof}
+The map $h\mapsto F(h)$ is continuous on $\mathcal H$. Since $\mathcal H$ is nonempty and compact, $F$ attains a maximum. If $U$ is strictly concave, then $W\mapsto \sum_i p_iU(W_i)$ is strictly concave, so two distinct optimal wealth vectors cannot coexist.
+\end{proof}
+
+\section{Six core theorems}
+
+\subsection*{Theorem 1: complete-market benchmark with random endowment}
+
+\begin{theorem}[Complete-market benchmark with random endowment]
+Let $\Omega=\{1,\dots,N\}$ be a finite state space, let $p_i>0$ be subjective probabilities, and let $q_i>0$ be Arrow--Debreu state prices. Let $U:(0,\infty)\to\R$ be strictly increasing, strictly concave, and continuously differentiable, with Inada conditions
+\[
+\lim_{x\downarrow 0}U'(x)=+\infty,
+\qquad
+\lim_{x\uparrow\infty}U'(x)=0.
+\]
+Let $W^0\in(0,\infty)^N$ be a strictly positive endowment, and let $B\in\R$. Consider
+\begin{equation}
+\label{eq:complete-problem}
+\sup_{W\in(0,\infty)^N}
+\left\{
+\sum_{i=1}^N p_iU(W_i): \sum_{i=1}^N q_i(W_i-W_i^0)\le B
+\right\}.
+\end{equation}
+Assume
+\[
+M:=B+\sum_{i=1}^N q_iW_i^0>0.
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item There exists a unique optimizer $W^*\in(0,\infty)^N$.
+    \item The budget constraint binds:
+    \[
+    \sum_{i=1}^N q_i(W_i^*-W_i^0)=B.
+    \]
+    \item There exists a unique $\lambda>0$ such that
+    \[
+    p_iU'(W_i^*)=\lambda q_i, \qquad i=1,\dots,N.
+    \]
+    \item Equivalently,
+    \[
+    W_i^*=(U')^{-1}\!\left(\lambda\frac{q_i}{p_i}\right),
+    \qquad i=1,\dots,N,
+    \]
+    where $\lambda>0$ is uniquely determined by the binding budget equation.
+\end{enumerate}
+In particular, if $U(x)=\log x$, then
+\[
+W_i^*=\frac{p_i}{\lambda q_i}
+\qquad\text{and}\qquad
+W_i^*\propto \frac{p_i}{q_i}.
+\]
+\end{theorem}
+
+\begin{proof}
+The problem is equivalent to
+\[
+\sup_{W\in(0,\infty)^N}\left\{\sum_{i=1}^N p_iU(W_i):\sum_{i=1}^N q_iW_i\le M\right\}.
+\]
+The feasible set lies in the bounded box $\prod_i (0,M/q_i]$. Let $(W^{(n)})$ be a maximizing sequence. Passing to a subsequence, $W^{(n)}\to \overline W\in[0,\infty)^N$ with $\sum_i q_i\overline W_i\le M$. If $\overline W_j=0$ for some $j$, choose $k$ with $\overline W_k>0$ and transfer a sufficiently small amount of budget from state $k$ to state $j$. By the Inada condition at zero, the gain in utility in state $j$ dominates the loss in state $k$, contradicting maximality. Hence every maximizing sequence has a limit in $(0,\infty)^N$, and the maximum is attained.
+
+Strict concavity of $U$ implies strict concavity of $W\mapsto\sum_i p_iU(W_i)$, so the optimizer is unique. Since $U$ is strictly increasing, any slack in the budget can be eliminated by increasing one coordinate, so the budget binds.
+
+The Lagrangian is
+\[
+\mathcal L(W,\lambda)=\sum_{i=1}^N p_iU(W_i)-\lambda\left(\sum_{i=1}^N q_iW_i-M\right).
+\]
+At the unique interior optimizer,
+\[
+\frac{\partial \mathcal L}{\partial W_i}=p_iU'(W_i^*)-\lambda q_i=0,
+\qquad i=1,\dots,N.
+\]
+Thus $p_iU'(W_i^*)=\lambda q_i$. Since $U'$ is strictly decreasing from $(0,\infty)$ onto $(0,\infty)$, the inverse $(U')^{-1}$ exists and the displayed formula follows. The binding budget then determines $\lambda$ uniquely.
+\end{proof}
+
+\subsection*{Theorem 2: shadow-price reduction for convex execution costs}
+
+\begin{theorem}[Shadow-price reduction for convex execution costs]
+Assume the static model \eqref{eq:static-primal}. Let $U:(0,\infty)\to\R$ be strictly increasing, strictly concave, and $C^1$. Assume:
+\begin{enumerate}[label=(\roman*)]
+    \item the static problem admits an optimizer $h^*$ with wealth profile $W^*:=W(h^*)$;
+    \item \textbf{Slater condition:} there exists $\bar h\in\R^m$ such that $C(\bar h)<B$ and $W(\bar h)\in(0,\infty)^N$;
+    \item \textbf{Cash direction:} there exist $d\in\R^m$ and $c_0>0$ such that
+    \[
+    Ad=\1
+    \qquad\text{and}\qquad
+    C(h+td)\le C(h)+c_0t
+    \quad\text{for all }h\in\dom C,\ t\ge 0.
+    \]
+\end{enumerate}
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item The budget binds: $C(h^*)=B$.
+    \item There exist $\lambda>0$ and $\tilde q\in\R_{++}^N$ such that
+    \begin{equation}
+    \label{eq:shadow-subgrad}
+    A^\top \tilde q\in \partial C(h^*)
+    \end{equation}
+    and
+    \begin{equation}
+    \label{eq:shadow-foc}
+    p_iU'(W_i^*)=\lambda \tilde q_i,
+    \qquad i=1,\dots,N.
+    \end{equation}
+    \item Every feasible hedge $h$ satisfies the linear shadow-budget inequality
+    \[
+    \tilde q\cdot W(h)\le \tilde q\cdot W^*.
+    \]
+    \item The wealth profile $W^*$ is the unique optimizer of the complete-market problem
+    \[
+    \max_{W\in(0,\infty)^N}
+    \left\{\sum_{i=1}^N p_iU(W_i):\tilde q\cdot W\le \tilde q\cdot W^*\right\}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $C(h^*)<B$, then for sufficiently small $t>0$ the perturbed position $h^*+td$ is feasible because $W(h^*+td)=W^*+t\1\in(0,\infty)^N$ and
+\[
+C(h^*+td)\le C(h^*)+c_0t<B.
+\]
+Since $U$ is strictly increasing, the perturbation strictly raises utility, contradicting optimality. Hence $C(h^*)=B$.
+
+By the Slater condition and convexity, the Karush--Kuhn--Tucker theorem yields a multiplier $\lambda\ge 0$ such that
+\[
+\nabla F(h^*)\in \lambda\,\partial C(h^*)
+\qquad\text{and}\qquad
+\lambda(C(h^*)-B)=0.
+\]
+Writing $g_i:=p_iU'(W_i^*)>0$, we have $\nabla F(h^*)=A^\top g$, so
+\[
+A^\top g\in \lambda\,\partial C(h^*).
+\]
+If $\lambda=0$, then $A^\top g=0$, and taking inner product with $d$ gives
+\[
+0=d\cdot A^\top g=(Ad)\cdot g=\1\cdot g=\sum_{i=1}^N g_i,
+\]
+which is impossible since each $g_i>0$. Therefore $\lambda>0$. Set
+\[
+\tilde q:=\frac{g}{\lambda}\in\R_{++}^N.
+\]
+Then \eqref{eq:shadow-subgrad} and \eqref{eq:shadow-foc} follow.
+
+Now let $h$ be any feasible hedge. Since $A^\top\tilde q\in\partial C(h^*)$, the subgradient inequality gives
+\[
+C(h)\ge C(h^*)+(A^\top\tilde q)\cdot(h-h^*).
+\]
+Using $C(h)\le B=C(h^*)$ we obtain
+\[
+(A^\top\tilde q)\cdot(h-h^*)\le 0,
+\]
+that is,
+\[
+\tilde q\cdot A(h-h^*)\le 0.
+\]
+Adding $\tilde q\cdot W^0$ yields the shadow-budget inequality.
+
+Finally, $W^*$ satisfies the first-order equations for the complete-market problem with state prices $\tilde q$ and budget $\tilde q\cdot W^*$, because \eqref{eq:shadow-foc} is exactly the complete-market condition from Theorem~1. By Theorem~1, the complete-market optimizer is unique, hence equal to $W^*$.
+\end{proof}
+
+\begin{remark}
+The cash-direction assumption is strong but conceptually transparent: it says that one can raise wealth in every terminal state at finite marginal cost. In a financial market this may literally be cash; in a betting market it may be a true cash balance, a cash-equivalent reserve, or a sufficiently good Dutching proxy. The theorem is stated under the clean assumption because it forces a nonzero shadow multiplier without obscuring the main convex-analytic idea.
+\end{remark}
+
+\subsection*{Theorem 3: support characterization under separable execution costs}
+
+\begin{theorem}[Support characterization with separable execution costs]
+Assume Theorem~2. Suppose additionally that
+\[
+C(h)=\sum_{k=1}^m c_k(h_k)+I_{\mathcal K}(h),
+\qquad
+\mathcal K=\prod_{k=1}^m [0,u_k],
+\qquad 0<u_k\le +\infty,
+\]
+where each $c_k:[0,u_k]\to\R$ is convex, increasing, lower semicontinuous, differentiable on $(0,u_k)$, with finite one-sided derivatives $c_k'(0+)<\infty$ and, when $u_k<\infty$, $c_k'(u_k-)<\infty$. Define the marginal utility-weighted value of instrument $k$ at the optimum by
+\[
+M_k^*:=\sum_{i=1}^N p_iU'(W_i^*)A_{ik}.
+\]
+Then there exists the multiplier $\lambda>0$ from Theorem~2 such that for each $k$:
+\begin{align*}
+ h_k^*=0 &\implies M_k^*\le \lambda c_k'(0+),\\
+ 0<h_k^*<u_k &\implies M_k^*=\lambda c_k'(h_k^*),\\
+ h_k^*=u_k<\infty &\implies M_k^*\ge \lambda c_k'(u_k-).
+\end{align*}
+Moreover, if $M_k^*<\lambda c_k'(0+)$, then necessarily $h_k^*=0$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~2, $A^\top\tilde q\in\partial C(h^*)$ and $p_iU'(W_i^*)=\lambda\tilde q_i$. Write
+\[
+\psi_k(x):=c_k(x)+I_{[0,u_k]}(x),
+\qquad
+C(h)=\sum_{k=1}^m \psi_k(h_k).
+\]
+Because $C$ is separable,
+\[
+\partial C(h^*)=\prod_{k=1}^m \partial \psi_k(h_k^*).
+\]
+Now
+\[
+\partial\psi_k(x)=
+\begin{cases}
+(-\infty,c_k'(0+)], & x=0,\\[1mm]
+\{c_k'(x)\}, & 0<x<u_k,\\[1mm]
+[c_k'(u_k-),+\infty), & x=u_k<\infty.
+\end{cases}
+\]
+Therefore $(A^\top\tilde q)_k$ lies in the corresponding interval. Since
+\[
+\lambda(A^\top\tilde q)_k
+=\sum_{i=1}^N A_{ik}\,\lambda\tilde q_i
+=\sum_{i=1}^N A_{ik}p_iU'(W_i^*)
+=M_k^*,
+\]
+multiplying the subgradient inclusions by $\lambda$ yields the three displayed relations. The final claim follows because any positive coordinate would force either equality at an interior point or the upper-bound inequality, both incompatible with strict subthreshold inequality.
+\end{proof}
+
+\subsection*{Theorem 4: liquidity-constrained completeness and depth obstruction}
+
+\begin{theorem}[Liquidity-constrained completeness and depth obstruction]
+Let $\mathcal G\subseteq(0,\infty)^N$ be a target class of wealth profiles. Define
+\[
+\mathcal X_{\mathrm{span}}:=\Imop(A),
+\qquad
+\mathcal X_{\mathrm{size}}:=\{Ah:h\in\mathcal K\},
+\qquad
+\mathcal X_{\mathrm{exec}}(B):=\{Ah:h\in\mathcal K,\; C(h)\le B\}.
+\]
+We say that the market is span-complete on $\mathcal G$ if $G-W^0\in\mathcal X_{\mathrm{span}}$ for every $G\in\mathcal G$, size-feasible complete on $\mathcal G$ if $G-W^0\in\mathcal X_{\mathrm{size}}$ for every $G\in\mathcal G$, and cost-feasible complete at budget $B$ on $\mathcal G$ if $G-W^0\in\mathcal X_{\mathrm{exec}}(B)$ for every $G\in\mathcal G$.
+
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item For any $G\in(0,\infty)^N$, exact executable hedging of $G$ is possible if and only if
+    \[
+    G-W^0\in\mathcal X_{\mathrm{exec}}(B).
+    \]
+    \item One always has the hierarchy
+    \[
+    \mathcal X_{\mathrm{exec}}(B)\subseteq \mathcal X_{\mathrm{size}}\subseteq \mathcal X_{\mathrm{span}},
+    \]
+    and hence
+    \[
+    \text{cost-feasible complete}\implies\text{size-feasible complete}\implies\text{span-complete}.
+    \]
+    \item Both converse implications can fail, even when $A$ has full row rank.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) is immediate from the definition of $\mathcal X_{\mathrm{exec}}(B)$: exact executable hedging means that there exists $h\in\mathcal K$ with $C(h)\le B$ and $W^0+Ah=G$, equivalently $G-W^0\in\mathcal X_{\mathrm{exec}}(B)$.
+
+Part (b) follows directly from the inclusions in the definitions.
+
+For the first failure in part (c), take $A=I_N$, $\mathcal K=[0,1]^N$, and $\mathcal G=W^0+[0,\infty)^N$. Then $\mathcal X_{\mathrm{span}}=\R^N$ so the market is span-complete on $\mathcal G$, but $2e_1\notin[0,1]^N=\mathcal X_{\mathrm{size}}$, so it is not size-feasible complete.
+
+For the second failure, again take $A=I_N$, $\mathcal K=[0,\infty)^N$, and $C(h)=\sum_{k=1}^N h_k$. Then the market is size-feasible complete on $\mathcal G=W^0+[0,\infty)^N$, but if $G=W^0+(B+1)e_1$, then $G-W^0\in\mathcal X_{\mathrm{size}}$ while $G-W^0\notin\mathcal X_{\mathrm{exec}}(B)$.
+\end{proof}
+
+\begin{remark}
+Theorem~4 is structural rather than deep, but it isolates an important practical point: a market may be complete in the algebraic sense and still fail to admit an exact hedge because the required size is unavailable or because the cost of executing the hedge exceeds the available budget. In betting and exchange markets this is often the main obstruction.
+\end{remark}
+
+\subsection*{Theorem 5: finite-horizon dynamic re-hedging Bellman theorem}
+
+\begin{theorem}[Finite-horizon dynamic re-hedging Bellman theorem]
+Fix a horizon $T\in\mathbb N$ and a finite terminal state space $\Omega=\{1,\dots,N\}$ with probabilities $p_i>0$, $\sum_i p_i=1$. Fix a positive floor $\underline\varepsilon>0$ and let
+\[
+\mathcal W:=[\underline\varepsilon,\infty)^N.
+\]
+For each date $t=0,\dots,T-1$, let $E_t$ be a finite set of observable market/liquidity states, with Markov kernel $P_t(\xi,\xi')$ from $E_t$ to $E_{t+1}$. Assume that for each $t$ and $\xi\in E_t$:
+\begin{enumerate}[label=(\roman*)]
+    \item $\mathcal K_t(\xi)\subset\R^{m_t}$ is a nonempty compact convex action set containing $0$;
+    \item $A_t(\xi)\in\R^{N\times m_t}$ is the available payoff matrix;
+    \item $\kappa_t(\cdot;\xi):\mathcal K_t(\xi)\to[0,\infty)^N$ is continuous and componentwise convex;
+    \item the self-financing wealth update is
+    \[
+    \Gamma_t(W,\xi,h):=W+A_t(\xi)h-\kappa_t(h;\xi),
+    \]
+    where subtraction is componentwise;
+    \item the feasible correspondence
+    \[
+    \mathcal H_t(W,\xi):=\{h\in\mathcal K_t(\xi):\Gamma_t(W,\xi,h)\in\mathcal W\}
+    \]
+    is nonempty for every $(W,\xi)\in\mathcal W\times E_t$.
+\end{enumerate}
+Let $U:[\underline\varepsilon,\infty)\to\R$ be continuous, increasing, and concave, and define
+\[
+V_T(W,\xi):=\sum_{i=1}^N p_iU(W_i),
+\qquad (W,\xi)\in\mathcal W\times E_T.
+\]
+For $t=T-1,\dots,0$ define recursively
+\[
+V_t(W,\xi):=
+\max_{h\in\mathcal H_t(W,\xi)}
+\sum_{\xi'\in E_{t+1}}P_t(\xi,\xi')
+V_{t+1}(\Gamma_t(W,\xi,h),\xi').
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item (Bellman principle) $V_t(W,\xi)$ equals the supremum of conditional expected terminal utility over all admissible policies from time $t$ onward.
+    \item (Existence of optimal Markov policies) For every $(W,\xi)$ the argmax set is nonempty and compact, and there exists an optimal Markov policy
+    \[
+    h_t^*=\phi_t^*(W_t,\xi_t),\qquad t=0,\dots,T-1.
+    \]
+    \item (Shape of the value function) For each $t$ and $\xi\in E_t$, the map $W\mapsto V_t(W,\xi)$ is finite-valued, continuous, increasing, and concave on $\mathcal W$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We proceed by backward induction. At time $T$, the claims are immediate from the properties of $U$.
+
+Fix $t<T$ and assume the conclusions hold for $V_{t+1}(\cdot,\xi')$ for every $\xi'\in E_{t+1}$. Define the stage objective
+\[
+G_t(W,\xi,h):=\sum_{\xi'\in E_{t+1}}P_t(\xi,\xi')V_{t+1}(\Gamma_t(W,\xi,h),\xi').
+\]
+Because $\Gamma_t$ is continuous in $(W,h)$ and each $V_{t+1}(\cdot,\xi')$ is continuous, $G_t$ is continuous on the graph of $\mathcal H_t$. Since $\mathcal K_t(\xi)$ is compact and $\mathcal W$ is closed, the graph of $\mathcal H_t(\cdot,\xi)$ is closed; thus $\mathcal H_t(W,\xi)$ is compact. By nonemptiness, the maximum defining $V_t$ is attained, and the argmax set is compact.
+
+To prove continuity of $V_t(\cdot,\xi)$, apply Berge's maximum theorem to the compact-valued feasible correspondence and continuous objective $G_t$. This also yields measurable selectors because $E_t$ is finite.
+
+Next, let $W,\widetilde W\in\mathcal W$ with $\widetilde W\ge W$ coordinatewise. If $h\in\mathcal H_t(W,\xi)$, then $\Gamma_t(\widetilde W,\xi,h)\ge \Gamma_t(W,\xi,h)$, so $h\in\mathcal H_t(\widetilde W,\xi)$ and, since each $V_{t+1}(\cdot,\xi')$ is increasing,
+\[
+G_t(\widetilde W,\xi,h)\ge G_t(W,\xi,h).
+\]
+Taking suprema shows $V_t(\widetilde W,\xi)\ge V_t(W,\xi)$.
+
+For concavity, fix $W^{(1)},W^{(2)}\in\mathcal W$ and $\theta\in[0,1]$, and write $W^{\theta}=\theta W^{(1)}+(1-\theta)W^{(2)}$. Let $h^{(j)}\in\mathcal H_t(W^{(j)},\xi)$ be optimal for $j=1,2$, and put $h^{\theta}=\theta h^{(1)}+(1-\theta)h^{(2)}\in\mathcal K_t(\xi)$. By componentwise convexity of $\kappa_t$,
+\[
+\Gamma_t(W^{\theta},\xi,h^{\theta})
+\ge
+\theta\Gamma_t(W^{(1)},\xi,h^{(1)})+(1-\theta)\Gamma_t(W^{(2)},\xi,h^{(2)})\in\mathcal W.
+\]
+Hence $h^{\theta}\in\mathcal H_t(W^{\theta},\xi)$. Since each $V_{t+1}(\cdot,\xi')$ is increasing and concave,
+\begin{align*}
+V_t(W^{\theta},\xi)
+&\ge G_t(W^{\theta},\xi,h^{\theta})\\
+&\ge \theta G_t(W^{(1)},\xi,h^{(1)})+(1-\theta)G_t(W^{(2)},\xi,h^{(2)})\\
+&=\theta V_t(W^{(1)},\xi)+(1-\theta)V_t(W^{(2)},\xi).
+\end{align*}
+Thus $V_t(\cdot,\xi)$ is concave.
+
+The Bellman principle is standard: any admissible policy from time $t$ onward chooses a first-period action $h\in\mathcal H_t(W,\xi)$ and then follows an admissible continuation policy from the successor state; the induction hypothesis shows the continuation value is bounded above by $V_{t+1}$, and equality is attained by choosing a maximizing selector at each date.
+\end{proof}
+
+\begin{remark}
+Theorem~5 is intentionally stated on the invariant domain $\mathcal W=[\underline\varepsilon,\infty)^N$ so that the feasible correspondence is compact-valued and Berge's theorem applies cleanly. This is the right level of rigor for a first-pass dynamic theorem. It also makes the modeling choice explicit: current execution cost is deducted from the current cash account and therefore reduces all terminal states componentwise through the vector $\kappa_t(h;\xi)$. The scalar special case $\kappa_t(h;\xi)=C_t(h;\xi)\1$ is included.
+\end{remark}
+
+\subsection*{Theorem 6: corrected negative-standalone-expected-value insurance criterion}
+
+\begin{theorem}[Negative-standalone-expected-value insurance criterion in the budgeted static model]
+Assume the setting of Theorem~3. Fix an instrument $k$ that is long-only near zero, with finite linear marginal entry cost
+\[
+q_k:=c_k'(0+).
+\]
+Write its payoff vector as $Y^{(k)}=(A_{1k},\dots,A_{Nk})$. Define
+\[
+\EV_k:=\sum_{i=1}^N p_iY_i^{(k)}-q_k
+\]
+and
+\[
+\MU_k^*:=\sum_{i=1}^N p_iU'(W_i^*)Y_i^{(k)}-\lambda q_k
+= M_k^*-\lambda q_k,
+\]
+where $\lambda>0$ is the multiplier from Theorem~2 and $M_k^*$ is the quantity from Theorem~3.
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item If $h_k^*=0$, then necessarily
+    \[
+    \MU_k^*\le 0,
+    \qquad\text{i.e.}\qquad
+    \sum_{i=1}^N p_iU'(W_i^*)Y_i^{(k)}\le \lambda q_k.
+    \]
+    \item If
+    \[
+    \sum_{i=1}^N p_iU'(W_i^*)Y_i^{(k)}>\lambda q_k,
+    \]
+    then zero holding of instrument $k$ cannot be optimal.
+    \item There exist finite-state data for which $\EV_k<0$ but $\MU_k^*>0$. Hence an instrument with negative standalone expected net return can still be utility-improving at the optimum because it pays in states where marginal utility is high.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) is exactly the $h_k^*=0$ case of Theorem~3 with $q_k=c_k'(0+)$. Part (b) is the contrapositive: if the strict reverse inequality holds, then $h_k^*=0$ is incompatible with Theorem~3.
+
+For part (c), consider a two-state example with
+\[
+p_1=p_2=\frac12,
+\qquad
+U(x)=\log x,
+\qquad
+W^*=(1,100).
+\]
+Choose state prices and budget so that $W^*$ is the complete-market log-optimal profile from Theorem~1 with multiplier $\lambda=1/10$. For example,
+\[
+q_1=\frac{p_1}{\lambda W_1^*}=5,
+\qquad
+q_2=\frac{p_2}{\lambda W_2^*}=0.05,
+\qquad
+B+q\cdot W^0=\frac{1}{\lambda}=10.
+\]
+Now add an instrument $k$ with payoff vector
+\[
+Y^{(k)}=(0.9,0)
+\qquad\text{and marginal cost}\qquad q_k=0.5.
+\]
+Its standalone expected net return is
+\[
+\EV_k=\frac12(0.9)+\frac12(0)-0.5=-0.05<0.
+\]
+But its marginal utility criterion is
+\[
+\sum_{i=1}^2 p_iU'(W_i^*)Y_i^{(k)}
+=\frac12\cdot 1\cdot 0.9 + \frac12\cdot 0.01\cdot 0
+=0.45,
+\]
+while
+\[
+\lambda q_k=\frac{1}{10}\cdot 0.5=0.05.
+\]
+Thus $\MU_k^*=0.45-0.05=0.40>0$ even though $\EV_k<0$.
+\end{proof}
+
+\section{Consequences, formulas, and model specializations}
+
+\subsection{Log and CRRA formulas in the complete benchmark}
+
+Theorem~1 yields immediate closed forms whenever $(U')^{-1}$ is explicit. For logarithmic utility,
+\[
+W_i^*=\frac{p_i}{\lambda q_i},
+\qquad
+\lambda=\frac{1}{B+\sum_i q_iW_i^0}.
+\]
+For CRRA utility $U(x)=x^{1-\gamma}/(1-\gamma)$ with $\gamma>0$, $\gamma\neq 1$,
+\[
+W_i^*=\left(\frac{p_i}{\lambda q_i}\right)^{1/\gamma},
+\]
+with $\lambda$ determined by the budget equation. These formulas are standard in complete markets, but the value of the present framework is that they now apply directly to \emph{re-hedging from an existing endowment}. That is the precise mathematical content of treating the old ticket book as current priced wealth.
+
+\subsection{Exact floors and exact flattening}
+
+If the market is complete and the objective is not utility maximization but exact floor protection, the same statewise viewpoint still pays off. For a desired floor $m>0$, the least-cost floor hedge is simply
+\[
+\phi_i^*=(m-W_i^0)_+,
+\qquad
+\text{with cost}\qquad
+\sum_{i=1}^N q_i(m-W_i^0)_+.
+\]
+Likewise, exact flattening to a constant $K$ costs
+\[
+\sum_{i=1}^N q_i(K-W_i^0),
+\]
+whenever this quantity is feasible and the relevant constant profile lies in the attainable set.
+
+\subsection{Order books and tranche costs}
+
+A finite order-book ladder fits directly into Theorems~2--4. If the first $a_{k,1}$ units of instrument $k$ cost $p_{k,1}$ per unit, the next $a_{k,2}$ units cost $p_{k,2}$, and so on, then the cost function is the piecewise-linear convex map
+\[
+c_k(x)=p_{k,1}\min\{x,a_{k,1}\}
++p_{k,2}\min\{(x-a_{k,1})_+,a_{k,2}\}+\cdots,
+\qquad x\ge 0.
+\]
+The one-sided derivatives $c_k'(0+)$ and $c_k'(u_k-)$ appearing in Theorem~3 are then exactly the marginal ladder prices at the bottom and top of the book.
+
+\subsection{Why Theorem 6 must be stated in the budgeted model}
+
+It is worth emphasizing the correction embodied in Theorem~6. In the budgeted static model, the correct marginal comparison is
+\[
+\sum_{i=1}^N p_iU'(W_i^*)Y_i^{(k)}\quad\text{versus}\quad \lambda q_k,
+\]
+not a statewise wealth subtraction term such as $q_k\sum_i p_iU'(W_i^*)$. The latter arises in a different model, namely a self-financing wealth update that deducts current cost directly from the cash account. The present theorem is written to match the static framework of Theorems~2--3 exactly.
+
+\section{Algorithms}
+
+This section records algorithms suggested by the six theorems. They are intended as research-grade templates rather than polished production software.
+
+\subsection*{Algorithm A: complete-market re-hedging}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Compute current priced wealth
+    \[
+    W_{\mathrm{budget}}:=B+\sum_{i=1}^N q_iW_i^0.
+    \]
+    \item Solve the scalar equation
+    \[
+    \sum_{i=1}^N q_i(U')^{-1}\!\left(\lambda\frac{q_i}{p_i}\right)=W_{\mathrm{budget}}
+    \]
+    for $\lambda>0$ by bisection or Newton.
+    \item Output
+    \[
+    W_i^*=(U')^{-1}\!\left(\lambda\frac{q_i}{p_i}\right),
+    \qquad i=1,\dots,N.
+    \]
+    \item If desired, reconstruct hedge holdings by solving the replication system for $W^*-W^0$.
+\end{enumerate}
+
+\subsection*{Algorithm B: static execution-constrained hedging}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Encode the current market as payoff matrix $A$, cost functional $C$, and budget $B$.
+    \item Solve the static problem \eqref{eq:static-primal} using a convex solver or a custom active-set routine.
+    \item Use Theorem~2 to extract a shadow multiplier $\lambda$ and a supporting state-price vector $\tilde q$.
+    \item Use Theorem~3 to identify active coordinates: retain instruments for which the marginal utility-weighted value is near the relevant threshold and prune those that are strictly subthreshold.
+    \item Re-solve on the reduced support if a sparse hedge representation is desired.
+\end{enumerate}
+
+\subsection*{Algorithm C: executable-depth audit}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Specify the target wealth profile $G$ to be replicated, protected, or approximately attained.
+    \item Check span feasibility: solve $Ah=G-W^0$ without execution constraints.
+    \item Check size feasibility: solve the same system with $h\in\mathcal K$.
+    \item Check cost feasibility: verify whether some such $h$ also satisfies $C(h)\le B$.
+    \item Report whether failure is due to span, size, or cost. This is the practical content of Theorem~4.
+\end{enumerate}
+
+\subsection*{Algorithm D: finite-horizon dynamic re-hedging}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Choose an invariant positive floor $\underline\varepsilon$ and discretize the relevant wealth-profile domain if numerical dynamic programming is required.
+    \item For each market state $\xi\in E_t$, construct $A_t(\xi)$, $\kappa_t(\cdot;\xi)$, and the feasible correspondence $\mathcal H_t$.
+    \item Initialize
+    \[
+    V_T(W,\xi)=\sum_i p_iU(W_i).
+    \]
+    \item Backward-induct using Theorem~5:
+    \[
+    V_t(W,\xi)=\max_{h\in\mathcal H_t(W,\xi)}\sum_{\xi'}P_t(\xi,\xi')V_{t+1}(\Gamma_t(W,\xi,h),\xi').
+    \]
+    \item Extract maximizing selectors $\phi_t^*$ and simulate the resulting policy.
+    \item In applications with large state spaces, replace the exact backward recursion by a receding-horizon approximation and re-optimize after each line move.
+\end{enumerate}
+
+\section{Useful notes and cautions}
+
+\begin{remark}[What the framework genuinely simplifies]
+The framework most simplifies problems that can be reduced to choosing terminal wealth by state or to deciding which coordinates should be active. That includes complete-market formulas, floor protection, exact flattening, support selection, and many finite-state insurance overlays. It does \emph{not} automatically turn fully frictional dynamic hedging into closed form. In the hardest cases its value is structural: it cleanly separates state-space geometry, execution costs, and preference-based selection.
+\end{remark}
+
+\begin{remark}[The role of negative-EV hedges]
+Theorem~6 should not be read as saying that every negative-EV instrument is attractive. It says the sign of raw expected net return is not the right criterion. The correct criterion is marginal utility-weighted payoff relative to the shadow marginal cost. In low-wealth states, utility curvature can overwhelm poor standalone expectation.
+\end{remark}
+
+\begin{remark}[A dynamic link back to the static theory]
+At each date and market state in Theorem~5, the inner maximization is a one-period static hedge problem with continuation utility $V_{t+1}(\cdot,\xi')$ in place of the original terminal utility. Because Theorem~5 preserves continuity, monotonicity, and concavity, the static convex-analytic ideas from Theorems~2--3 can be applied period by period whenever one wants local shadow-price or support information.
+\end{remark}
+
+\section{Open conjectures and next steps}
+
+\begin{conjecture}[Dynamic shadow-price realization]
+In the setting of Theorem~5, under suitable interiority and coercivity hypotheses there exists at each date a dynamic shadow state-price system that supports the optimal policy path period by period, extending Theorem~2 to the Bellman recursion.
+\end{conjecture}
+
+\begin{conjecture}[No-trade regions under line moves and depth costs]
+Under smooth convex execution costs and sufficiently regular market-state dynamics, the dynamic value function from Theorem~5 induces a no-trade or partial-trade region in the current wealth-profile space, analogous to the no-transaction regions of continuous-time transaction-cost models.
+\end{conjecture}
+
+\begin{conjecture}[Eventwise decoupling for independent hedge blocks]
+Suppose the terminal state space factors into independent blocks, the endowment decomposes blockwise, and the available hedge instruments are blockwise. Then under suitable utility and budget hypotheses the optimal hedge support decomposes blockwise, with only a low-dimensional coupling through the global budget multiplier.
+\end{conjecture}
+
+\begin{conjecture}[Ordered-finish thresholds]
+For structured betting markets such as win/place/show and ordered-finish claims, the active-set inequalities of Theorem~3 should admit sharper threshold formulas reflecting the combinatorial payoff structure.
+\end{conjecture}
+
+\section{Conclusion}
+
+The six theorems above provide a coherent finite-state first pass on hedging via wealth profiles and state prices. The complete-market benchmark identifies the canonical target wealth profile. The shadow-price theorem shows how convex execution costs can still be understood through a supporting state-price system. The active-set theorem turns that support into a practical coordinatewise criterion. The liquidity theorem separates span, size, and cost failures. The Bellman theorem gives a rigorous dynamic recursion on an invariant positive domain. The corrected insurance theorem shows how negative standalone expected value and positive marginal hedge value can coexist inside the same static budgeted model.
+
+As a research program, the next step is not more coverage but more depth: a stronger static existence theory, sharper finite-state support formulas for structured markets, and a richer dynamic theory of line moves, shadow prices, and executable depth.
+
+\begin{thebibliography}{99}
+
+\bibitem{CSW2001}
+J.~Cvitani\'c, W.~Schachermayer, and H.~Wang,
+\newblock Utility maximization in incomplete markets with random endowment,
+\newblock \emph{Finance and Stochastics} \textbf{5} (2001), 259--272.
+
+\bibitem{FoellmerLeukert1999}
+H.~F\"ollmer and P.~Leukert,
+\newblock Quantile hedging,
+\newblock \emph{Finance and Stochastics} \textbf{3} (1999), 251--273.
+
+\bibitem{Henderson2009}
+V.~Henderson,
+\newblock Utility indifference pricing---an overview,
+\newblock in \emph{Indifference Pricing: Theory and Applications}, Princeton University Press, 2009, pp.~44--73.
+
+\bibitem{IyengarCover2000}
+G.~Iyengar and T.~M.~Cover,
+\newblock Growth optimal investment in horse race markets with costs,
+\newblock \emph{IEEE Transactions on Information Theory} \textbf{46} (2000), 2675--2683.
+
+\bibitem{KramkovSchachermayer2003}
+D.~Kramkov and W.~Schachermayer,
+\newblock Necessary and sufficient conditions in the problem of optimal investment in incomplete markets,
+\newblock \emph{Annals of Applied Probability} \textbf{13} (2003), 1504--1516.
+
+\bibitem{PennanenPerkkio2018}
+T.~Pennanen and A.-P.~Perkki\"o,
+\newblock Convex duality in illiquid markets,
+\newblock \emph{Finance and Stochastics} \textbf{22} (2018), 997--1020.
+
+\end{thebibliography}
+
+\end{document}

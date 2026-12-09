@@ -1,0 +1,1031 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{bm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\Om}{\Omega}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+
+\title{Kelly Betting on Place, Show, and Win--Place--Show Markets:\\
+Duality, Exact Support Algorithms, Notes, and Open Problems}
+\author{Research note / progress draft}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a unified finite-state log-utility framework for three overlapping-claim horse-racing problems: place-only betting, show-only betting, and joint win--place--show (WPS) betting. The underlying model is an additive Arrow--Debreu claim model rather than the exact self-impact pari-mutuel pool mechanics; each marketed wager is a nonnegative state claim, and the bettor chooses a full-wager portfolio to maximize expected log wealth. Within this model we prove: (i) a general finite-state Kelly duality theorem; (ii) an exact active-support / column-generation theorem with finite termination; (iii) graph and hypergraph dual descriptions for place-only and show-only betting as KL projections onto fractional $b$-matching polytopes; (iv) a layered ordered-hypergraph dual description for WPS; and (v) an exact multiplier-space concave dual whose coordinate derivatives are the Kelly reduced costs, yielding a natural dual coordinate-ascent algorithm. We also record two structural clarifications. First, one multiplier coordinate update is exactly a weighted Itakura--Saito halfspace projection after removing the old claim contribution, giving a corrected-projection interpretation of the dual algorithm in wealth space. Second, for place-only on a proper fixed face, the augmented cyclic balancing equations admit a natural concave face potential; this isolates the remaining global difficulty to boundary attraction and support evolution rather than the interior dynamics of a single face. Along the way we record two useful negative facts: the normalized Kelly dual is not a standard finite-reference Bregman projection problem in the natural $z$-variables, and raw single-constraint projections are ill-posed.
+\end{abstract}
+
+\section{Introduction}
+
+The classical win-only Kelly problem is a chain: mutually exclusive outcomes lead to a total ordering by likelihood-price ratio, a prefix support theorem, and a one-dimensional restricted solve. Place-only, show-only, and joint win--place--show (WPS) markets are qualitatively different. Their claims overlap. Consequently the support problem is no longer scalar, the restricted solve is genuinely nonlinear, and the natural dual polytopes are graph-, hypergraph-, and layered ordered-hypergraph objects rather than simplices.
+
+This note records a coherent body of progress on these problems in a finite-state additive claim model. The model is motivated by horse-racing markets but should be kept conceptually separate from exact self-impact pari-mutuel pool mechanics. In our model, each marketed wager is an Arrow--Debreu-type claim paying a fixed return-per-unit on a specified family of states. The bettor allocates the full bankroll across cash and the marketed claims and maximizes expected log wealth.
+
+The main contributions are as follows.
+\begin{enumerate}[label=(\roman*)]
+    \item A general finite-state duality theorem expressing the Kelly value as a normalized raw-KL minimization over a claim-cap polytope.
+    \item A general exact support-discovery theorem: active-support / column-generation with the natural reduced costs terminates finitely and returns the global optimum.
+    \item Specialization to top-$k$ additive markets (place-only and show-only), where the dual feasible sets are fractional graph / hypergraph $b$-matching polytopes.
+    \item Specialization to WPS, where the dual feasible set becomes a layered cumulative-marginal polytope on ordered top-three states.
+    \item An exact multiplier-space dual coordinate-ascent formulation whose coordinate derivatives coincide with the Kelly pricing oracle.
+    \item A corrected wealth-space projection interpretation of one multiplier coordinate update via the weighted Itakura--Saito / Burg geometry naturally associated with the raw-KL dual.
+    \item For place-only on a proper fixed face, an augmented cyclic balancing viewpoint which shifts the remaining global obstruction from interior fixed-face dynamics to support evolution and pruning.
+    \item Useful notes on what does \emph{not} hold: the exact normalized Kelly dual is not a standard finite-reference Bregman projection in the natural $z$-variables, and raw single-constraint projections are ill-posed whenever a claim support is a proper subset of the state space.
+\end{enumerate}
+
+The paper is written as a self-contained progress document. We prove the theorems already in hand, record exact algorithms that follow from them, and separate conjectural directions from established ones.
+
+\section{General finite-state Kelly theory}
+
+\subsection{The primal problem}
+
+Let $\Om$ be a finite state space, let $p_\omega>0$ with $\sum_{\omega\in\Om}p_\omega=1$, and let
+\[
+ r_a:\Om\to [0,\infty),\qquad a=0,1,\dots,m,
+\]
+be the marketed claims. We assume the cash claim is
+\[
+ r_0(\omega)\equiv 1
+\]
+for every state $\omega$.
+
+A full-wager portfolio is a vector $y=(y_0,\dots,y_m)$ in the simplex
+\[
+\Delta_m:=\left\{y\in [0,\infty)^{m+1}:\sum_{a=0}^m y_a=1\right\}.
+\]
+Its state-wealth profile is
+\[
+W_y(\omega):=\sum_{a=0}^m y_a r_a(\omega).
+\]
+The Kelly value is
+\begin{equation}\label{eq:primal-general}
+V^*:=\sup_{y\in\Delta_m}\sum_{\omega\in\Om}p_\omega\log W_y(\omega).
+\end{equation}
+Because $r_0\equiv 1$, every feasible portfolio has strictly positive state wealth.
+
+\subsection{Exact raw-KL duality}
+
+\begin{theorem}[General finite-state Kelly duality]\label{thm:general-duality}
+Define
+\[
+\cH:=\left\{z\in (0,\infty)^\Om:\inner{z}{r_a}\le 1\ \text{for every }a=0,1,\dots,m\right\},
+\]
+where
+\[
+\inner{z}{r_a}:=\sum_{\omega\in\Om} z_\omega r_a(\omega).
+\]
+Then
+\begin{equation}\label{eq:raw-kl-dual}
+V^*=\inf_{z\in\cH}\sum_{\omega\in\Om}p_\omega\log\frac{p_\omega}{z_\omega}.
+\end{equation}
+Moreover the infimum is attained, and if $y^*$ is primal-optimal and $z^*$ is dual-optimal, then
+\begin{equation}\label{eq:complementary-W}
+ z^*_\omega=\frac{p_\omega}{W_{y^*}(\omega)}
+\end{equation}
+and the complementary-slackness relations
+\begin{equation}\label{eq:compl-general}
+\inner{z^*}{r_a}=1\quad\text{whenever }y_a^*>0,
+\qquad
+\inner{z^*}{r_a}\le 1\quad\text{whenever }y_a^*=0
+\end{equation}
+hold.
+\end{theorem}
+
+\begin{proof}
+Use the variational identity
+\[
+\log x=\inf_{\lambda>0}(\lambda x-1-\log\lambda),\qquad x>0.
+\]
+Multiplying by $p_\omega$ and setting $h_\omega:=p_\omega\lambda_\omega$ gives
+\[
+p_\omega\log x=\inf_{h_\omega>0}\Bigl(h_\omega x-p_\omega+p_\omega\log p_\omega-p_\omega\log h_\omega\Bigr).
+\]
+Summing over states and substituting $x=W_y(\omega)$ yields
+\[
+\sum_\omega p_\omega\log W_y(\omega)
+=
+\inf_{h>0}
+\left[
+\sum_{a=0}^m y_a\inner{h}{r_a}-1+\sum_\omega p_\omega\log p_\omega-\sum_\omega p_\omega\log h_\omega
+\right].
+\]
+The simplex $\Delta_m$ is compact and the displayed expression is affine in $y$ and convex in $h$, so minimax interchange is valid. Therefore
+\[
+V^*
+=
+-1+\sum_\omega p_\omega\log p_\omega
++
+\inf_{h>0}
+\sup_{y\in\Delta_m}
+\left[
+\sum_{a=0}^m y_a\inner{h}{r_a}-\sum_\omega p_\omega\log h_\omega
+\right].
+\]
+Since the supremum over the simplex selects the largest coefficient,
+\[
+\sup_{y\in\Delta_m}\sum_{a=0}^m y_a\inner{h}{r_a}=\max_{0\le a\le m}\inner{h}{r_a}.
+\]
+Introduce a scalar $\beta>0$ and write the dual as
+\[
+V^*=-1+\sum_\omega p_\omega\log p_\omega+
+\inf_{h>0,\,\beta>0}
+\left[\beta-\sum_\omega p_\omega\log h_\omega\right]
+\]
+subject to $\inner{h}{r_a}\le \beta$ for all $a$. Rescale $h=\beta z$. Because $\sum_\omega p_\omega=1$, the objective becomes
+\[
+\beta-\log\beta-\sum_\omega p_\omega\log z_\omega.
+\]
+The constraints become $\inner{z}{r_a}\le 1$ for every $a$, i.e. $z\in \cH$. Minimization in $\beta$ gives the unique minimizer $\beta=1$. Hence
+\[
+V^*=
+\sum_\omega p_\omega\log p_\omega
++
+\inf_{z\in\cH}
+\left[-\sum_\omega p_\omega\log z_\omega\right],
+\]
+which is \eqref{eq:raw-kl-dual}.
+
+Because $r_0\equiv 1$, the cash constraint $\sum_\omega z_\omega\le 1$ is part of $\cH$; thus $\cH$ is bounded. Since the objective is continuous on $\cH$ and blows up when any coordinate tends to $0$, an optimizer exists in $(0,\infty)^\Om$.
+
+The stationarity condition in the minimax derivation gives $h_\omega=p_\omega/W_{y^*}(\omega)$, and since the optimal rescaling has $\beta=1$, one has $z^*=h$, proving \eqref{eq:complementary-W}. The simplex maximization identifies active coordinates: if $y_a^*>0$, then claim $a$ must attain the maximum coefficient, hence $\inner{z^*}{r_a}=1$; if $y_a^*=0$, then $\inner{z^*}{r_a}\le 1$. This yields \eqref{eq:compl-general}.
+\end{proof}
+
+\begin{remark}[Pricing oracle]
+At any feasible dual point $z\in\cH$, the natural reduced cost of claim $a$ is
+\[
+\Delta_a(z):=\inner{z}{r_a}-1.
+\]
+At a dual optimum $z^*$, complementary slackness gives
+\[
+\Delta_a(z^*)=0\ \text{on the primal support},
+\qquad
+\Delta_a(z^*)\le 0\ \text{off the support}.
+\]
+\end{remark}
+
+\subsection{Exact active-support theorem}
+
+\begin{theorem}[Exact active-support / column-generation]\label{thm:active-support-general}
+Let $A\subseteq\{1,\dots,m\}$ be a set of noncash claims, and consider the restricted primal problem in which $y_a=0$ for $a\notin A$ while cash remains available. Let $y^{(A)}$ be its unique optimizer and let $z^{(A)}$ be the corresponding restricted dual optimizer. Define the restricted reduced costs
+\[
+\Delta_b(A):=\inner{z^{(A)}}{r_b}-1,
+\qquad b\notin A.
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item If $\Delta_b(A)\le 0$ for every $b\notin A$, then $y^{(A)}$ is globally optimal for the full problem.
+    \item If $\Delta_b(A)>0$ for some $b\notin A$, then enlarging the support by adding $b$ strictly increases the optimal value.
+    \item The following algorithm terminates in finitely many support changes and returns a global optimum:
+    \begin{quote}
+        start from any $A$; solve the restricted problem; compute all $\Delta_b(A)$; if none is positive, stop; otherwise add one or more violated claims; re-solve; prune any claim whose new optimal weight is zero; repeat.
+    \end{quote}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The KKT conditions for the restricted problem are exactly the global KKT conditions for the full problem once all inactive claims satisfy $\inner{z^{(A)}}{r_b}\le 1$. Hence the restricted optimum is global.
+
+(b) Let $b\notin A$ with $\Delta_b(A)>0$. Move an infinitesimal mass $\varepsilon>0$ from cash to claim $b$. Because cash is claim $0$ with $r_0\equiv 1$, the directional derivative of the objective at the restricted optimum equals
+\[
+\sum_\omega z^{(A)}_\omega\bigl(r_b(\omega)-r_0(\omega)\bigr)
+=
+\inner{z^{(A)}}{r_b}-1
+=
+\Delta_b(A)>0.
+\]
+Thus the enlarged restricted problem has strictly larger optimal value.
+
+(c) Every successful support enlargement raises the optimal value strictly by part (b). Because there are only finitely many claim subsets and each restricted problem has a unique optimal value, no support can recur. Therefore the procedure terminates after finitely many support changes. At termination, part (a) applies.
+\end{proof}
+
+\section{Top-$k$ additive claim markets}
+
+We now specialize to the additive horse-racing-style models. Throughout this section, the state space consists of unordered winning sets of size $k$.
+
+\begin{definition}[Top-$k$ additive claim model]\label{def:top-k-model}
+Fix $n\ge k\ge 1$ and let
+\[
+\Omega_k:=\{S\subseteq [n]: |S|=k\}.
+\]
+Let $p_S>0$ with $\sum_{S\in\Omega_k}p_S=1$. Each horse $i\in [n]$ carries a marketed claim with price $q_i>0$ and return function
+\[
+ r_i(S):=\frac{\1_{\{i\in S\}}}{q_i},
+ \qquad S\in\Omega_k.
+\]
+The full-wager portfolio is $(y_0,y_1,\dots,y_n)\in\Delta_n$, with state wealth
+\[
+W(S)=y_0+\sum_{i\in S} y_i.
+\]
+Equivalently, writing $x_i=q_i y_i$ and $c=y_0=1-\sum_i x_i$, one has
+\[
+W(S)=c+\sum_{i\in S}\frac{x_i}{q_i}.
+\]
+\end{definition}
+
+\begin{theorem}[Dual polytope for top-$k$ additive markets]\label{thm:top-k-dual}
+For the top-$k$ additive claim model, the Kelly value equals
+\[
+V_k^*=
+\inf_{h\in \cH_k}
+\sum_{S\in\Omega_k} p_S\log\frac{p_S}{h_S},
+\]
+where
+\[
+\cH_k:=
+\left\{h\in (0,\infty)^{\Omega_k}:
+\sum_{S\ni i} h_S\le q_i\ \text{for every }i,
+\quad
+\sum_{S\in\Omega_k} h_S\le 1
+\right\}.
+\]
+At optimality,
+\[
+ h_S^*=\frac{p_S}{W^*(S)},
+\]
+and the complementary-slackness relations are
+\[
+\sum_{S\ni i} h_S^*=q_i\quad\text{if }x_i^*>0,
+\qquad
+\sum_{S\ni i} h_S^*\le q_i\quad\text{if }x_i^*=0,
+\]
+while
+\[
+\sum_{S\in\Omega_k} h_S^*=1\quad\text{if }c^*>0.
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Theorem \ref{thm:general-duality}. Because
+\[
+\inner{h}{r_i}=\frac{1}{q_i}\sum_{S\ni i} h_S,
+\]
+claim constraint $\inner{h}{r_i}\le 1$ is equivalent to $\sum_{S\ni i} h_S\le q_i$. The cash constraint $\inner{h}{r_0}=\sum_S h_S\le 1$ is unchanged. The stated complementary-slackness relations are just Theorem \ref{thm:general-duality} written in these coordinates.
+\end{proof}
+
+\begin{remark}[Necessary budget condition]
+Summing the active horse constraints gives the easy necessary condition
+\[
+\sum_{i=1}^n q_i \le k
+\]
+for the possibility that every horse claim is simultaneously active. This is immediate from
+\[
+\sum_{i=1}^n \sum_{S\ni i} h_S = k\sum_{S\in\Omega_k} h_S \le k.
+\]
+\end{remark}
+
+\section{Place-only betting}\label{sec:place}
+
+Place-only corresponds to $k=2$.
+
+\subsection{Primal and dual}
+
+The state space is the edge set of the complete graph:
+\[
+\Omega_2=\{\{i,j\}:1\le i<j\le n\}.
+\]
+Write $p_{ij}=p_{\{i,j\}}$. In $x$-coordinates the primal is
+\begin{equation}\label{eq:place-primal-x}
+\max\left\{
+\sum_{1\le i<j\le n} p_{ij}\log\left(c+\frac{x_i}{q_i}+\frac{x_j}{q_j}\right):
+ x_i\ge 0,\ c=1-\sum_{i=1}^n x_i\ge 0
+\right\}.
+\end{equation}
+In $y$-coordinates ($y_i=x_i/q_i$), this is
+\begin{equation}\label{eq:place-primal-y}
+\max\left\{
+\sum_{1\le i<j\le n} p_{ij}\log(c+y_i+y_j):
+ y_i\ge 0,\ c=1-\sum_{i=1}^n q_i y_i\ge 0
+\right\}.
+\end{equation}
+
+\begin{corollary}[Place-only dual]\label{cor:place-dual}
+The place-only Kelly value equals
+\[
+V_{\mathrm{P}}^*=
+\inf_{h\in \cH_{\mathrm{P}}}
+\sum_{1\le i<j\le n} p_{ij}\log\frac{p_{ij}}{h_{ij}},
+\]
+where
+\[
+\cH_{\mathrm{P}}:=
+\left\{h\in (0,\infty)^{\Omega_2}:
+\sum_{j\ne i} h_{ij}\le q_i\ \text{for all }i,
+\quad
+\sum_{i<j} h_{ij}\le 1
+\right\}.
+\]
+At optimum,
+\[
+ h_{ij}^* = \frac{p_{ij}}{c^*+y_i^*+y_j^*},
+\]
+and
+\[
+\sum_{j\ne i} h_{ij}^*=q_i\quad\text{if }y_i^*>0,
+\qquad
+\sum_{j\ne i} h_{ij}^*\le q_i\quad\text{if }y_i^*=0.
+\]
+If $c^*>0$, then $\sum_{i<j}h_{ij}^*=1$.
+\end{corollary}
+
+\begin{proof}
+This is Theorem \ref{thm:top-k-dual} with $k=2$.
+\end{proof}
+
+\subsection{KKT system and potentials}
+
+Introduce the vertex potentials
+\[
+\phi_i:=\frac{c}{2}+y_i,
+\qquad i=1,\dots,n.
+\]
+Then
+\[
+W_{ij}=c+y_i+y_j=\phi_i+\phi_j.
+\]
+Inactive horses are exactly the vertices with $\phi_i=c/2$.
+
+\begin{proposition}[Place-only KKT system]\label{prop:place-kkt}
+A feasible pair $(c,y)$ is optimal for \eqref{eq:place-primal-y} if and only if for each horse $i$,
+\begin{equation}\label{eq:place-kkt}
+\sum_{j\ne i}\frac{p_{ij}}{\phi_i+\phi_j}
+\begin{cases}
+= q_i, & y_i>0,\\[1mm]
+\le q_i, & y_i=0,
+\end{cases}
+\end{equation}
+with $\phi_i=c/2+y_i$ and $c=1-\sum_i q_i y_i\ge 0$.
+\end{proposition}
+
+\begin{proof}
+By Corollary \ref{cor:place-dual}, optimality is equivalent to the dual equalities and inequalities
+\[
+\sum_{j\ne i}h_{ij}
+\begin{cases}
+=q_i,& y_i>0,\\
+\le q_i,& y_i=0,
+\end{cases}
+\]
+where $h_{ij}=p_{ij}/W_{ij}=p_{ij}/(\phi_i+\phi_j)$.
+\end{proof}
+
+\subsection{Exact support algorithm}
+
+\begin{algorithm}[Place-only active-support algorithm]\label{alg:place-support}
+Maintain an active set $A\subseteq[n]$ of horses. Set $y_i=0$ for $i\notin A$ and solve the restricted problem
+\[
+\max\left\{
+\sum_{i<j} p_{ij}\log(c+y_i+y_j):
+ y_i\ge 0\ (i\in A),\ y_i=0\ (i\notin A),\ c=1-\sum_{i\in A} q_i y_i\ge 0
+\right\}.
+\]
+Let $h^{(A)}_{ij}=p_{ij}/(c^{(A)}+y_i^{(A)}+y_j^{(A)})$. For each inactive horse $\ell\notin A$, define the violation
+\[
+\Delta_\ell(A):=\sum_{j\ne \ell} h_{\ell j}^{(A)}-q_\ell.
+\]
+If all violations are nonpositive, stop. Otherwise add one or more violated horses, re-solve, and prune any horse whose new optimal stake is zero.
+\end{algorithm}
+
+\begin{corollary}[Correctness and finite termination]\label{cor:place-support}
+Algorithm \ref{alg:place-support} terminates after finitely many support changes and returns the global place-only optimum.
+\end{corollary}
+
+\begin{proof}
+This is Theorem \ref{thm:active-support-general} specialized to the horse claims $r_i(\{a,b\})=\1_{\{i\in\{a,b\}\}}/q_i$.
+\end{proof}
+
+\begin{remark}[Restricted solve]
+For a fixed active set $A$ with $|A|=m$, the restricted place-only problem is a strictly concave maximization in $m+1$ variables. Newton's method with line search is the natural practical inner solver. The support theorem solves the global support-discovery problem exactly, but it does not remove the need for this genuinely nonlinear restricted solve.
+\end{remark}
+
+\begin{remark}[Augmented fixed-face balancing]\label{rem:place-fixed-face}
+Fix a proper active set $A\subsetneq [n]$. Write
+\[
+b_i:=\sum_{j\notin A} p_{ij},
+\qquad
+p_{00}:=\sum_{\substack{i<j\\ i,j\notin A}} p_{ij},
+\qquad
+Q_A:=\sum_{i\in A} q_i.
+\]
+Introduce augmented coordinates
+\[
+\alpha:=\frac{c}{2},
+\qquad
+\phi_i:=\alpha+y_i \quad (i\in A),
+\]
+and define on
+\[
+D_A:=\{(\alpha,\phi_A):\alpha>0,\ \phi_i>\alpha\ \forall i\in A\}
+\]
+the concave face potential
+\[
+\Psi_A(\alpha,\phi_A):=
+\sum_{\substack{i<j\\ i,j\in A}} p_{ij}\log(\phi_i+\phi_j)
++\sum_{i\in A} b_i\log(\phi_i+\alpha)
++p_{00}\log(2\alpha)
+-(2-Q_A)\alpha-\sum_{i\in A} q_i\phi_i.
+\]
+Then the scalar balancing equations on face $A$ are exactly the coordinatewise stationarity equations for $\Psi_A$:
+\[
+\partial_{\phi_i}\Psi_A=
+\sum_{\substack{j\in A\\ j\neq i}}\frac{p_{ij}}{\phi_i+\phi_j}
++\frac{b_i}{\phi_i+\alpha}-q_i,
+\qquad
+\partial_{\alpha}\Psi_A=
+\sum_{i\in A}\frac{b_i}{\phi_i+\alpha}+\frac{p_{00}}{\alpha}-(2-Q_A).
+\]
+A detailed proof recorded in the companion notes shows that if $\Psi_A$ has a unique interior maximizer and the initial level lies strictly above the boundary level of the face, then the cyclic augmented balancing map converges globally on that face. This shifts the remaining place-only difficulty from fixed-face dynamics to support evolution / pruning.
+\end{remark}
+
+\section{Show-only betting}\label{sec:show}
+
+Show-only corresponds to $k=3$.
+
+\subsection{Primal and dual}
+
+The state space is the complete $3$-uniform hypergraph
+\[
+\Omega_3=\{S\subseteq [n]: |S|=3\}.
+\]
+Write $p_{ijk}=p_{\{i,j,k\}}$. The primal in $y$-coordinates is
+\begin{equation}\label{eq:show-primal-y}
+\max\left\{
+\sum_{\{i,j,k\}\in\Omega_3} p_{ijk}\log(c+y_i+y_j+y_k):
+ y_i\ge 0,\ c=1-\sum_{i=1}^n q_i y_i\ge 0
+\right\}.
+\end{equation}
+
+\begin{corollary}[Show-only dual]\label{cor:show-dual}
+The show-only Kelly value equals
+\[
+V_{\mathrm{S}}^*=
+\inf_{h\in \cH_{\mathrm{S}}}
+\sum_{\{i,j,k\}\in\Omega_3} p_{ijk}\log\frac{p_{ijk}}{h_{ijk}},
+\]
+where
+\[
+\cH_{\mathrm{S}}:=
+\left\{h\in (0,\infty)^{\Omega_3}:
+\sum_{\{j,k\}:\,i\notin\{j,k\}} h_{ijk}\le q_i\ \text{for all }i,
+\quad
+\sum_{\{i,j,k\}\in\Omega_3} h_{ijk}\le 1
+\right\}.
+\]
+Equivalently,
+\[
+\sum_{S\ni i} h_S\le q_i\quad\text{for all }i,
+\qquad
+\sum_S h_S\le 1.
+\]
+At optimum,
+\[
+ h_S^*=\frac{p_S}{c^*+\sum_{i\in S} y_i^*},
+\]
+and
+\[
+\sum_{S\ni i} h_S^*=q_i\quad\text{if }y_i^*>0,
+\qquad
+\sum_{S\ni i} h_S^*\le q_i\quad\text{if }y_i^*=0.
+\]
+\end{corollary}
+
+\begin{proof}
+This is again Theorem \ref{thm:top-k-dual}, now with $k=3$.
+\end{proof}
+
+\subsection{Exact support algorithm}
+
+\begin{algorithm}[Show-only active-support algorithm]\label{alg:show-support}
+Maintain an active horse set $A\subseteq[n]$, solve the restricted show-only problem with $y_i=0$ outside $A$, compute the restricted dual
+\[
+ h_S^{(A)}=\frac{p_S}{c^{(A)}+\sum_{i\in S} y_i^{(A)}},
+\]
+and for each inactive horse $\ell\notin A$ evaluate
+\[
+\Delta_\ell(A):=\sum_{S\ni \ell} h_S^{(A)}-q_\ell.
+\]
+Add violated horses, re-solve, prune zero-weight horses, and stop when all violations are nonpositive.
+\end{algorithm}
+
+\begin{corollary}[Correctness and finite termination]\label{cor:show-support}
+Algorithm \ref{alg:show-support} terminates after finitely many support changes and returns the global show-only optimum.
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem \ref{thm:active-support-general} specialized to the $3$-uniform claims.
+\end{proof}
+
+\begin{remark}
+Everything proved for place-only at the support-discovery level transfers verbatim to show-only. What worsens is the restricted-solve cost: the state count rises from $\binom{n}{2}$ to $\binom{n}{3}$.
+\end{remark}
+
+\section{Win--place--show (WPS)}\label{sec:wps}
+
+The WPS problem is a layered ordered-hypergraph model rather than a plain top-$k$ model.
+
+\subsection{Primal formulation}
+
+The state space is the set of ordered triples of distinct horses,
+\[
+\Omega_{\mathrm{WPS}}:=\{(i,j,\ell): i,j,\ell\in [n]\ \text{distinct}\}.
+\]
+We write $p_{ij\ell}>0$ with $\sum p_{ij\ell}=1$.
+
+For each horse $i$ there are three marketed claims:
+\begin{align*}
+ r_i^{W}(a,b,c)&:=\frac{\1_{\{a=i\}}}{q_i^{W}},\\
+ r_i^{P}(a,b,c)&:=\frac{\1_{\{a=i\text{ or }b=i\}}}{q_i^{P}},\\
+ r_i^{S}(a,b,c)&:=\frac{\1_{\{a=i\text{ or }b=i\text{ or }c=i\}}}{q_i^{S}}.
+\end{align*}
+With cash $c$ and return-per-unit variables
+\[
+ y_i^{W}=x_i^{W}/q_i^{W},\qquad y_i^{P}=x_i^{P}/q_i^{P},\qquad y_i^{S}=x_i^{S}/q_i^{S},
+\]
+the state wealth is
+\begin{equation}\label{eq:wps-wealth}
+W_{ij\ell}=c+y_i^W+y_i^P+y_j^P+y_i^S+y_j^S+y_\ell^S,
+\end{equation}
+subject to the budget identity
+\[
+ c+
+\sum_{i=1}^n \bigl(q_i^W y_i^W+q_i^P y_i^P+q_i^S y_i^S\bigr)=1,
+\qquad c\ge 0,
+\qquad y_i^W,y_i^P,y_i^S\ge 0.
+\]
+
+\subsection{Dual polytope}
+
+\begin{theorem}[WPS dual as a layered cumulative-marginal polytope]\label{thm:wps-dual}
+The WPS Kelly value equals
+\[
+V_{\mathrm{WPS}}^*=
+\inf_{h\in \cH_{\mathrm{WPS}}}
+\sum_{(i,j,\ell)\in\Omega_{\mathrm{WPS}}} p_{ij\ell}\log\frac{p_{ij\ell}}{h_{ij\ell}},
+\]
+where $\cH_{\mathrm{WPS}}$ consists of all positive arrays $h=(h_{ij\ell})$ satisfying
+\begin{align*}
+ m_i^{(1)} &:= \sum_{j,\ell\ne i} h_{ij\ell} \le q_i^W,\\
+ m_i^{(1)}+m_i^{(2)} &:= \sum_{j,\ell\ne i} h_{ij\ell}+\sum_{j,\ell\ne i} h_{ji\ell} \le q_i^P,\\
+ m_i^{(1)}+m_i^{(2)}+m_i^{(3)} &:= \sum_{j,\ell\ne i} h_{ij\ell}+\sum_{j,\ell\ne i} h_{ji\ell}+\sum_{j,\ell\ne i} h_{j\ell i} \le q_i^S,\\
+ \sum_{(i,j,\ell)\in\Omega_{\mathrm{WPS}}} h_{ij\ell} &\le 1.
+\end{align*}
+At optimality,
+\[
+ h_{ij\ell}^*=\frac{p_{ij\ell}}{W_{ij\ell}^*},
+\]
+and complementary slackness holds claim by claim:
+\begin{align*}
+ m_i^{(1)}=q_i^W &\quad\text{if }x_i^{W*}>0,\\
+ m_i^{(1)}+m_i^{(2)}=q_i^P &\quad\text{if }x_i^{P*}>0,\\
+ m_i^{(1)}+m_i^{(2)}+m_i^{(3)}=q_i^S &\quad\text{if }x_i^{S*}>0,
+\end{align*}
+with the corresponding weak inequalities when the claim is inactive. If $c^*>0$, then $\sum h^*=1$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem \ref{thm:general-duality} to the claim family
+\[
+\{r_0\}\cup \{r_i^{W}:1\le i\le n\}\cup\{r_i^{P}:1\le i\le n\}\cup\{r_i^{S}:1\le i\le n\}.
+\]
+The win, place, and show constraints become the three displayed cumulative-marginal inequalities by direct calculation of $\inner{h}{r_i^W}$, $\inner{h}{r_i^P}$, and $\inner{h}{r_i^S}$.
+\end{proof}
+
+\subsection{Exact support algorithm on claims}
+
+\begin{algorithm}[WPS active-support algorithm]\label{alg:wps-support}
+Maintain an active claim family consisting of selected win, place, and show claims, together with cash. Solve the restricted primal problem with all other claim weights fixed at zero. Form the restricted dual
+\[
+ h_{ij\ell}^{(A)}=\frac{p_{ij\ell}}{W_{ij\ell}^{(A)}}.
+\]
+Price every inactive claim by its reduced cost:
+\begin{align*}
+\Delta_i^W(A)&:=\frac{m_i^{(1)}}{q_i^W}-1,\\
+\Delta_i^P(A)&:=\frac{m_i^{(1)}+m_i^{(2)}}{q_i^P}-1,\\
+\Delta_i^S(A)&:=\frac{m_i^{(1)}+m_i^{(2)}+m_i^{(3)}}{q_i^S}-1.
+\end{align*}
+Add any positively violated claim, re-solve, prune zero-weight claims, and stop when all reduced costs are nonpositive.
+\end{algorithm}
+
+\begin{corollary}[Correctness and finite termination]\label{cor:wps-support}
+Algorithm \ref{alg:wps-support} terminates after finitely many support changes and returns the global WPS optimum.
+\end{corollary}
+
+\begin{proof}
+This is Theorem \ref{thm:active-support-general} applied to the WPS claim family.
+\end{proof}
+
+\begin{remark}[Layered structure]
+The key extra complexity in WPS is not only the larger state space; it is that support is claim-level rather than horse-level. A horse may be active in show but inactive in place and win, or active in show and place but inactive in win. The active-support theorem handles this exactly, but a closed combinatorial classification of feasible optimal support patterns remains open.
+\end{remark}
+
+\section{Dual multiplier formulation and coordinate-ascent algorithms}\label{sec:multiplier}
+
+The normalized raw-KL dual \eqref{eq:raw-kl-dual} is exact, but it is not a standard Bregman projection problem in the natural $z$-variables. The correct dual algorithmic object is instead the multiplier-space concave maximization obtained by dualizing the claim-cap inequalities.
+
+\subsection{Multiplier dual}
+
+\begin{theorem}[Concave multiplier dual]\label{thm:multiplier-dual}
+Let
+\[
+F(z):=\sum_{\omega\in\Om}p_\omega\log\frac{p_\omega}{z_\omega},
+\qquad
+\cH=\{z>0:\inner{z}{r_a}\le 1\ \forall a\}.
+\]
+Then
+\[
+\inf_{z\in\cH}F(z)=\sup\left\{G(\mu):\mu\in [0,\infty)^{m+1},\ W_\mu(\omega)>0\ \forall\omega\right\},
+\]
+where
+\[
+W_\mu(\omega):=\sum_{a=0}^m \mu_a r_a(\omega)
+\]
+and
+\begin{equation}\label{eq:Gmu}
+G(\mu):=1-\sum_{a=0}^m \mu_a+\sum_{\omega\in\Om} p_\omega\log W_\mu(\omega).
+\end{equation}
+At any feasible multiplier vector $\mu$, the associated dual point is
+\[
+ z_\omega^{\mu}:=\frac{p_\omega}{W_\mu(\omega)}.
+\]
+Moreover
+\begin{equation}\label{eq:gradient-G}
+\frac{\partial G}{\partial \mu_a}(\mu)=\inner{z^{\mu}}{r_a}-1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Dualize the inequalities $\inner{z}{r_a}\le 1$ in \eqref{eq:raw-kl-dual} with nonnegative multipliers $\mu_a$. The Lagrangian is
+\[
+\mathcal L(z,\mu)=\sum_\omega p_\omega\log\frac{p_\omega}{z_\omega}+\sum_{a=0}^m \mu_a(\inner{z}{r_a}-1).
+\]
+For fixed $\mu$, stationarity in $z_\omega$ gives
+\[
+-\frac{p_\omega}{z_\omega}+\sum_{a=0}^m \mu_a r_a(\omega)=0,
+\]
+so the minimizer is exactly $z_\omega=p_\omega/W_\mu(\omega)$ provided $W_\mu(\omega)>0$ for all states. Substituting back into $\mathcal L$ yields
+\[
+\sum_\omega p_\omega\log W_\mu(\omega)+\sum_\omega p_\omega-\sum_{a=0}^m \mu_a
+=
+1-\sum_{a=0}^m \mu_a+\sum_\omega p_\omega\log W_\mu(\omega),
+\]
+which is \eqref{eq:Gmu}. The gradient identity \eqref{eq:gradient-G} follows by differentiation under the sum:
+\[
+\frac{\partial G}{\partial \mu_a}(\mu)
+=
+-1+\sum_\omega p_\omega\frac{r_a(\omega)}{W_\mu(\omega)}
+=
+-1+\sum_\omega z_\omega^{\mu} r_a(\omega).
+\]
+Concavity of $G$ follows from the concavity of the logarithm.
+\end{proof}
+
+\begin{remark}[Exact agreement with the pricing oracle]
+The multiplier gradient \eqref{eq:gradient-G} is exactly the reduced cost of claim $a$ at the dual point $z^{\mu}$. Thus the support-pricing oracle from Theorem \ref{thm:active-support-general} is simultaneously the gradient oracle for the multiplier dual.
+\end{remark}
+
+\subsection{Exact coordinate updates}
+
+Fix $a$ and hold all coordinates $\mu_b$ with $b\ne a$ fixed. Write
+\[
+s_\omega:=\sum_{b\ne a} \mu_b r_b(\omega).
+\]
+Then the $a$th coordinate subproblem is
+\begin{equation}\label{eq:coord-subproblem}
+\max_{u\ge 0}\ g_a(u):=-u+\sum_{\omega\in\Om} p_\omega\log\bigl(s_\omega+u r_a(\omega)\bigr).
+\end{equation}
+Because
+\[
+g_a''(u)=-\sum_\omega p_\omega\frac{r_a(\omega)^2}{(s_\omega+u r_a(\omega))^2}<0
+\]
+whenever the claim support is nonempty, each coordinate subproblem has a unique maximizer. The update is therefore a scalar root solve:
+\[
+g_a'(u)=-1+\sum_\omega p_\omega\frac{r_a(\omega)}{s_\omega+u r_a(\omega)}=0,
+\]
+unless $g_a'(0)\le 0$, in which case the unique maximizer is $u=0$.
+
+\begin{algorithm}[Dual exact coordinate ascent]\label{alg:coord-ascent}
+Initialize $\mu\ge 0$ with $W_\mu(\omega)>0$ for every state; for example, cash alone gives $\mu_0>0$ and all other coordinates zero. Cycle through claims $a=0,1,\dots,m$. At claim $a$, replace $\mu_a$ by the unique maximizer of the scalar concave problem \eqref{eq:coord-subproblem}. Repeat.
+\end{algorithm}
+
+\begin{proposition}[Basic properties of dual coordinate ascent]\label{prop:coord-ascent-basic}
+Algorithm \ref{alg:coord-ascent} has the following properties.
+\begin{enumerate}[label=(\roman*)]
+    \item Each coordinate update weakly increases $G$.
+    \item Every upper level set $\{\mu\ge 0: G(\mu)\ge \gamma\}$ is compact.
+    \item Hence the objective values along the cyclic iteration converge and the iterates have cluster points.
+    \item Every cluster point is coordinatewise optimal. Because $G$ is concave, every cluster point is a global maximizer of $G$.
+    \item If the maximizer of $G$ is unique, then the whole sequence converges.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Each update solves the corresponding one-dimensional maximization exactly.
+
+(ii) Let $R:=\max_{\omega,a} r_a(\omega)<\infty$. Then
+\[
+W_\mu(\omega)\le R\sum_{a=0}^m \mu_a,
+\]
+so
+\[
+G(\mu)
+\le
+1-\sum_a \mu_a+\log\left(R\sum_a \mu_a\right).
+\]
+The right-hand side tends to $-\infty$ as $\sum_a\mu_a\to\infty$. Also, if $W_\mu(\omega)\downarrow 0$ for some state, then $G(\mu)\to -\infty$. Thus any upper level set is bounded and stays away from the boundary where some $W_\mu(\omega)=0$.
+
+(iii) follows from monotonicity and boundedness.
+
+(iv) Let $\bar\mu$ be a cluster point. Because objective increments tend to zero, if some coordinate $a$ admitted a strict one-coordinate improvement at $\bar\mu$, continuity would imply a uniform positive improvement in a neighborhood of $\bar\mu$, contradicting the vanishing per-cycle gains. Thus each coordinate is optimized conditional on the others. Equivalently,
+\[
+\bar\mu_a>0\implies \partial_{\mu_a}G(\bar\mu)=0,
+\qquad
+\bar\mu_a=0\implies \partial_{\mu_a}G(\bar\mu)\le 0.
+\]
+These are exactly the KKT conditions for maximizing the concave function $G$ over the orthant, hence $\bar\mu$ is globally optimal.
+
+(v) If the global maximizer is unique, every cluster point coincides with it, so the full sequence converges.
+\end{proof}
+
+\begin{proposition}[Per-step weighted Itakura--Saito projection]\label{prop:is-step}
+Define the weighted Burg generator
+\[
+\Phi(z):=-\sum_{\omega\in\Om} p_\omega\log z_\omega,
+\qquad z\in (0,\infty)^\Om,
+\]
+with Bregman divergence
+\[
+D_\Phi(z,\tilde z)
+=
+\sum_{\omega\in\Om} p_\omega\left(
+\frac{z_\omega}{\tilde z_\omega}-1-\log\frac{z_\omega}{\tilde z_\omega}
+\right).
+\]
+Fix a claim $a$ and a feasible multiplier vector $\mu$ with $W_\mu(\omega)>0$ for every state. Write
+\[
+s_\omega:=\sum_{b\ne a} \mu_b r_b(\omega),
+\qquad
+\tilde z_\omega:=\frac{p_\omega}{s_\omega},
+\qquad
+C_a:=\{z>0:\inner{z}{r_a}\le 1\}.
+\]
+Then the unique minimizer of $D_\Phi(z,\tilde z)$ over $C_a$ has the form
+\[
+z_\omega^{\lambda} = \frac{p_\omega}{s_\omega+\lambda r_a(\omega)}
+\]
+for some $\lambda\ge 0$ characterized by
+\[
+\sum_{\omega\in\Om} p_\omega\frac{r_a(\omega)}{s_\omega+\lambda r_a(\omega)}\le 1,
+\]
+with equality whenever $\lambda>0$. The same scalar $\lambda$ is exactly the coordinate-ascent update of $\mu_a$ in Algorithm \ref{alg:coord-ascent}. Consequently one multiplier coordinate update is obtained by removing the old contribution $\mu_a r_a$ from wealth, taking a weighted Itakura--Saito halfspace projection of the corrected point $\tilde z$, and restoring the new contribution.
+\end{proposition}
+
+\begin{proof}
+The gradient of $\Phi$ is
+\[
+\nabla\Phi(z)_\omega=-\frac{p_\omega}{z_\omega}.
+\]
+Minimizing $D_\Phi(z,\tilde z)$ over $C_a$ gives the KKT system
+\[
+-\frac{p_\omega}{z_\omega}+\frac{p_\omega}{\tilde z_\omega}+\lambda r_a(\omega)=0,
+\qquad
+\lambda\ge 0,
+\qquad
+\lambda\bigl(\inner{z}{r_a}-1\bigr)=0.
+\]
+Since $p_\omega/\tilde z_\omega=s_\omega$, the projected point has the stated form. Substituting into the active-constraint equation yields
+\[
+\sum_{\omega\in\Om} p_\omega\frac{r_a(\omega)}{s_\omega+\lambda r_a(\omega)}=1
+\]
+whenever $\lambda>0$, with the corresponding inequality when $\lambda=0$.
+But the one-coordinate multiplier subproblem \eqref{eq:coord-subproblem} has derivative
+\[
+g_a'(u)=-1+\sum_{\omega\in\Om} p_\omega\frac{r_a(\omega)}{s_\omega+u r_a(\omega)}.
+\]
+Therefore the unique coordinate-ascent update is exactly $u=\lambda$. The new wealth is
+\[
+W_{\mu^+}(\omega)=s_\omega+\lambda r_a(\omega),
+\]
+so the updated dual point is $z^{\mu^+}=z^{\lambda}$.
+\end{proof}
+
+\begin{remark}[Corrected-projection interpretation, but not a standard finite-reference theorem]
+Proposition \ref{prop:is-step} gives a genuine corrected wealth-space projection interpretation of one coordinate update. It does \emph{not} contradict Proposition \ref{prop:no-bregman}: the raw-Kelly objective is still not a standard finite-reference Bregman divergence in the natural $z$-variables. Accordingly, convergence of Algorithm \ref{alg:coord-ascent} is still sourced from Proposition \ref{prop:coord-ascent-basic}, not from a direct appeal to the standard Bregman--Dykstra theorem.
+\end{remark}
+
+\begin{remark}[Place-only coordinate updates]
+For place-only, claim $i$ has return $r_i(e)=\1_{\{e\ni i\}}/q_i$. Therefore one coordinate update solves
+\[
+\max_{u\ge 0}\left\{-u+\sum_{e\ni i} p_e\log\left(s_e+\frac{u}{q_i}\right)+\sum_{e\not\ni i} p_e\log s_e\right\},
+\]
+so only the $n-1$ edges incident to horse $i$ are involved. The derivative is
+\[
+-1+\frac{1}{q_i}\sum_{e\ni i}\frac{p_e}{s_e+u/q_i}.
+\]
+Thus one place-only coordinate update costs $O(n)$ work once the incident denominators are known.
+\end{remark}
+
+\section{Useful notes on the exact dual geometry}\label{sec:notes}
+
+\subsection{Why the normalized Kelly dual is not a standard Bregman projection}
+
+\begin{proposition}[No standard Bregman projection in natural $z$-space]\label{prop:no-bregman}
+There is no differentiable strictly convex generator $\Phi$ on $(0,\infty)^\Om$ and no interior reference point $u$ such that, up to an additive constant,
+\[
+F(z)=\sum_{\omega\in\Om} p_\omega\log\frac{p_\omega}{z_\omega}
+\]
+coincides with the Bregman divergence $D_\Phi(z,u)$.
+\end{proposition}
+
+\begin{proof}
+If $F(z)=D_\Phi(z,u)+\text{const}$, then differentiating with respect to $z$ gives
+\[
+\nabla F(z)=\nabla\Phi(z)-\nabla\Phi(u).
+\]
+Evaluating at $z=u$ yields
+\[
+\nabla F(u)=0.
+\]
+But
+\[
+\nabla F(z)_\omega=-\frac{p_\omega}{z_\omega},
+\]
+which is never zero on $(0,\infty)^\Om$. Contradiction.
+\end{proof}
+
+\begin{remark}
+This obstruction rules out representing the raw-Kelly dual as a finite-reference Bregman projection in the natural $z$-variables. It does not preclude the corrected wealth-space projection interpretation of Proposition \ref{prop:is-step}, which lives at the level of one coordinate update rather than at the level of a standard finite-reference projection theorem.
+\end{remark}
+
+\subsection{Raw single-constraint minimization is ill-posed}
+
+\begin{proposition}[Single-claim raw-KL minimization is ill-posed]\label{prop:single-illposed}
+Let $a$ be a noncash claim whose support is a proper subset of $\Om$, i.e.
+\[
+S_a:=\{\omega\in\Om:r_a(\omega)>0\}\subsetneq \Om.
+\]
+Then the raw-KL objective $F(z)=\sum_\omega p_\omega\log(p_\omega/z_\omega)$ has no finite minimizer over the single claim halfspace
+\[
+C_a:=\{z>0:\inner{z}{r_a}\le 1\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose any state $\omega_0\notin S_a$. Then $r_a(\omega_0)=0$, so the constraint does not restrict $z_{\omega_0}$. Sending $z_{\omega_0}\to +\infty$ leaves feasibility unchanged while the objective decreases like
+\[
+-p_{\omega_0}\log z_{\omega_0}\to -\infty.
+\]
+Hence no finite minimizer exists.
+\end{proof}
+
+\subsection{Cash-plus-claim block minimization in top-$k$ models}
+
+The failure of single-claim projections does not mean every small block is ill-posed. The smallest well-posed block is the intersection of the cash constraint with one claim constraint.
+
+\begin{proposition}[Exact cash-plus-claim block minimizer]\label{prop:block-min}
+Consider a top-$k$ additive claim $a$ with support $S_a\subseteq \Om$ and price $q_a$. Thus $r_a(\omega)=\1_{\{\omega\in S_a\}}/q_a$. Let
+\[
+B_a:=\left\{z>0:\sum_{\omega\in\Om} z_\omega\le 1,\quad \sum_{\omega\in S_a} z_\omega\le q_a\right\}.
+\]
+Set
+\[
+P_a:=\sum_{\omega\in S_a} p_\omega.
+\]
+Then the unique minimizer of $F(z)=\sum_\omega p_\omega\log(p_\omega/z_\omega)$ over $B_a$ is:
+\begin{enumerate}[label=(\roman*)]
+    \item if $P_a\le q_a$, then $z^*=p$;
+    \item if $P_a>q_a$, then
+    \[
+    z_\omega^*=
+    \begin{cases}
+    \dfrac{q_a}{P_a}p_\omega, & \omega\in S_a,\\[2mm]
+    \dfrac{1-q_a}{1-P_a}p_\omega, & \omega\notin S_a.
+    \end{cases}
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $P_a\le q_a$, then $p$ is feasible and minimizes $F$ over the full cash simplex $\sum z\le 1$, so it is also the minimizer over the smaller feasible set.
+
+Assume $P_a>q_a$. Introduce multipliers $\lambda,\mu\ge 0$ for the cash and claim constraints. Stationarity gives
+\[
+-\frac{p_\omega}{z_\omega}+\lambda+\mu\,\1_{\{\omega\in S_a\}}=0,
+\]
+so $z_\omega$ is proportional to $p_\omega$ on $S_a$ and on its complement separately. Because $P_a>q_a$, the claim constraint is active at optimum, and because the total mass of $p$ is $1$, the cash constraint is also active. Therefore the support block has total mass $q_a$ and the complement block has total mass $1-q_a$, which gives the stated formula.
+\end{proof}
+
+\begin{remark}[Place-only interpretation]
+For place-only, $S_i$ is the set of edges incident to horse $i$, and $P_i$ is the bettor's top-two marginal for horse $i$. Proposition \ref{prop:block-min} says that the exact raw-KL minimizer over the block ``cash plus horse $i$'' rescales the incident edges to total mass $q_i$ and rescales the nonincident edges to total mass $1-q_i$, preserving relative proportions inside each part.
+\end{remark}
+
+\section{Open problems and conjectures}\label{sec:open}
+
+We conclude with the main open directions currently suggested by the theory.
+
+\begin{conjecture}[Greedy-entry no-pruning for place-only]\label{conj:greedy-no-pruning}
+In the place-only active-support algorithm, suppose one always adds the inactive horse with largest positive violation
+\[
+\Delta_i(A)=\sum_{j\ne i} h_{ij}^{(A)}-q_i.
+\]
+Then no previously active horse is ever pruned.
+\end{conjecture}
+
+\begin{remark}
+Arbitrary-entry no-pruning is false in general: one can force competitive exclusion by adding a badly chosen violated horse. The open question is whether the \emph{most violated} horse enjoys a hidden monotonicity property.
+\end{remark}
+
+\begin{conjecture}[Rank-one no-pruning]\label{conj:rank-one}
+For place-only betting with rank-one edge probabilities
+\[
+p_{ij}=C\pi_i\pi_j,
+\]
+greedy entry never causes pruning.
+\end{conjecture}
+
+\begin{conjecture}[Marginal-viability no-pruning]\label{conj:marginal-viability}
+If an entering place-only horse $i$ has positive marginal viability and enters under greedy pricing, then it is never later pruned.
+\end{conjecture}
+
+\begin{remark}[What remains open for place-only cyclic balancing]
+The augmented fixed-face viewpoint of Remark \ref{rem:place-fixed-face} suggests that fixed-face place-only dynamics are no longer the main obstacle. The unresolved issue is how the scalar balancing sweep interacts with boundary attraction, support changes, pruning, and possible re-entry.
+\end{remark}
+
+\begin{problem}[Support evolution for place-only cyclic balancing]\label{prob:place-support-evolution}
+Analyze the one-entry continuation path created by adding a violated horse to a fixed active face. Prove or disprove that under greedy entry the cyclic balancing dynamics never forces a previously active horse to hit the boundary. Equivalently, decide whether support changes / pruning are the only remaining obstruction to global convergence of naive place-only balancing.
+\end{problem}
+
+\begin{conjecture}[Naive cyclic additive balancing beyond fixed place-only faces]\label{conj:cyclic-balancing}
+For show-only and WPS, and for place-only when support changes and boundary hits are allowed, the naive cyclic primal balancing algorithm obtained by solving one scalar stationarity equation at a time converges globally.
+\end{conjecture}
+
+\begin{remark}
+For place-only, the additive-denominator obstruction is now concentrated in support evolution rather than in the interior dynamics of a single proper face.
+\end{remark}
+
+\begin{conjecture}[Support classification for WPS]\label{conj:wps-support-classification}
+There is a useful combinatorial characterization of the claim-level supports that can occur at a WPS optimum, beyond the explicit layered-marginal KKT system.
+\end{conjecture}
+
+\begin{problem}[Restricted-solve structure]
+The support-discovery theorem is exact, but the restricted nonlinear solve remains the bottleneck. Find closed forms, solvable subclasses, or effective condition-number bounds for the restricted place-only, show-only, and WPS systems.
+\end{problem}
+
+\begin{problem}[Relation to exact pari-mutuel self-impact]\label{prob:parimutuel-bridge}
+Bridge the additive Arrow--Debreu model developed here to literal self-impact pari-mutuel pools. The natural goal is a theorem identifying when the exact pari-mutuel problem reduces to, approximates, or induces a shadow version of the additive claim model.
+\end{problem}
+
+\section{Conclusion}
+
+For the additive claim models considered here, the support-discovery problem is solved exactly. The general finite-state duality theorem yields a raw-KL dual over a claim-cap polytope; the active-support / column-generation theorem yields a finite exact global algorithm; place-only and show-only become graph and hypergraph $b$-matching projection problems; and WPS becomes a layered cumulative-marginal problem on ordered top-three states.
+
+What remains difficult is no longer global support discovery itself. For place-only, the augmented fixed-face balancing viewpoint shows that the interior dynamics of a proper face can be organized around a monotone concave potential; the main unresolved place-only issue is therefore support evolution / pruning rather than fixed-face motion. More broadly, the restricted nonlinear solve and the development of primal algorithms as simple and elegant as the classical win-only prefix rule remain open. The multiplier-space dual coordinate-ascent formulation gives a second exact solver family, clarifies the role of the Kelly pricing oracle, and admits a corrected wealth-space weighted Itakura--Saito projection interpretation one coordinate at a time. At the same time, Proposition \ref{prop:no-bregman} shows that the exact normalized Kelly dual is not a standard finite-reference Bregman projection in the natural $z$-variables.
+
+The current picture may be summarized as follows:
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth}}
+\toprule
+Market & Exact dual geometry & Current exact algorithmic status \\
+\midrule
+Win-only & Chain / simplex & Closed form, prefix support, one-dimensional restricted solve \\
+Place-only & Graph / fractional $b$-matching & Exact support theorem; restricted nonlinear solve; dual coordinate ascent \\
+Show-only & 3-uniform hypergraph / fractional hypergraph $b$-matching & Exact support theorem; restricted nonlinear solve; dual coordinate ascent \\
+WPS & Layered ordered hypergraph / cumulative marginals & Exact claim-level support theorem; restricted nonlinear solve; dual coordinate ascent \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This gap between win-only and the overlapping-claim problems appears to be structural rather than a failure of technique. The graph and hypergraph couplings create genuinely nonlinear geometry. Understanding that geometry more sharply is the next stage of the theory.
+
+\end{document}
