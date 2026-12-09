@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" role="img" aria-labelledby="title desc">
+<title id="title">A shadow law certifies the market budget</title>
+<desc id="desc">Under s=(0.50,5/14,1/7), every one-unit investment has shadow expected payout at most one. Cash and outcome one have expected payoff one; outcomes two and three are strictly below one. Therefore every convex combination obeys shadow budget at most one. For optimal wealth (1.3,0.7,0.7), shadow-weighted wealth equals the physical law pointwise.</desc>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" fill="#16324a">
+<text x="24" y="33" font-size="22" font-weight="700">A shadow law is a certificate, not another forecast</text>
+<text x="24" y="56" font-size="13" fill="#526779">Price q = (0.50, 0.45, 0.35) · shadow S* = (0.50, 5/14, 1/7)</text>
+<text x="30" y="100" font-size="14" font-weight="700">Spend one unit on</text>
+<text x="251" y="100" font-size="14" font-weight="700">Expected payout under S*</text>
+<text x="727" y="100" font-size="14" font-weight="700">Budget test</text>
+<path d="M617 111L617 363" fill="none" stroke="#69899a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="30" y="156" font-size="15" font-weight="600">Cash</text><text x="30" y="174" font-size="12" fill="#526779">Retained cash</text>
+<rect x="251" y="137" width="366" height="24" rx="4" fill="#e0e7ef"/>
+<rect x="251" y="137" width="366" height="24" rx="4" fill="#187b72"/>
+<text x="632" y="155" font-size="15" font-weight="600">1.000</text>
+<text x="727" y="155" font-size="13" fill="#187b72">Tight = 1</text><text x="30" y="221" font-size="15" font-weight="600">Outcome 1 ticket</text><text x="30" y="239" font-size="12" fill="#526779">Funded outcome</text>
+<rect x="251" y="202" width="366" height="24" rx="4" fill="#e0e7ef"/>
+<rect x="251" y="202" width="366" height="24" rx="4" fill="#187b72"/>
+<text x="632" y="220" font-size="15" font-weight="600">1.000</text>
+<text x="727" y="220" font-size="13" fill="#187b72">Tight = 1</text><text x="30" y="286" font-size="15" font-weight="600">Outcome 2 ticket</text><text x="30" y="304" font-size="12" fill="#526779">Inactive outcome</text>
+<rect x="251" y="267" width="366" height="24" rx="4" fill="#e0e7ef"/>
+<rect x="251" y="267" width="290.4761904761905" height="24" rx="4" fill="#94a3b8"/>
+<text x="632" y="285" font-size="15" font-weight="600">0.794</text>
+<text x="727" y="285" font-size="13" fill="#526779">Slack &lt; 1</text><text x="30" y="351" font-size="15" font-weight="600">Outcome 3 ticket</text><text x="30" y="369" font-size="12" fill="#526779">Inactive outcome</text>
+<rect x="251" y="332" width="366" height="24" rx="4" fill="#e0e7ef"/>
+<rect x="251" y="332" width="149.3877551020408" height="24" rx="4" fill="#94a3b8"/>
+<text x="632" y="350" font-size="15" font-weight="600">0.408</text>
+<text x="727" y="350" font-size="13" fill="#526779">Slack &lt; 1</text>
+<rect x="26" y="405" width="848" height="97" rx="9" fill="#e1eee9"/>
+<text x="42" y="429" font-size="17" fill="#187b72" font-weight="700">Every feasible portfolio has shadow expectation ≤ 1.</text>
+<text x="42" y="452" font-size="14" >At the optimum W* = (1.30, 0.70, 0.70), the shadow budget is exactly exhausted.</text>
+<text x="42" y="477" font-size="15" font-weight="600">S* × W* = P  (state by state)   ⇒   W* = P / S*   ⇒   growth = D(P ∥ S*)</text>
+</g></svg>

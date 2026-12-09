@@ -2,7 +2,29 @@
 
 A first-class research track in market-dependent information. The central question is not merely how much to wager, but which statistical distinctions the available market permits a bettor to turn into logarithmic growth.
 
-## The two foundational pictures
+## Visual guide to shadow information geometry
+
+### 1. The reverse-KL projection
+
+![The true law and its closest feasible shadow law, shown in the probability simplex](figures/shadow-projection.svg)
+
+The green region consists of probability distributions with each coordinate at most its quoted state price. The orange contour is the smallest reverse-KL level set meeting that region. The minimizing shadow gives optimal logarithmic growth; simply normalizing the quoted prices generally gives only a loose bound.
+
+### 2. Why shadows certify optimality
+
+![Shadow expected payouts for cash and each individual ticket](figures/shadow-budget.svg)
+
+Every available one-unit investment has expected payout at most one under the shadow law, so every admissible portfolio does too. The optimum exhausts the shadow budget and has physical probability divided by shadow probability as its terminal wealth in each state. The shadow is a pricing certificate, not a revised forecast.
+
+### 3. Economic equivalence of different beliefs
+
+![Two distinct physical beliefs and their shadows yielding the same optimal wealth](figures/economic-equivalence.svg)
+
+The physical beliefs disagree about the relative probabilities of inactive outcomes, but agree on their combined probability. Their shadows change, yet their likelihood ratios, optimal portfolios and attainable growth remain identical. Statistical KL divergence is positive while wagering regret is zero.
+
+[Exact numerical data and construction details for the three diagrams](figures/README.md).
+
+## Implicit cash and value of information
 
 ![Implicit cash, explicit stakes, and capped shadow prices in a four-outcome market](figures/implicit-cash.svg)
 

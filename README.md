@@ -10,6 +10,10 @@ Start with the [five papers](#arxiv-preprints) for the original models and the [
 
 Our [information geometry of constrained Kelly wagering](research/information-theory/README.md) track studies which statistical information a market converts into logarithmic growth. It unifies implicit cash, capped shadow laws, exact growth and model regret, lossless coarsening, restricted parlays and generalized entropy. The [foundations manuscript](research/information-theory/foundations.tex), [theorem ledger](research/information-theory/THEOREMS.md) and [five-paper plan](research/information-theory/ROADMAP.md) are working research, with prior-art and proof-status qualifications.
 
+![Reverse-KL projection of a true law onto the feasible shadow simplex](research/information-theory/figures/shadow-projection.svg)
+
+A shadow law prices every feasible terminal wealth profile at no more than one unit of initial wealth. The closest feasible shadow to the physical law in reverse KL divergence gives the exact optimal growth. The [shadow-budget certificate](research/information-theory/figures/shadow-budget.svg) explains this bound, and the [economic-equivalence diagram](research/information-theory/figures/economic-equivalence.svg) shows how distinct beliefs can imply identical optimal wealth.
+
 ![Implicit cash and explicit wagers under quoted and optimal shadow prices](research/information-theory/figures/implicit-cash.svg)
 
 The example shows why the quoted implicit positions need not be normalized, and how the optimal shadow law restores the probability interpretation. The [signal-value illustration](research/information-theory/figures/information-value.svg) shows a second consequence: an overround creates a no-trade interval in which different beliefs have the same optimal payoff.
